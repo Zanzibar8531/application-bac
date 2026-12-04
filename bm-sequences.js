@@ -91,6 +91,101 @@
       { id: 'macro', name: 'Économie : inflation, taux, matières premières', icon: '🌐', parts: [
         'Inflation et taux d\'intérêt : comprendre les bases macro',
         'Matières premières : lire l\'économie mondiale' ] }
+    ],
+    "Français": [
+      { id: "fr-methode", name: "Méthode & outils d'analyse", icon: "📝", parts: [
+        "Figures de style",
+        "Mouvements littéraires",
+        "Registres & méthode bac" ] },
+      { id: "fr-rimbaud", name: "Rimbaud — les poèmes du parcours", icon: "🌿", parts: [
+        "T1 — Le dormeur du val",
+        "T2 — Roman (Rimbaud)",
+        "T3 — Ma Bohême (Rimbaud)" ] },
+      { id: "fr-graffigny", name: "Graffigny — Lettres d’une Péruvienne", icon: "💌", parts: [
+        "Tout savoir sur Graffigny",
+        "Les Lettres d’une Péruvienne — Zilia",
+        "T4 — Lettre XII (Graffigny)",
+        "T5 — Lettre XXXVIII (Graffigny)" ] },
+      "Conférence n°1 — Ruines, mémoire et invisibilité (Syrie)",
+      "Montaigne — « Des coches » (Essais, III, 6)"
+    ],
+    "Maths": [
+      "Automatismes — calcul rapide",
+      { id: "maths-fonctions", name: "Fonctions", icon: "📈", parts: [
+        "Fonctions — généralités",
+        "Fonctions affines & droites",
+        "Second degré",
+        "Dérivation",
+        "Fonctions exp & ln" ] },
+      { id: "maths-geometrie", name: "Trigonométrie & produit scalaire", icon: "📐", parts: [
+        "Trigonométrie",
+        "Produit scalaire & loi d'Al-Kashi" ] },
+      "Suites numériques",
+      "Probabilités"
+    ],
+    "Histoire-Géo": [
+      { id: "hg-reperes", name: "Repères", icon: "🗓️", parts: [
+        "Grandes dates à connaître",
+        "Notions clés" ] },
+      { id: "hg-france", name: "France : de la Révolution à 1870", icon: "🇫🇷", parts: [
+        "La Révolution française en détail (1789-1799)",
+        "Chapitre 2 — Transformations politiques et sociales en France (1848-1870)" ] },
+      "La mondialisation : acteurs, flux et espaces"
+    ],
+    "Anglais": [
+      { id: "ang-grammaire", name: "Grammaire", icon: "🔤", parts: [
+        "Grammar Essentials",
+        "Advanced Grammar Structures" ] },
+      { id: "ang-expression", name: "Expression écrite & orale (Bac)", icon: "🗣️", parts: [
+        "Méthode : Expression écrite & orale (Bac)",
+        "Linkers & Connectors (Bac)",
+        "How to Describe a Picture — Décrire une image" ] },
+      "Vocabulary & Expressions",
+      "Genetic Modification — Arguments for and against"
+    ],
+    "Espagnol": [
+      { id: "esp-langue", name: "La langue : vocabulaire, grammaire, méthode", icon: "🇪🇸", parts: [
+        "Vocabulario esencial",
+        "Gramática",
+        "Méthode : expression écrite & orale" ] },
+      "Eje 2 — El espacio andino y el cóndor",
+      "Mi proyecto — Fuerzas Armadas y diplomacia de España : conditions & parcours"
+    ],
+    "Ingénierie & Dév. Durable": [
+      "Les 3 champs : Énergie, Information, Matière",
+      "Développement durable & cycle de vie produit",
+      "Structures & résistance des matériaux",
+      "Systèmes automatisés : capteurs, actionneurs & GRAFCET",
+      { id: "i2d-energie", name: "Énergie & puissance", icon: "⚡", parts: [
+        "Puissance & Énergie : unités, coûts et batteries",
+        "Fiche révision TP : énergie d'un bâtiment, mesures & moteur" ] }
+    ],
+    "Innovation Techno.": [
+      { id: "innov-demarche", name: "Démarche d'innovation", icon: "💡", parts: [
+        "Démarche de créativité & innovation",
+        "Cours 1 — Approche design : conception, démarche & brevet",
+        "Propriété intellectuelle & veille technologique" ] }
+    ],
+    "Entrepreneuriat & Contenu": [
+      { id: "entre-projet", name: "Du contenu au premier projet", icon: "🚀", parts: [
+        "Créer & faire grandir du contenu",
+        "Monétisation & bases entrepreneuriales",
+        "Se lancer concrètement : ton premier petit projet" ] }
+    ],
+    "Science de l'Apprentissage": [
+      { id: "appr-methode", name: "Apprendre à apprendre", icon: "🧠", parts: [
+        "Mémoriser efficacement",
+        "Prise de notes efficace",
+        "Concentration, temps & organisation",
+        "Gérer le stress avant un examen" ] }
+    ],
+    "Bases Juridiques & Admin": [
+      { id: "jur-vie", name: "Vie pratique", icon: "🏠", parts: [
+        "Comprendre sa fiche de paie & son contrat",
+        "Vie pratique : logement, banque, démarches" ] },
+      { id: "jur-numerique", name: "Droit du numérique & données", icon: "⚖️", parts: [
+        "Droit du numérique & cybersécurité",
+        "RGPD & ton appli — données personnelles, mineurs & obligations" ] }
     ]
   };
 
@@ -98,17 +193,43 @@
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function chapters(subj) { return (typeof db !== 'undefined' && db[subj]) ? db[subj] : {}; }
 
+  /* ---------- Pages : « Cours — page 2 » est une page du chapitre « Cours » ----------
+     Chaque page est un vrai chapitre (donc enregistré et synchronisé à part) : deux personnes sur
+     deux pages différentes ne se gênent jamais. Le chapitre sans suffixe est la page 1. */
+  var PAGE_RE = / — page (\d+)$/;
+  function baseOf(n) { return String(n).replace(PAGE_RE, ''); }
+  function pagesOf(chs, base) {
+    var l = [];
+    Object.keys(chs).forEach(function (n) { var m = PAGE_RE.exec(n); if (m && n.slice(0, m.index) === base) l.push({ n: n, k: +m[1] }); });
+    l.sort(function (a, b) { return a.k - b.k; });
+    return l.map(function (o) { return o.n; });
+  }
+  function pageSeq(base) { return { id: 'pages:' + base, name: base, icon: '📄', pages: true }; }
+  function unit(seq) { return seq && seq.pages ? 'Page' : 'Partie'; }
+
   /* Liste ordonnée des entrées d'une matière : [{ch}] ou [{seq, parts:[chapitres existants]}] */
   function plan(subj) {
     var chs = chapters(subj), names = Object.keys(chs), used = {}, out = [];
+    function group(base) { var l = chs[base] ? [base] : []; return l.concat(pagesOf(chs, base)); }
+    function mark(n) { used[n] = 1; }
     (PLAN[subj] || []).forEach(function (it) {
-      if (typeof it === 'string') { if (chs[it]) { used[it] = 1; out.push({ ch: it }); } return; }
-      var parts = it.parts.filter(function (p) { return chs[p]; });
-      parts.forEach(function (p) { used[p] = 1; });
+      if (typeof it === 'string') {
+        var g = group(it); g.forEach(mark);
+        if (g.length > 1) out.push({ seq: pageSeq(it), parts: g }); else if (g.length === 1) out.push({ ch: g[0] });
+        return;
+      }
+      var parts = [];
+      it.parts.forEach(function (p) { group(p).forEach(function (x) { if (parts.indexOf(x) < 0) parts.push(x); }); });
+      parts.forEach(mark);
       if (parts.length > 1) out.push({ seq: it, parts: parts });
       else if (parts.length === 1) out.push({ ch: parts[0] });
     });
-    names.forEach(function (n) { if (!used[n]) out.push({ ch: n }); });
+    names.forEach(function (n) {
+      if (used[n]) return;
+      var g = group(baseOf(n)); if (!g.length) g = [n];
+      g.forEach(mark);
+      if (g.length > 1) out.push({ seq: pageSeq(baseOf(n)), parts: g }); else out.push({ ch: g[0] });
+    });
     return out;
   }
   function seqOf(subj, ch) {
@@ -149,13 +270,13 @@
         var due = e.parts.reduce(function (s, p) { return s + dueIn(curSubject, p); }, 0);
         var nCards = e.parts.reduce(function (s, p) { return s + cardsIn(curSubject, p); }, 0);
         var badge = read === 0 ? '<span class="chcard-badge badge-new">🆕 Nouveau</span>'
-          : read === e.parts.length ? '<span class="chcard-badge badge-read">✅ Séquence lue en entier</span>'
-          : '<span class="chcard-badge badge-recent">📍 Partie ' + (read + 1) + '/' + e.parts.length + ' à lire</span>';
+          : read === e.parts.length ? '<span class="chcard-badge badge-read">✅ ' + (e.seq.pages ? 'Cours lu en entier' : 'Séquence lue en entier') + '</span>'
+          : '<span class="chcard-badge badge-recent">📍 ' + unit(e.seq) + ' ' + (read + 1) + '/' + e.parts.length + ' à lire</span>';
         var d = document.createElement('div');
         d.className = 'chcard bm-seqcard';
         d.setAttribute('role', 'button'); d.setAttribute('tabindex', '0'); d.setAttribute('data-seq', e.seq.id);
         d.innerHTML = '<div class="chcard-name">' + num + '. ' + e.seq.icon + ' ' + esc(e.seq.name) + '</div>' +
-          '<div class="chcard-meta"><span>📚 ' + e.parts.length + ' parties</span><span>📋 ' + nCards + ' cartes</span>' +
+          '<div class="chcard-meta"><span>📚 ' + e.parts.length + (e.seq.pages ? ' pages' : ' parties') + '</span><span>📋 ' + nCards + ' cartes</span>' +
           (due > 0 ? '<span style="color:#4f46e5">⏰ ' + due + ' à réviser</span>' : '') + '</div>' +
           '<div class="bm-seq-prog" aria-hidden="true"><i style="width:' + Math.round(read / e.parts.length * 100) + '%"></i></div>' + badge;
         grid.appendChild(d);
@@ -192,13 +313,13 @@
       var badge = isRead(curSubject, p) ? '<span class="chcard-badge badge-read">✅ Lue ' + (typeof fmtShortDate === 'function' ? fmtShortDate(chapters(curSubject)[p].lastRead) : '') + '</span>'
         : (i === firstUnread ? '<span class="chcard-badge badge-recent">📍 À lire maintenant</span>' : '<span class="chcard-badge badge-new">🆕 Nouveau</span>');
       return '<div class="chcard" role="button" tabindex="0" data-ch="' + esc(p) + '">' +
-        '<div class="chcard-name">Partie ' + (i + 1) + '/' + e.parts.length + ' — ' + esc(p) + '</div>' +
+        '<div class="chcard-name">' + unit(e.seq) + ' ' + (i + 1) + '/' + e.parts.length + ' — ' + esc(p) + '</div>' +
         '<div class="chcard-meta"><span>📋 ' + n + ' carte' + (n > 1 ? 's' : '') + '</span>' +
         (due > 0 ? '<span style="color:#4f46e5">⏰ ' + due + ' à réviser</span>' : '') + '</div>' + badge + '</div>';
     }).join('');
     render('<div class="breadcrumb"><button class="bc-btn" id="bm-seq-back">← ' + (cfg ? cfg.icon + ' ' : '') + esc(curSubject) + '</button></div>' +
       '<div class="page-head"><h1 style="font-size:1.2rem">' + e.seq.icon + ' ' + esc(e.seq.name) + '</h1>' +
-      '<p>' + e.parts.length + ' parties, à faire dans l’ordre. À la fin de chaque partie, un bouton te mène à la suivante.</p></div>' +
+      '<p>' + e.parts.length + (e.seq.pages ? ' pages, à lire dans l’ordre. À la fin de chaque page, un bouton te mène à la suivante.' : ' parties, à faire dans l’ordre. À la fin de chaque partie, un bouton te mène à la suivante.') + '</p></div>' +
       '<div class="chapters-grid" style="--c:' + subjectColor(curSubject) + '">' + cards + '</div>');
     document.getElementById('bm-seq-back').onclick = function () { window.goModeChapters('cours'); };
     var grid = document.querySelector('.chapters-grid');
@@ -239,6 +360,7 @@
   window.renderTabContent = function () {
     var r = _renderTabContent.apply(this, arguments);
     try {
+      if (curTab === 'edit') { pagesBar(); return r; }
       if (curTab !== 'cours') return r;
       var box = document.getElementById('ws-box'); if (!box) return r;
       var s = seqOf(curSubject, curChapter);
@@ -247,23 +369,23 @@
         if (card && body && !card.querySelector('.bm-seq-bar')) {
           var dots = s.parts.map(function (p, i) { return i === s.index ? '●' : (isRead(curSubject, p) ? '✓' : '○'); }).join(' ');
           var bar = document.createElement('div'); bar.className = 'bm-seq-bar';
-          bar.innerHTML = '<span>' + s.seq.icon + ' <strong>' + esc(s.seq.name) + '</strong> · Partie ' + (s.index + 1) + '/' + s.parts.length + '</span><span class="bm-seq-dots" aria-hidden="true">' + dots + '</span>';
+          bar.innerHTML = '<span>' + s.seq.icon + ' <strong>' + esc(s.seq.name) + '</strong> · ' + unit(s.seq) + ' ' + (s.index + 1) + '/' + s.parts.length + '</span><span class="bm-seq-dots" aria-hidden="true">' + dots + '</span>';
           card.insertBefore(bar, body);
         }
         var nav = box.querySelector('.course-next');
         if (nav && !nav.querySelector('.bm-seq-next')) {
           var nx = document.createElement('button'); nx.type = 'button'; nx.className = 'bc-btn bm-seq-next';
           if (s.index < s.parts.length - 1) {
-            nx.textContent = '➡️ Partie suivante (' + (s.index + 2) + '/' + s.parts.length + ')';
+            nx.textContent = '➡️ ' + unit(s.seq) + ' suivante (' + (s.index + 2) + '/' + s.parts.length + ')';
             nx.onclick = function () { curSeqId = s.seq.id; window.bmSeqOpen(s.parts[s.index + 1]); };
           } else {
-            nx.textContent = '🏁 Séquence terminée — retour à la liste';
+            nx.textContent = s.seq.pages ? '🏁 Dernière page — retour à la liste' : '🏁 Séquence terminée — retour à la liste';
             nx.onclick = function () { window.goSequence(s.seq.id); };
           }
           nav.insertBefore(nx, nav.firstChild);
           if (s.index > 0) {
             var pv = document.createElement('button'); pv.type = 'button'; pv.className = 'bc-btn';
-            pv.textContent = '⬅️ Partie précédente';
+            pv.textContent = '⬅️ ' + unit(s.seq) + ' précédente';
             pv.onclick = function () { curSeqId = s.seq.id; window.bmSeqOpen(s.parts[s.index - 1]); };
             nav.appendChild(pv);
           }
@@ -273,6 +395,39 @@
     } catch (e) { console.warn('[BacMaster] séquences/essais', e); }
     return r;
   };
+
+
+  /* ---------- Éditeur : barre des pages + « Nouvelle page » ---------- */
+  function newPage() {
+    if (typeof bmCanEdit === 'function' && !bmCanEdit()) return typeof bmDenyEdit === 'function' ? bmDenyEdit() : false;
+    var base = baseOf(curChapter), chs = chapters(curSubject), max = 1;
+    pagesOf(chs, base).forEach(function (n) { max = Math.max(max, +PAGE_RE.exec(n)[1]); });
+    var name = base + ' — page ' + (max + 1);
+    if (chs[name]) { showToast('Cette page existe déjà.', 'warn'); return; }
+    db[curSubject][name] = { cours: '', flashcards: [] };
+    save();
+    curChapter = name; curTab = 'edit';
+    renderChapter(); window.scrollTo(0, 0);
+    showToast('📄 Page ' + (max + 1) + ' créée : écris la suite ici.', 'info');
+  }
+  function pagesBar() {
+    var box = document.getElementById('ws-box'); if (!box || box.querySelector('.bm-pages-bar')) return;
+    var base = baseOf(curChapter), chs = chapters(curSubject);
+    var list = (chs[base] ? [base] : []).concat(pagesOf(chs, base));
+    if (list.indexOf(curChapter) < 0) list.push(curChapter);
+    var bar = document.createElement('div'); bar.className = 'bm-pages-bar';
+    var h = '<span class="bm-pages-t">📄 Pages</span><span class="bm-pages-tabs">';
+    list.forEach(function (n, i) { h += '<button type="button" class="bm-page-tab' + (n === curChapter ? ' on' : '') + '" data-ch="' + esc(n) + '" title="' + esc(n) + '">' + (i + 1) + '</button>'; });
+    h += '</span><button type="button" class="bm-page-new">+ Nouvelle page</button>';
+    bar.innerHTML = h;
+    bar.addEventListener('click', function (ev) {
+      var b = ev.target.closest && ev.target.closest('button'); if (!b) return;
+      if (b.classList.contains('bm-page-new')) return newPage();
+      var ch = b.getAttribute('data-ch');
+      if (ch && ch !== curChapter && chapters(curSubject)[ch]) { curChapter = ch; curTab = 'edit'; renderChapter(); window.scrollTo(0, 0); }
+    });
+    box.insertBefore(bar, box.firstChild);
+  }
 
   /* ---------- Blocs « ▶ Essaie » : code modifiable exécuté dans une iframe isolée ---------- */
   var PRELUDE = "var __o=document.createElement('pre');__o.style.cssText='margin:0;white-space:pre-wrap;font:14px/1.5 ui-monospace,Consolas,monospace';document.body.appendChild(__o);" +
@@ -326,6 +481,12 @@
     '.bm-seq-prog{height:6px;border-radius:6px;background:rgba(120,120,140,.25);margin:8px 0 4px;overflow:hidden}' +
     '.bm-seq-prog i{display:block;height:100%;background:var(--c,var(--accent,#6366f1));border-radius:6px}' +
     '.bm-seq-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:9px 12px;border:1px solid var(--border,rgba(120,120,140,.3));border-radius:12px;font-size:.88rem;background:rgba(120,120,140,.08)}' +
+    '.bm-pages-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:8px 12px;border:1px solid var(--border,rgba(120,120,140,.3));border-radius:12px;background:var(--card,transparent)}' +
+    '.bm-pages-t{font-weight:800;font-size:.9rem}' +
+    '.bm-pages-tabs{display:flex;gap:6px;flex-wrap:wrap}' +
+    '.bm-page-tab{font:inherit;font-weight:700;min-width:34px;padding:6px 10px;border-radius:9px;border:1px solid var(--border,rgba(120,120,140,.4));background:transparent;color:inherit;cursor:pointer}' +
+    '.bm-page-tab.on{background:var(--accent,#4f46e5);color:#fff;border-color:transparent}' +
+    '.bm-page-new{font:inherit;font-weight:700;font-size:.85rem;margin-left:auto;padding:6px 12px;border-radius:9px;border:1px dashed var(--accent,#4f46e5);background:transparent;color:var(--accent,#4f46e5);cursor:pointer}' +
     '.bm-seq-dots{letter-spacing:3px;color:var(--muted,#888);font-weight:700}' +
     '.bm-seq-next{background:var(--accent,#4f46e5)!important;color:#fff!important;border-color:transparent!important;font-weight:700}' +
     '.mini-ex{margin:16px 0;padding:12px 14px;border:1px solid var(--border,rgba(120,120,140,.35));border-left:5px solid var(--accent,#4f46e5);border-radius:12px;background:rgba(79,70,229,.06)}' +
