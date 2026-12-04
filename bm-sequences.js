@@ -207,6 +207,18 @@
   function pageSeq(base) { return { id: 'pages:' + base, name: base, icon: '📄', pages: true }; }
   function unit(seq) { return seq && seq.pages ? 'Page' : 'Partie'; }
 
+  /* ---------- Espace « Révisions Bac » : les fiches de synthèse pour les épreuves ----------
+     Une fiche est un vrai chapitre dont le nom commence par un préfixe (ex. « Fiche Bac Maths — Dérivation ») :
+     elle s'écrit, se synchronise et se révise comme n'importe quel cours, mais n'apparaît que dans cet espace. */
+  var REV = {
+    'Maths': [{ id: 'maths', label: 'Bac de maths', icon: '📐', prefix: 'Fiche Bac Maths — ' }],
+    'Français': [
+      { id: 'ecrit', label: 'Bac de français — écrit', icon: '✍️', prefix: 'Fiche Bac Écrit — ' },
+      { id: 'oral', label: 'Bac de français — oral', icon: '🎤', prefix: 'Fiche Oral — ' }]
+  };
+  function revSection(subj, n) { var l = REV[subj] || []; for (var i = 0; i < l.length; i++) if (String(n).indexOf(l[i].prefix) === 0) return l[i]; return null; }
+  function revNames(subj) { return Object.keys(chapters(subj)).filter(function (n) { return revSection(subj, n); }); }
+
   /* Liste ordonnée des entrées d'une matière : [{ch}] ou [{seq, parts:[chapitres existants]}] */
   function plan(subj) {
     var chs = chapters(subj), names = Object.keys(chs), used = {}, out = [];
@@ -225,7 +237,7 @@
       else if (parts.length === 1) out.push({ ch: parts[0] });
     });
     names.forEach(function (n) {
-      if (used[n]) return;
+      if (used[n] || revSection(subj, n)) return;
       var g = group(baseOf(n)); if (!g.length) g = [n];
       g.forEach(mark);
       if (g.length > 1) out.push({ seq: pageSeq(baseOf(n)), parts: g }); else out.push({ ch: g[0] });
@@ -233,6 +245,10 @@
     return out;
   }
   function seqOf(subj, ch) {
+    if (revSection(subj, ch)) {
+      var b = baseOf(ch), chs = chapters(subj), g = (chs[b] ? [b] : []).concat(pagesOf(chs, b));
+      return g.length > 1 && g.indexOf(ch) >= 0 ? { seq: pageSeq(b), parts: g, index: g.indexOf(ch) } : null;
+    }
     var p = plan(subj);
     for (var i = 0; i < p.length; i++) {
       if (p[i].seq) { var k = p[i].parts.indexOf(ch); if (k >= 0) return { seq: p[i].seq, parts: p[i].parts, index: k }; }
@@ -259,6 +275,14 @@
     });
     var entries = plan(curSubject), num = 0;
     grid.innerHTML = '';
+    if (REV[curSubject]) {
+      var rn = revNames(curSubject).filter(function (n) { return !(PAGE_RE.test(n) && chapters(curSubject)[baseOf(n)]); }).length;
+      var rd = revNames(curSubject).reduce(function (s, n) { return s + dueIn(curSubject, n); }, 0);
+      var rc = document.createElement('div'); rc.className = 'chcard bm-revcard'; rc.setAttribute('role', 'button'); rc.setAttribute('tabindex', '0'); rc.setAttribute('data-rev', '1');
+      rc.innerHTML = '<div class="chcard-name">🎓 Révisions Bac</div><div class="chcard-meta"><span>📌 ' + rn + ' fiche' + (rn > 1 ? 's' : '') + '</span>' +
+        (rd > 0 ? '<span style="color:#4f46e5">⏰ ' + rd + ' à réviser</span>' : '') + '</div><div class="bm-rev-sub">' + REV[curSubject].map(function (s) { return s.icon + ' ' + esc(s.label); }).join('<br>') + '</div>';
+      grid.appendChild(rc);
+    }
     entries.forEach(function (e) {
       num++;
       if (e.ch) {
@@ -278,16 +302,19 @@
         d.innerHTML = '<div class="chcard-name">' + num + '. ' + e.seq.icon + ' ' + esc(e.seq.name) + '</div>' +
           '<div class="chcard-meta"><span>📚 ' + e.parts.length + (e.seq.pages ? ' pages' : ' parties') + '</span><span>📋 ' + nCards + ' cartes</span>' +
           (due > 0 ? '<span style="color:#4f46e5">⏰ ' + due + ' à réviser</span>' : '') + '</div>' +
-          '<div class="bm-seq-prog" aria-hidden="true"><i style="width:' + Math.round(read / e.parts.length * 100) + '%"></i></div>' + badge;
+          '<div class="bm-seq-prog" aria-hidden="true"><i style="width:' + Math.round(read / e.parts.length * 100) + '%"></i></div>' +
+          '<div class="bm-seq-parts">' + e.parts.map(function (p, i) { return '<div class="' + (isRead(curSubject, p) ? 'r' : '') + '">' + (isRead(curSubject, p) ? '✓ ' : (i + 1) + '. ') + esc(p) + '</div>'; }).join('') + '</div>' + badge;
         grid.appendChild(d);
       }
     });
     if (addCard) grid.appendChild(addCard);
     grid.addEventListener('click', function (ev) {
+      if (ev.target.closest && ev.target.closest('.bm-revcard')) return window.goRev();
       var c = ev.target.closest && ev.target.closest('.bm-seqcard'); if (c) window.goSequence(c.getAttribute('data-seq'));
     });
     grid.addEventListener('keydown', function (ev) {
       if (ev.key !== 'Enter' && ev.key !== ' ') return;
+      if (ev.target.closest && ev.target.closest('.bm-revcard')) { ev.preventDefault(); return window.goRev(); }
       var c = ev.target.closest && ev.target.closest('.bm-seqcard'); if (c) { ev.preventDefault(); window.goSequence(c.getAttribute('data-seq')); }
     });
   }
@@ -303,7 +330,7 @@
   /* ---------- Page d'une séquence ---------- */
   window.goSequence = function (id) {
     var e = plan(curSubject).filter(function (x) { return x.seq && x.seq.id === id; })[0];
-    if (!e) return window.goModeChapters('cours');
+    if (!e) return (id.indexOf('pages:') === 0 && revSection(curSubject, id.slice(6))) ? window.goRev() : window.goModeChapters('cours');
     curSeqId = id; curChapter = '';
     var cfg = CFG.find(function (c) { return c.name === curSubject; });
     var firstUnread = -1;
@@ -331,15 +358,73 @@
     grid.addEventListener('click', open); grid.addEventListener('keydown', open);
   };
 
+
+  /* ---------- Page « Révisions Bac » ---------- */
+  window.goRev = function () {
+    var secs = REV[curSubject]; if (!secs) return window.goModeChapters('cours');
+    curChapter = ''; curSeqId = '';
+    var cfg = CFG.find(function (c) { return c.name === curSubject; }), chs = chapters(curSubject);
+    var html = '<div class="breadcrumb"><button class="bc-btn" id="bm-rev-back">← ' + (cfg ? cfg.icon + ' ' : '') + esc(curSubject) + '</button></div>' +
+      '<div class="page-head"><h1 style="font-size:1.2rem">🎓 Révisions Bac</h1><p>Ici, seulement tes fiches de synthèse : l’essentiel à savoir pour chaque épreuve, pas tout le cours. Une fiche peut avoir du cours, des flashcards et des exercices.</p></div>';
+    secs.forEach(function (sec) {
+      var names = revNames(curSubject).filter(function (n) { return n.indexOf(sec.prefix) === 0 && !(PAGE_RE.test(n) && chs[baseOf(n)]); });
+      html += '<h2 class="bm-rev-h">' + sec.icon + ' ' + esc(sec.label) + ' <small>' + names.length + ' fiche' + (names.length > 1 ? 's' : '') + '</small></h2><div class="chapters-grid" style="--c:' + subjectColor(curSubject) + '">';
+      names.forEach(function (n) {
+        var due = dueIn(curSubject, n), nc = cardsIn(curSubject, n), np = pagesOf(chs, n).length;
+        html += '<div class="chcard" role="button" tabindex="0" data-open="' + esc(n) + '"><div class="chcard-name">' + esc(n.slice(sec.prefix.length)) + '</div>' +
+          '<div class="chcard-meta"><span>📋 ' + nc + ' carte' + (nc > 1 ? 's' : '') + '</span>' + (np ? '<span>📄 ' + (np + 1) + ' pages</span>' : '') + (due > 0 ? '<span style="color:#4f46e5">⏰ ' + due + ' à réviser</span>' : '') + '</div>' +
+          (isRead(curSubject, n) ? '<span class="chcard-badge badge-read">✅ Relue</span>' : '<span class="chcard-badge badge-new">🆕 Nouvelle</span>') +
+          '<button type="button" class="bm-rev-del" data-del="' + esc(n) + '" title="Supprimer la fiche" aria-label="Supprimer la fiche">🗑️</button></div>';
+      });
+      html += '<div class="chcard bm-rev-add" role="button" tabindex="0" data-new="' + esc(sec.id) + '"><div class="chcard-name">+ Nouvelle fiche</div></div></div>';
+    });
+    render(html);
+    document.getElementById('bm-rev-back').onclick = function () { window.goModeChapters('cours'); };
+    function act(ev) {
+      if (ev.type === 'keydown') { if (ev.key !== 'Enter' && ev.key !== ' ') return; }
+      var d = ev.target.closest && ev.target.closest('[data-del]');
+      if (d) { ev.preventDefault(); ev.stopPropagation(); return delFiche(d.getAttribute('data-del')); }
+      var nw = ev.target.closest && ev.target.closest('[data-new]');
+      if (nw) { ev.preventDefault(); return newFiche(nw.getAttribute('data-new')); }
+      var o = ev.target.closest && ev.target.closest('[data-open]');
+      if (o) { ev.preventDefault(); curChapter = o.getAttribute('data-open'); curTab = 'cours'; chapFrom = 'rev'; renderChapter(); window.scrollTo(0, 0); }
+    }
+    document.querySelectorAll('.bm-rev-h ~ .chapters-grid, .page-head ~ .chapters-grid').forEach(function (g) { g.addEventListener('click', act); g.addEventListener('keydown', act); });
+    window.scrollTo(0, 0);
+  };
+  function newFiche(secId) {
+    if (typeof bmCanEdit === 'function' && !bmCanEdit()) return typeof bmDenyEdit === 'function' ? bmDenyEdit() : false;
+    var sec = (REV[curSubject] || []).filter(function (s) { return s.id === secId; })[0]; if (!sec) return;
+    customPrompt({
+      icon: '📌', title: 'Nouvelle fiche — ' + sec.label, value: '', placeholder: 'Titre de la fiche (ex. Dérivation)', confirmLabel: 'Créer et écrire',
+      onConfirm: function (name) {
+        var n = (name || '').trim(); if (!n) return;
+        var full = sec.prefix + n;
+        if (db[curSubject][full]) { showToast('Cette fiche existe déjà !', 'warn'); return; }
+        db[curSubject][full] = { cours: '', flashcards: [] }; save();
+        curChapter = full; curTab = 'edit'; chapFrom = 'rev'; renderChapter();
+      }
+    });
+  }
+  function delFiche(n) {
+    if (typeof bmCanEdit === 'function' && !bmCanEdit()) return typeof bmDenyEdit === 'function' ? bmDenyEdit() : false;
+    customConfirm({
+      icon: '🗑️', title: 'Supprimer cette fiche ?', message: '« ' + n.replace(/^Fiche [^—]*— /, '') + ' » et ses cartes (et ses pages) seront supprimées définitivement.',
+      confirmLabel: 'Supprimer', cancelLabel: 'Annuler', danger: true,
+      onConfirm: function () { pagesOf(db[curSubject], n).concat([n]).forEach(function (x) { delete db[curSubject][x]; }); save(); window.goRev(); }
+    });
+  }
+
   window.bmSeqOpen = function (ch) {
     var s = seqOf(curSubject, ch); if (s) curSeqId = s.seq.id;
-    curChapter = ch; curTab = 'cours'; chapFrom = 'seq';
+    curChapter = ch; curTab = 'cours'; chapFrom = revSection(curSubject, ch) ? 'rev' : 'seq';
     renderChapter();
     window.scrollTo(0, 0);
   };
 
   var _chapBack = window.chapBack;
   window.chapBack = function () {
+    if (chapFrom === 'rev') return window.goRev();
     if (chapFrom === 'seq' && curSeqId) return window.goSequence(curSeqId);
     return _chapBack.apply(this, arguments);
   };
@@ -350,7 +435,8 @@
     try {
       var s = chapFrom === 'seq' ? seqOf(curSubject, curChapter) : null;
       var b = document.querySelector('.breadcrumb .bc-btn');
-      if (s && b) b.textContent = '← ' + s.seq.icon + ' ' + s.seq.name;
+      if (chapFrom === 'rev' && b) b.textContent = '← 🎓 Révisions Bac';
+      else if (s && b) b.textContent = '← ' + s.seq.icon + ' ' + s.seq.name;
     } catch (e) { /* ignoré */ }
     return r;
   };
@@ -487,6 +573,13 @@
     '.bm-page-tab{font:inherit;font-weight:700;min-width:34px;padding:6px 10px;border-radius:9px;border:1px solid var(--border,rgba(120,120,140,.4));background:transparent;color:inherit;cursor:pointer}' +
     '.bm-page-tab.on{background:var(--accent,#4f46e5);color:#fff;border-color:transparent}' +
     '.bm-page-new{font:inherit;font-weight:700;font-size:.85rem;margin-left:auto;padding:6px 12px;border-radius:9px;border:1px dashed var(--accent,#4f46e5);background:transparent;color:var(--accent,#4f46e5);cursor:pointer}' +
+    '.bm-seq-parts{margin:8px 0 6px;font-size:.76rem;line-height:1.35;color:var(--muted,#888)}' +
+    '.bm-seq-parts div{padding:1px 0}.bm-seq-parts .r{opacity:.65}' +
+    '.chapters-grid .chcard.bm-revcard{border:2px solid #d4a017;background:linear-gradient(135deg,rgba(212,160,23,.22),rgba(212,160,23,.06));cursor:pointer}' +
+    '.bm-rev-sub{margin:8px 0 2px;font-size:.78rem;line-height:1.5;color:var(--muted,#888)}' +
+    '.bm-rev-h{margin:22px 0 10px;font-size:1.05rem}.bm-rev-h small{font-weight:600;color:var(--muted,#888);margin-left:6px}' +
+    '.bm-rev-add{border:2px dashed var(--border,rgba(120,120,140,.5));background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;min-height:70px}' +
+    '.chcard{position:relative}.bm-rev-del{position:absolute;top:8px;right:8px;font:inherit;border:0;background:rgba(120,120,140,.18);border-radius:8px;padding:4px 7px;cursor:pointer}' +
     '.bm-seq-dots{letter-spacing:3px;color:var(--muted,#888);font-weight:700}' +
     '.bm-seq-next{background:var(--accent,#4f46e5)!important;color:#fff!important;border-color:transparent!important;font-weight:700}' +
     '.mini-ex{margin:16px 0;padding:12px 14px;border:1px solid var(--border,rgba(120,120,140,.35));border-left:5px solid var(--accent,#4f46e5);border-radius:12px;background:rgba(79,70,229,.06)}' +

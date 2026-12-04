@@ -1038,7 +1038,19 @@ html .course-main-column .cours-body, html .cours-body { font-size: calc(1rem * 
   color: var(--text); background: var(--card); border: 1.5px solid var(--border); border-radius: 12px; cursor: pointer;
 }
 .bm-sidebar-update:active { transform: scale(.98); }
-.bm-sidebar-update.has-update { color: #fff; background: #4f46e5; border-color: #4f46e5; }
+/* Nouvelle version prête : bouton vert qui pulse, pastille verte sur ☰ et bandeau en bas */
+.bm-sidebar-update.has-update { color: #fff; background: #16a34a; border-color: #16a34a; }
+@media (prefers-reduced-motion: no-preference) {
+  .bm-sidebar-update.has-update { animation: bm-upd-pulse 2s ease-in-out infinite; }
+}
+@keyframes bm-upd-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, .5); } 50% { box-shadow: 0 0 0 8px rgba(22, 163, 74, 0); } }
+body.bm-has-update .burger { position: relative; }
+body.bm-has-update .burger::after { content: ''; position: absolute; top: 4px; right: 2px; width: 11px; height: 11px; border-radius: 50%; background: #16a34a; border: 2px solid var(--card, #fff); }
+#bm-update-bar { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 1600; max-width: 520px; margin: 0 auto; display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 14px; background: #16a34a; color: #fff; font-weight: 700; font-size: .9rem; box-shadow: 0 8px 24px rgba(0, 0, 0, .25); }
+#bm-update-bar span { flex: 1; }
+#bm-update-bar button { font: inherit; font-weight: 800; border: 0; border-radius: 10px; padding: 7px 12px; cursor: pointer; }
+#bm-update-bar .go { background: #fff; color: #15803d; }
+#bm-update-bar .x { background: transparent; color: #fff; padding: 7px 8px; }
 
 /* ── Paramètres › Notifications (présentation) ── */
 #bm-goal-modal .bn-card { border: 1px solid var(--border); border-radius: 16px; padding: 4px 14px 12px; margin: 12px 0; background: color-mix(in srgb, var(--card) 88%, transparent); }

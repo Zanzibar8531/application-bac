@@ -293,9 +293,17 @@
         if (window.BacMasterGoal && BacMasterGoal.forceUpdate) return BacMasterGoal.forceUpdate(btn);
         location.reload();
     }
-    function bmShowUpdateBanner() {   // discret : le bouton du menu (tout en bas) se colore + un petit message
-        const b = document.getElementById('sb-update'); if (b) b.classList.add('has-update');
-        if (typeof showToast === 'function') showToast('Mise à jour disponible — menu ☰, tout en bas.', 'info');
+    function bmShowUpdateBanner() {   // nouvelle version prête : bouton du menu VERT, pastille verte sur ☰ et bandeau « Mettre à jour »
+        window.BM_UPDATE_READY = true;
+        const b = document.getElementById('sb-update');
+        if (b) { b.classList.add('has-update'); b.textContent = '🟢 Mise à jour disponible — appuie ici'; }
+        document.body.classList.add('bm-has-update');
+        if (document.getElementById('bm-update-bar') || window.BM_UPDATE_DISMISSED) return;
+        const bar = document.createElement('div'); bar.id = 'bm-update-bar'; bar.setAttribute('role', 'status');
+        bar.innerHTML = '<span>🟢 Une nouvelle version de BacMaster est prête.</span><button type="button" class="go">Mettre à jour</button><button type="button" class="x" aria-label="Plus tard">✕</button>';
+        bar.querySelector('.go').onclick = function () { bmUpdateNow(this); };
+        bar.querySelector('.x').onclick = function () { window.BM_UPDATE_DISMISSED = true; bar.remove(); };
+        document.body.appendChild(bar);
     }
     </script>
     <script>
@@ -317,11 +325,16 @@
                             if (reloaded) return;
                             if (!touched && Date.now() - t0 < 6000) { reloaded = true; location.reload(); return; }
                             pending = true;
+                            bmShowUpdateBanner();   // la nouvelle version a pris le relais : on propose de recharger
                         });
                         document.addEventListener('visibilitychange', () => {
                             if (document.visibilityState === 'hidden' && pending && !reloaded && !unsaved()) { reloaded = true; location.reload(); }
                         });
                     }
+                    // Vérifier régulièrement s'il existe une nouvelle version (à l'ouverture, au retour sur l'appli, toutes les 30 min)
+                    const check = () => { try { reg.update().catch(() => {}); } catch (e) {} };
+                    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
+                    setInterval(check, 30 * 60 * 1000);
                     // Notifier si une mise à jour est disponible
                     reg.addEventListener('updatefound', () => {
                         const newSW = reg.installing;

@@ -4,8 +4,8 @@
                Network First pour les données dynamiques.
    ============================================================ */
 
-const CACHE_NAME   = 'bacmaster-pwa-pages-dec04';
-const CACHE_STATIC = 'bacmaster-static-pwa-pages-dec04';
+const CACHE_NAME   = 'bacmaster-pwa-revisions-dec05';
+const CACHE_STATIC = 'bacmaster-static-pwa-revisions-dec05';
 
 // Fichiers à mettre en cache immédiatement à l'installation
 const STATIC_ASSETS = [
