@@ -777,6 +777,151 @@ PREBUILT["Français"] = {
     "due": null
    }
   ]
+ },
+ "L'analyse linéaire : la méthode pas à pas": {
+  "cours": "<h2>L'analyse linéaire — la méthode pas à pas</h2>\n<div class=\"formula-box\">\n<strong>Où ça tombe :</strong> à l'<strong>oral du bac de français</strong> (30 min de préparation, puis 20 min).<br>\n<strong>Exposé (12 min, 12 points)</strong> : lecture à voix haute (2 pts) · <mark>explication linéaire (8 pts)</mark> · question de grammaire (2 pts).<br>\nCette fiche te donne la méthode pour les <strong>8 points de l'explication linéaire</strong>. Vérifie toujours les consignes précises avec ton professeur.\n</div>\n<h3>1. C'est quoi, une analyse linéaire ?</h3>\n<p>C'est expliquer un texte <strong>dans l'ordre</strong>, de la première à la dernière ligne, en montrant <strong>comment le texte fabrique du sens</strong>. Tu avances comme un guide de visite : « d'abord… ensuite… enfin… ».</p>\n<ul>\n<li><strong>Différence avec le commentaire composé</strong> : le commentaire regroupe les idées par axes (en sautant dans le texte) ; l'analyse linéaire suit le texte pas à pas, <strong>mouvement par mouvement</strong>.</li>\n<li><strong>Ce n'est pas une paraphrase</strong> (redire le texte avec d'autres mots) et <strong>ce n'est pas une liste de figures de style</strong>. Une figure n'a de valeur que si tu expliques son <mark>effet</mark>.</li>\n</ul>\n<h3>2. Le déroulé de ton exposé</h3>\n<ol>\n<li><strong>Lecture à voix haute</strong> : posée, expressive, sans se précipiter (elle est notée sur 2 points).</li>\n<li><strong>Introduction</strong> : 4 phrases (voir plus bas).</li>\n<li><strong>Analyse</strong> : 2 à 4 mouvements, chacun avec son idée directrice et 3 ou 4 relevés précis.</li>\n<li><strong>Conclusion</strong> : bilan + réponse à la problématique + ouverture.</li>\n</ol>\n<p>Garde un œil sur l'horloge : l'analyse est la partie la plus longue, l'introduction et la conclusion restent courtes.</p>\n<h3>3. L'introduction en 4 phrases</h3>\n<div class=\"analyse-lineaire-box\">\n<p><strong>① Situation de l'auteur et de l'œuvre</strong> : qui, quand, quel mouvement ou quel genre.</p>\n<p><strong>② Situation du passage</strong> : où il se trouve dans l'œuvre ou le parcours, ce qui précède.</p>\n<p><strong>③ Présentation du texte et problématique</strong> : de quoi parle-t-il, et la question à laquelle ton analyse va répondre (« Comment… ? En quoi… ? »).</p>\n<p><strong>④ Annonce des mouvements</strong> : « Nous étudierons d'abord… (lignes 1 à 5), puis… (lignes 6 à 12), enfin… »</p>\n</div>\n<p><strong>Exemple</strong> (« Le Dormeur du val », Rimbaud) :</p>\n<div class=\"analyse-lineaire-box\">\n<p>« Arthur Rimbaud est un poète de la fin du XIXe siècle. En octobre 1870, à seize ans et en pleine guerre franco-prussienne, il écrit « Le Dormeur du val », un sonnet. Le poème décrit un jeune soldat endormi dans un paysage de nature. Nous nous demanderons comment Rimbaud se sert de la beauté du paysage pour dénoncer l'horreur de la guerre. Nous verrons d'abord un décor accueillant (v. 1 à 4), puis le portrait du soldat endormi (v. 5 à 8), enfin la révélation de sa mort (v. 9 à 14). »</p>\n</div>\n<p>👉 Ta problématique et tes mouvements peuvent être différents de ceux de ta classe : ce qui compte, c'est qu'ils soient <strong>justifiés par le texte</strong>.</p>\n<h3>4. Repérer les mouvements</h3>\n<p>Un mouvement = une partie du texte qui a <strong>une idée directrice</strong>. Cherche ce qui <strong>change</strong> :</p>\n<ul>\n<li>le <strong>thème</strong> ou le lieu (on passe du paysage au personnage) ;</li>\n<li>l'<strong>énonciation</strong> (qui parle, à qui) et les <strong>temps verbaux</strong> ;</li>\n<li>le <strong>ton</strong> ou le registre (calme → tragique) ;</li>\n<li>la <strong>ponctuation</strong>, le <strong>rythme</strong>, les <strong>strophes</strong> (dans un poème, souvent un mouvement = une strophe ou deux).</li>\n</ul>\n<p>Donne à chaque mouvement un <strong>titre-idée</strong> (« un décor trompeusement paisible »), pas seulement des numéros de lignes.</p>\n<h3>5. Analyser un passage : Citer → Nommer → Interpréter</h3>\n<div class=\"retenir-box\">Pour <strong>chaque relevé</strong> : <strong>1.</strong> je <mark>cite</mark> un mot ou un groupe de mots précis ; <strong>2.</strong> je <mark>nomme</mark> le procédé (figure, temps, rythme, vocabulaire…) ; <strong>3.</strong> j'<mark>interprète</mark> : quel effet, quel sens, en lien avec ma problématique ? C'est la méthode AEI (Affirmer – Expliquer – Illustrer) appliquée au texte.</div>\n<p><strong>Trois exemples sur « Le Dormeur du val » :</strong></p>\n<ul>\n<li><strong>Citer</strong> : « où chante une rivière » (v. 1) · <strong>Nommer</strong> : personnification (la rivière « chante ») · <strong>Interpréter</strong> : la nature est vivante et chaleureuse, ce qui donne au lecteur une impression de paix.</li>\n<li><strong>Citer</strong> : « un trou de verdure » (v. 1) · <strong>Nommer</strong> : le mot « trou », banal, au sens ambigu · <strong>Interpréter</strong> : le lieu semble un refuge, mais ce mot annonce « deux trous rouges » au dernier vers (effet d'écho).</li>\n<li><strong>Citer</strong> : « Il a deux trous rouges au côté droit » (v. 14) · <strong>Nommer</strong> : chute brutale, phrase courte, couleur « rouges » qui s'oppose au vert et au bleu du décor · <strong>Interpréter</strong> : la violence éclate d'un coup et révèle que le soldat est mort.</li>\n</ul>\n<h3>6. Ta boîte à outils : quoi regarder ?</h3>\n<ul>\n<li><strong>Vocabulaire</strong> : champs lexicaux, mots répétés, sens propre et connotations.</li>\n<li><strong>Grammaire</strong> : temps et modes des verbes, types de phrases (déclarative, exclamative…), pronoms (qui parle ?), propositions.</li>\n<li><strong>Figures de style</strong> : comparaison, métaphore, personnification, hyperbole, antithèse, euphémisme, ironie, anaphore, gradation, oxymore (voir la fiche « Figures de style »).</li>\n<li><strong>Rythme et sons</strong> : longueur des vers (alexandrin, octosyllabe), césure, enjambement, rejet, allitérations et assonances.</li>\n<li><strong>Ponctuation</strong> : points, virgules, tirets, points d'exclamation, qui accélèrent ou ralentissent la lecture.</li>\n<li><strong>Registre</strong> : lyrique, tragique, pathétique, satirique… (voir « Registres & méthode bac »).</li>\n</ul>\n<h3>7. La conclusion</h3>\n<ol>\n<li><strong>Bilan</strong> : rappelle en une ou deux phrases ce que tu as montré, mouvement après mouvement.</li>\n<li><strong>Réponse à la problématique</strong> : tranche clairement.</li>\n<li><strong>Ouverture</strong> : un rapprochement avec un autre texte du parcours, de l'œuvre ou un autre auteur.</li>\n</ol>\n<h3>8. Les erreurs à éviter</h3>\n<div class=\"attention-box\">\n<strong>Paraphraser</strong> (redire sans analyser) · <strong>lister des figures</strong> sans expliquer l'effet · <strong>sauter</strong> d'un endroit à l'autre du texte · <strong>oublier la problématique</strong> · lire ses notes sans jamais regarder le jury · <strong>parler trop vite</strong> pour « finir à temps » · ne pas citer le texte précisément.\n</div>\n<h3>9. T'entraîner pendant les 30 minutes de préparation</h3>\n<ol>\n<li><strong>5 min</strong> : lis le texte deux fois, surligne ce qui te frappe.</li>\n<li><strong>10 min</strong> : trouve les mouvements et la problématique.</li>\n<li><strong>10 min</strong> : note pour chaque mouvement 3 ou 4 relevés (Citer – Nommer – Interpréter).</li>\n<li><strong>5 min</strong> : écris l'introduction et la conclusion en entier, tu les diras presque mot pour mot.</li>\n</ol>\n<p>Pour t'entraîner sur de vrais textes, reprends les fiches du parcours : <strong>T1 — Le dormeur du val</strong>, <strong>T2</strong>, <strong>T3</strong> (Rimbaud) puis <strong>T4</strong> et <strong>T5</strong> (Graffigny). Pour chacune, demande-toi : quels sont mes mouvements, et quelle est ma problématique ?</p>",
+  "flashcards": [
+   {
+    "q": "Analyse linéaire : définition",
+    "a": "Expliquer un texte dans l'ordre, mouvement par mouvement, en montrant comment il fabrique du sens (procédés → effets). Ni paraphrase, ni liste de figures.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Différence analyse linéaire / commentaire composé",
+    "a": "Linéaire : on suit le texte dans l'ordre, par mouvements. Commentaire : on regroupe les idées par axes, en allant et venant dans le texte.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Oral du bac de français : durée et notes de l'exposé",
+    "a": "30 min de préparation. Exposé de 12 min (12 pts) : lecture à voix haute 2 pts, explication linéaire 8 pts, question de grammaire 2 pts. Puis entretien de 8 min (8 pts).",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Les 4 parties de l'exposé",
+    "a": "Lecture à voix haute → introduction → analyse par mouvements → conclusion.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Introduction : les 4 phrases",
+    "a": "① auteur et œuvre ② place du passage ③ présentation du texte + problématique ④ annonce des mouvements.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Qu'est-ce qu'un mouvement ?",
+    "a": "Une partie du texte qui a une idée directrice. On la repère à un changement : thème, lieu, énonciation, temps verbaux, ton, ponctuation, strophe.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Combien de mouvements pour un texte d'une vingtaine de lignes ?",
+    "a": "En général 2 à 4. Donne à chacun un titre-idée, pas seulement des numéros de lignes.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Méthode pour chaque relevé",
+    "a": "Citer (mot ou groupe précis) → Nommer (le procédé) → Interpréter (l'effet, en lien avec la problématique).",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Que signifie AEI ?",
+    "a": "Affirmer l'idée, Expliquer avec un procédé précis, Illustrer par une citation analysée.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Pourquoi ne pas faire une liste de figures de style ?",
+    "a": "Une figure seule ne prouve rien : seule son effet sur le sens compte pour répondre à la problématique.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Que regarder dans un texte ? (boîte à outils)",
+    "a": "Vocabulaire, grammaire (temps, types de phrases, pronoms), figures de style, rythme et sonorités, ponctuation, registre.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "La conclusion : 3 éléments",
+    "a": "Bilan des mouvements → réponse claire à la problématique → ouverture (autre texte, œuvre ou auteur).",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Erreurs fréquentes à l'oral",
+    "a": "Paraphraser, lister des figures, sauter dans le texte, oublier la problématique, lire ses notes sans regarder le jury, parler trop vite.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Le Dormeur du val : problématique possible",
+    "a": "Comment Rimbaud se sert de la beauté du paysage pour dénoncer l'horreur de la guerre ?",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Le Dormeur du val : trois mouvements possibles",
+    "a": "v. 1-4 un décor accueillant · v. 5-8 le portrait du soldat endormi · v. 9-14 la révélation de sa mort (chute : « deux trous rouges au côté droit »).",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   }
+  ],
+  "exercices": [
+   {
+    "niveau": "Facile",
+    "enonce": "<p>Voici un début d'analyse : <em>« Dans ce vers il y a une personnification. »</em> (à propos de « où chante une rivière »).</p><p>Pourquoi cette phrase est-elle incomplète ? Réécris-la en suivant la méthode <strong>Citer → Nommer → Interpréter</strong>.</p>",
+    "aide": "Il manque la citation précise et surtout l'effet produit. Que ressent le lecteur devant une rivière qui « chante » ?",
+    "correction": "<p>Elle est incomplète : elle <strong>nomme</strong> le procédé mais ne <strong>cite</strong> pas précisément et n'<strong>interprète</strong> pas.</p><p><strong>Version complète</strong> : « Au vers 1, <em>« où chante une rivière »</em> contient une <strong>personnification</strong> : la rivière « chante » comme un être vivant. La nature paraît <strong>chaleureuse et vivante</strong>, ce qui installe une impression de paix qui rend la chute finale encore plus choquante. »</p>"
+   },
+   {
+    "niveau": "Moyen",
+    "enonce": "<p>Pour « Le Dormeur du val », propose un <strong>découpage en mouvements</strong> avec, pour chacun, les numéros de vers et un titre-idée. Justifie le dernier mouvement par un changement précis dans le texte.</p>",
+    "aide": "Pense au sonnet : deux quatrains, puis deux tercets. Qu'est-ce qui change quand le soldat « sourit » et qu'on arrive au dernier vers ?",
+    "correction": "<p><strong>Proposition</strong> :</p><ul><li><strong>v. 1 à 4</strong> — un décor accueillant : la nature vivante, lumineuse (« chante », « soleil », « rayons »).</li><li><strong>v. 5 à 8</strong> — le portrait du soldat endormi : sa jeunesse, son attitude paisible dans la nature.</li><li><strong>v. 9 à 14</strong> — le sommeil devient suspect puis la révélation : le soldat « a froid », ne frissonne pas, et la chute (v. 14) montre qu'il est mort.</li></ul><p><strong>Justification du dernier mouvement</strong> : le ton change (l'impératif « Nature, berce-le » exprime une tendresse inquiète), puis la <strong>chute</strong> « Il a deux trous rouges au côté droit » révèle la mort d'un coup, par une phrase courte qui contraste avec la douceur du reste du poème.</p><p>D'autres découpages sont possibles s'ils sont justifiés par le texte.</p>"
+   },
+   {
+    "niveau": "Moyen",
+    "enonce": "<p>Choisis un texte de ton parcours (par exemple T2 ou T3 de Rimbaud) et écris les <strong>4 phrases de l'introduction</strong> : ① auteur et œuvre, ② place du passage, ③ présentation du texte + problématique, ④ annonce des mouvements.</p>",
+    "aide": "Reprends le modèle de l'exemple « Le Dormeur du val » dans le cours et remplace les informations par celles de ton texte.",
+    "correction": "<p>Il n'y a pas une seule bonne réponse. Vérifie ces points :</p><ul><li>① l'auteur, le titre, la date et le mouvement ou le genre sont donnés ;</li><li>② tu dis où se trouve le passage (recueil, œuvre, parcours) ;</li><li>③ ta <strong>problématique</strong> est une vraie question (« Comment… ? En quoi… ? ») à laquelle le texte permet de répondre ;</li><li>④ tu annonces tes mouvements <strong>dans l'ordre du texte</strong>, avec les lignes ou les vers.</li></ul><p>Entraîne-toi à la dire à voix haute en moins de 1 minute 30.</p>"
+   }
+  ]
  }
 };
 

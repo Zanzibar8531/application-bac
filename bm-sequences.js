@@ -96,7 +96,8 @@
       { id: "fr-methode", name: "Méthode & outils d'analyse", icon: "📝", parts: [
         "Figures de style",
         "Mouvements littéraires",
-        "Registres & méthode bac" ] },
+        "Registres & méthode bac",
+        "L'analyse linéaire : la méthode pas à pas" ] },
       { id: "fr-rimbaud", name: "Rimbaud — les poèmes du parcours", icon: "🌿", parts: [
         "T1 — Le dormeur du val",
         "T2 — Roman (Rimbaud)",
@@ -340,6 +341,7 @@
       var badge = isRead(curSubject, p) ? '<span class="chcard-badge badge-read">✅ Lue ' + (typeof fmtShortDate === 'function' ? fmtShortDate(chapters(curSubject)[p].lastRead) : '') + '</span>'
         : (i === firstUnread ? '<span class="chcard-badge badge-recent">📍 À lire maintenant</span>' : '<span class="chcard-badge badge-new">🆕 Nouveau</span>');
       return '<div class="chcard" role="button" tabindex="0" data-ch="' + esc(p) + '">' +
+        '<button type="button" class="bm-rev-del" data-delpart="' + esc(p) + '" title="Supprimer ' + (e.seq.pages ? 'cette page' : 'ce chapitre') + '" aria-label="Supprimer">🗑️</button>' +
         '<div class="chcard-name">' + unit(e.seq) + ' ' + (i + 1) + '/' + e.parts.length + ' — ' + esc(p) + '</div>' +
         '<div class="chcard-meta"><span>📋 ' + n + ' carte' + (n > 1 ? 's' : '') + '</span>' +
         (due > 0 ? '<span style="color:#4f46e5">⏰ ' + due + ' à réviser</span>' : '') + '</div>' + badge + '</div>';
@@ -351,6 +353,8 @@
     document.getElementById('bm-seq-back').onclick = function () { window.goModeChapters('cours'); };
     var grid = document.querySelector('.chapters-grid');
     function open(ev) {
+      var dp = ev.target.closest && ev.target.closest('[data-delpart]');
+      if (dp) { ev.preventDefault(); ev.stopPropagation(); return delPart(dp.getAttribute('data-delpart'), id); }
       var c = ev.target.closest && ev.target.closest('.chcard[data-ch]'); if (!c) return;
       if (ev.type === 'keydown') { if (ev.key !== 'Enter' && ev.key !== ' ') return; ev.preventDefault(); }
       window.bmSeqOpen(c.getAttribute('data-ch'));
@@ -358,6 +362,19 @@
     grid.addEventListener('click', open); grid.addEventListener('keydown', open);
   };
 
+
+
+  /* ---------- Supprimer une page / un chapitre d'une séquence ---------- */
+  function delPart(name, seqId) {
+    if (typeof bmCanEdit === 'function' && !bmCanEdit()) return typeof bmDenyEdit === 'function' ? bmDenyEdit() : false;
+    var n = ((chapters(curSubject)[name] || {}).flashcards || []).length;
+    customConfirm({
+      icon: '🗑️', title: 'Supprimer ' + (/ — page \d+$/.test(name) ? 'cette page' : 'ce chapitre') + ' ?',
+      message: '« ' + name + ' » et ses ' + n + ' carte' + (n > 1 ? 's' : '') + ' seront supprimés définitivement. Cette action est irréversible.',
+      confirmLabel: 'Supprimer', cancelLabel: 'Annuler', danger: true,
+      onConfirm: function () { delete db[curSubject][name]; save(); window.goSequence(seqId); }
+    });
+  }
 
   /* ---------- Page « Révisions Bac » ---------- */
   window.goRev = function () {
@@ -504,11 +521,24 @@
     var bar = document.createElement('div'); bar.className = 'bm-pages-bar';
     var h = '<span class="bm-pages-t">📄 Pages</span><span class="bm-pages-tabs">';
     list.forEach(function (n, i) { h += '<button type="button" class="bm-page-tab' + (n === curChapter ? ' on' : '') + '" data-ch="' + esc(n) + '" title="' + esc(n) + '">' + (i + 1) + '</button>'; });
-    h += '</span><button type="button" class="bm-page-new">+ Nouvelle page</button>';
+    h += '</span><button type="button" class="bm-page-new">+ Nouvelle page</button>' + (list.length > 1 ? '<button type="button" class="bm-page-del" title="Supprimer cette page" aria-label="Supprimer cette page">🗑️</button>' : '');
     bar.innerHTML = h;
     bar.addEventListener('click', function (ev) {
       var b = ev.target.closest && ev.target.closest('button'); if (!b) return;
       if (b.classList.contains('bm-page-new')) return newPage();
+      if (b.classList.contains('bm-page-del')) {
+        if (typeof bmCanEdit === 'function' && !bmCanEdit()) return typeof bmDenyEdit === 'function' ? bmDenyEdit() : false;
+        var cur = curChapter, k = list.indexOf(cur), nb = (chapters(curSubject)[cur] || {}).flashcards;
+        return customConfirm({
+          icon: '🗑️', title: 'Supprimer cette page ?', message: '« ' + cur + ' » et ses ' + (nb ? nb.length : 0) + ' cartes seront supprimées définitivement.',
+          confirmLabel: 'Supprimer', cancelLabel: 'Annuler', danger: true,
+          onConfirm: function () {
+            delete db[curSubject][cur]; save();
+            var rest = list.filter(function (x) { return x !== cur && chapters(curSubject)[x]; });
+            curChapter = rest[Math.max(0, k - 1)] || rest[0]; curTab = 'edit'; renderChapter();
+          }
+        });
+      }
       var ch = b.getAttribute('data-ch');
       if (ch && ch !== curChapter && chapters(curSubject)[ch]) { curChapter = ch; curTab = 'edit'; renderChapter(); window.scrollTo(0, 0); }
     });
@@ -572,6 +602,7 @@
     '.bm-pages-tabs{display:flex;gap:6px;flex-wrap:wrap}' +
     '.bm-page-tab{font:inherit;font-weight:700;min-width:34px;padding:6px 10px;border-radius:9px;border:1px solid var(--border,rgba(120,120,140,.4));background:transparent;color:inherit;cursor:pointer}' +
     '.bm-page-tab.on{background:var(--accent,#4f46e5);color:#fff;border-color:transparent}' +
+    '.bm-page-del{font:inherit;border:0;background:rgba(120,120,140,.18);border-radius:9px;padding:6px 9px;cursor:pointer}' +
     '.bm-page-new{font:inherit;font-weight:700;font-size:.85rem;margin-left:auto;padding:6px 12px;border-radius:9px;border:1px dashed var(--accent,#4f46e5);background:transparent;color:var(--accent,#4f46e5);cursor:pointer}' +
     '.bm-seq-parts{margin:8px 0 6px;font-size:.76rem;line-height:1.35;color:var(--muted,#888)}' +
     '.bm-seq-parts div{padding:1px 0}.bm-seq-parts .r{opacity:.65}' +

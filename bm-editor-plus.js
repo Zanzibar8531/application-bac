@@ -70,11 +70,12 @@
     let b = $('bm-imgbar');
     if (!b) {
       b = document.createElement('div'); b.id = 'bm-imgbar'; b.hidden = true;
-      b.innerHTML = '<button type="button" data-w="35%">Petite</button><button type="button" data-w="60%">Moyenne</button><button type="button" data-w="100%">Grande</button><button type="button" data-del="1" class="del">🗑 Supprimer</button>';
+      b.innerHTML = '<button type="button" data-rot="-90" title="Tourner à gauche de 90°">⟲ 90°</button><button type="button" data-rot="90" title="Tourner à droite de 90°">⟳ 90°</button><button type="button" data-w="35%">Petite</button><button type="button" data-w="60%">Moyenne</button><button type="button" data-w="100%">Grande</button><button type="button" data-del="1" class="del">🗑 Supprimer</button>';
       b.addEventListener('mousedown', e => e.preventDefault());
       b.addEventListener('click', e => {
         const t = e.target.closest('button'); if (!t || !imgTarget) return;
         const ed = $('editor');
+        if (t.dataset.rot) { rotateImg(imgTarget, +t.dataset.rot).then(() => { if (ed) ed.dispatchEvent(new Event('input', { bubbles: true })); }); b.hidden = true; imgTarget = null; return; }
         if (t.dataset.del) { const box = imgTarget.closest('.user-graph') || imgTarget; box.remove(); }
         else imgTarget.style.width = t.dataset.w;
         b.hidden = true; imgTarget = null;
@@ -92,6 +93,83 @@
     bb.hidden = false; bb.style.top = Math.max(8, r.top - 46) + 'px'; bb.style.left = Math.max(8, Math.min(window.innerWidth - 300, r.left)) + 'px';
   });
   window.addEventListener('scroll', () => { const b = $('bm-imgbar'); if (b) b.hidden = true; }, true);
+
+
+  /* ---------- rotation (les pixels sont vraiment tournés : la mise en page suit) ---------- */
+  function rotateDataUrl(src, deg) {
+    return new Promise((resolve, reject) => {
+      const im = new Image();
+      im.onload = () => {
+        const q = ((deg % 360) + 360) % 360, swap = q === 90 || q === 270;
+        const c = document.createElement('canvas'); c.width = swap ? im.naturalHeight : im.naturalWidth; c.height = swap ? im.naturalWidth : im.naturalHeight;
+        const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+        x.translate(c.width / 2, c.height / 2); x.rotate(q * Math.PI / 180); x.drawImage(im, -im.naturalWidth / 2, -im.naturalHeight / 2);
+        try { resolve(c.toDataURL('image/jpeg', 0.85)); } catch (e) { reject(e); }
+      };
+      im.onerror = () => reject(new Error('image illisible'));
+      im.src = src;
+    });
+  }
+  function rotateImg(img, deg) {
+    return rotateDataUrl(img.getAttribute('src'), deg).then(d => { img.setAttribute('src', d); }).catch(() => { try { showToast('Impossible de tourner cette image.', 'warn'); } catch (e) { /* ignoré */ } });
+  }
+
+  /* ---------- lecture : toucher une image l'ouvre en grand (zoom + rotation) ---------- */
+  function openLightbox(srcUrl) {
+    let cur = srcUrl, zoom = 1;
+    const ov = document.createElement('div'); ov.id = 'bm-lightbox';
+    ov.innerHTML = '<div class="lb-top"><button type="button" data-a="rl" aria-label="Tourner à gauche">⟲ 90°</button><button type="button" data-a="rr" aria-label="Tourner à droite">⟳ 90°</button>' +
+      '<button type="button" data-a="zo" aria-label="Zoom moins">−</button><button type="button" data-a="zi" aria-label="Zoom plus">＋</button><button type="button" data-a="x" class="lb-x" aria-label="Fermer">✕</button></div>' +
+      '<div class="lb-stage"><img alt="Image agrandie"></div>';
+    const im = ov.querySelector('img'), stage = ov.querySelector('.lb-stage');
+    const apply = () => { im.src = cur; im.style.width = (zoom * 100) + '%'; im.style.maxWidth = zoom > 1 ? 'none' : '100%'; im.style.maxHeight = zoom > 1 ? 'none' : '100%'; };
+    const close = () => { ov.remove(); document.removeEventListener('keydown', onKey); };
+    const onKey = e => { if (e.key === 'Escape') close(); };
+    ov.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (!b) { if (e.target === stage || e.target === ov) close(); else if (e.target === im) { zoom = zoom > 1 ? 1 : 2; apply(); } return; }
+      const a = b.dataset.a;
+      if (a === 'x') return close();
+      if (a === 'zi') { zoom = Math.min(5, zoom + 0.5); apply(); }
+      else if (a === 'zo') { zoom = Math.max(1, zoom - 0.5); apply(); }
+      else rotateDataUrl(cur, a === 'rr' ? 90 : -90).then(d => { cur = d; apply(); }).catch(() => {});
+    });
+    document.addEventListener('keydown', onKey);
+    document.body.appendChild(ov); apply();
+  }
+  document.addEventListener('click', e => {
+    const img = e.target.tagName === 'IMG' ? e.target : null; if (!img) return;
+    if (img.closest('#editor, #bm-lightbox, #bm-imgbar, a, button')) return;
+    if (!img.closest('.cours-body, .user-graph, .ws-box, .exo-body, .enonce, .correction')) return;
+    const src = img.currentSrc || img.getAttribute('src'); if (src && /^data:image\//.test(src)) openLightbox(src);
+  });
+
+  /* ---------- touche Tab dans l'éditeur : retrait (comme un vrai traitement de texte) au lieu de quitter le texte ---------- */
+  let escHit = false;
+  document.addEventListener('keydown', e => {
+    const ed = $('editor'); if (!ed || !ed.contains(e.target)) return;
+    if (e.key === 'Escape') { escHit = true; return; }
+    if (e.key !== 'Tab' || e.ctrlKey || e.altKey || e.metaKey) { escHit = false; return; }
+    if (escHit) { escHit = false; return; }                 // Échap puis Tab : on laisse sortir de l'éditeur (clavier / accessibilité)
+    const sel = window.getSelection(); if (!sel || !sel.rangeCount) return;
+    e.preventDefault();
+    const node = sel.anchorNode && (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement);
+    const cell = node && node.closest('td, th');
+    if (cell && ed.contains(cell)) {                         // dans un tableau : cellule suivante / précédente
+      const cells = Array.from(cell.closest('table').querySelectorAll('td, th')), i = cells.indexOf(cell), nx = cells[i + (e.shiftKey ? -1 : 1)];
+      if (nx) { const r = document.createRange(); r.selectNodeContents(nx); r.collapse(true); sel.removeAllRanges(); sel.addRange(r); return; }
+    }
+    if (node && node.closest('li') && ed.contains(node.closest('li'))) { document.execCommand(e.shiftKey ? 'outdent' : 'indent'); return; }
+    if (e.shiftKey) {                                         // retire jusqu'à 4 espaces juste avant le curseur
+      for (let k = 0; k < 4; k++) {
+        const r = sel.getRangeAt(0); if (!r.collapsed || r.startContainer.nodeType !== 3 || r.startOffset === 0) break;
+        const ch = r.startContainer.textContent[r.startOffset - 1]; if (ch !== '\u00a0' && ch !== ' ') break;
+        document.execCommand('delete');
+      }
+      return;
+    }
+    document.execCommand('insertHTML', false, '&nbsp;&nbsp;&nbsp;&nbsp;');
+  }, true);
 
   /* ---------- aperçu en direct + compteur de mots ---------- */
   function updatePreview() {
