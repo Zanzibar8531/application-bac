@@ -355,6 +355,218 @@ flashcards:[
 {q:"Que se passe-t-il quand on appuie sur S2, puis sur S1 ?",a:"S2 : bobine de KM1 alimentée, moteur en marche, auto-maintien. S1 : bobine coupée, KM1 retombe, moteur arrêté."}
 ]},
 
+"Charges sur les structures — fiche de révision (TD synthèse)": {
+  "cours": "<h2>1. Les actions sur une structure</h2>\n<p>Une structure porteuse doit résister à des <b>actions</b> (agressions extérieures). Pour chacune on précise 4 choses :</p>\n<table>\n<tr><th>Critère</th><th>Question</th><th>Exemples</th></tr>\n<tr><td><b>Nature</b></td><td>Quel phénomène ?</td><td>pesanteur, vent, neige, séisme</td></tr>\n<tr><td><b>Fréquence</b></td><td>Quand / combien de fois ?</td><td><b>permanente</b> (poids), <b>variable</b> (occupation, neige, vent), <b>accidentelle</b> (séisme, incendie, choc)</td></tr>\n<tr><td><b>Localisation</b></td><td>Sur quel élément ?</td><td>la charpente (neige), le tablier (camions), les fondations (séisme)</td></tr>\n<tr><td><b>Intensité</b></td><td>Quelle importance ?</td><td>poids des camions, épaisseur de neige, force du vent, magnitude</td></tr>\n</table>\n<div class=\"callout\"><b>À retenir :</b> les structures doivent résister à des actions nombreuses et variées. Les effets des actions sont à évaluer pour protéger la structure.</div>\n<p><b>Effets possibles :</b> déformations (si l'action est trop forte), déplacements d'éléments, ruptures d'éléments. Exemples du TD : tour de Pise = tassement du sol d'un seul côté ; bus dans un trou = effondrement du sol sous la route (fuite d'eau).</p>\n<p><b>Dispositifs de protection :</b> joint de dilatation (dilatation thermique), contreventement (efforts horizontaux : vent, séisme), amortisseur de haubans (vibrations).</p>\n\n<h2>2. Les types d'actions et leur modélisation</h2>\n<ul>\n<li><b>Actions mécaniques</b> : elles provoquent des effets (déformation, déplacement, rupture).</li>\n<li><b>Phénomènes physiques</b> : ex. la température provoque dilatation ou retrait.</li>\n<li><b>Actions chimiques</b> : acides, sulfates... dégradent les matériaux.</li>\n</ul>\n<p>Selon <b>où</b> elles s'exercent :</p>\n<table>\n<tr><th>Type</th><th>S'exerce sur</th><th>Exemple</th><th>Unité</th></tr>\n<tr><td>Volumique</td><td>un volume</td><td>le poids</td><td>N/m³</td></tr>\n<tr><td>Surfacique</td><td>une surface</td><td>vent, pression de l'eau, dalle</td><td>N/m² ou kN/m²</td></tr>\n<tr><td>Linéique</td><td>une ligne</td><td>muret sur une poutre</td><td>N/m</td></tr>\n<tr><td>Ponctuelle</td><td>un point</td><td>un poteau sur sa fondation</td><td>N</td></tr>\n</table>\n<div class=\"callout\"><b>Modélisation :</b> on représente les actions mécaniques par des <b>flèches sur l'élément qui subit l'action</b> (la flèche donne la direction ; sa longueur / son nombre donne l'intensité).</div>\n<p><b>Exemple Q5 :</b> sur la poutre, flèches vers le bas pour la charge du <i>muret</i> (en haut) et pour la charge de la <i>dalle</i> (en dessous), et flèches vers le haut pour les appuis (poteaux). On sépare les charges selon leur provenance.</p>\n\n<h2>3. Le poids de la structure (charge permanente)</h2>\n<p>Le poids propre s'exerce en permanence : c'est la <b>charge permanente</b>. Forte intensité dans un bâtiment.</p>\n<table>\n<tr><th>Élément</th><th>Formule de la masse</th><th>Unité</th></tr>\n<tr><td>Volume (poteau, fondation)</td><td>m = masse volumique ρ × volume V</td><td>kg/m³ × m³</td></tr>\n<tr><td>Surface (dalle)</td><td>m = masse surfacique × surface S</td><td>kg/m² × m²</td></tr>\n<tr><td>Ligne (poutre, muret)</td><td>m = masse linéique × <b>longueur</b> L</td><td>kg/m × m</td></tr>\n</table>\n<div class=\"callout\"><b>Poids en newtons :</b> P (N) = m (kg) × g, avec g = 9,81 m/s² (souvent arrondi à 10 en classe).</div>\n<p><b>Masse surfacique</b> = ρ × épaisseur. <b>Masse linéique</b> = ρ × section (en m²). Attention : sur la feuille c'est écrit « × volume » pour le linéique, c'est une coquille : c'est bien × longueur.</p>\n<p>Béton armé : ρ = 2500 kg/m³.</p>\n\n<h3>Résultats du TD (béton armé)</h3>\n<table>\n<tr><th>Élément</th><th>Calcul</th><th>Masse</th><th>Poids (g=9,81)</th><th>Poids (g=10)</th></tr>\n<tr><td>Poteau 0,2×0,2×2,8</td><td>0,112 m³ × 2500</td><td>280 kg</td><td>2 747 N</td><td>2 800 N</td></tr>\n<tr><td>Fondation 0,6×0,6×0,4</td><td>0,144 m³ × 2500</td><td><b>360 kg</b></td><td>3 532 N</td><td>3 600 N</td></tr>\n<tr><td>Poutre 0,2×0,2 (5 m)</td><td>0,04 m² × 2500 = 100 kg/m</td><td>500 kg</td><td>981 N/m → 4 905 N</td><td>1 000 N/m → 5 000 N</td></tr>\n<tr><td>Muret 0,2×0,8 (5 m)</td><td>0,16 m² × 2500 = 400 kg/m</td><td>2 000 kg</td><td>3 924 N/m → 19 620 N</td><td>4 000 N/m → 20 000 N</td></tr>\n<tr><td>Dalle ép. 0,2 m</td><td>0,2 × 2500 = 500 kg/m²</td><td>—</td><td>4 905 N/m²</td><td>5 000 N/m²</td></tr>\n</table>\n\n<h2>4. Les charges verticales : « qui supporte qui ? »</h2>\n<p>La pesanteur est verticale descendante. On suit le chemin des charges grâce à l'<b>organigramme des porteurs</b> : la <b>fondation</b> est le premier élément de la chaîne structurelle (elle transmet au sol) ; le dernier élément est celui qui ne porte rien.</p>\n<p><b>Chaîne du TD :</b> Fondations → Poteaux → Poutres → Dalle → Murets. (Dessin : les flèches vont de celui qui porte vers celui qui est porté.)</p>\n\n<h2>5. Transmission des charges : la surface d'influence</h2>\n<ul>\n<li>Dalle portée par <b>2 poutres</b> : chaque poutre porte une <b>demi-surface</b>.</li>\n<li>Dalle portée par <b>plus de 2 poutres</b> : on trace des lignes à <b>45°</b> depuis les angles ; chaque poutre porte la surface de son côté.</li>\n</ul>\n<div class=\"callout\"><b>La surface d'influence de la dalle définit les charges reprises par les poutres.</b></div>\n<h3>Descente de charges au niveau d'un poteau (TD)</h3>\n<p>Dalle 5 m × 5 m sur 2 poutres → 12,5 m² par poutre → 6,25 m² par poteau (2 poteaux par poutre). Poids repris par la fondation d'un poteau (g = 10) :</p>\n<table>\n<tr><th>Élément</th><th>Poids</th></tr>\n<tr><td>Muret (moitié de 20 000 N)</td><td>10 000 N</td></tr>\n<tr><td>Poutre (moitié de 5 000 N)</td><td>2 500 N</td></tr>\n<tr><td>Dalle (6,25 m² × 5 000 N/m²)</td><td>31 250 N</td></tr>\n<tr><td>Poteau</td><td>2 800 N</td></tr>\n<tr><td>Fondation</td><td>3 600 N</td></tr>\n<tr><td><b>Total</b></td><td><b>50 150 N</b></td></tr>\n</table>\n<p><b>Pression sur le sol :</b> σ = F / S = 50 150 / 0,36 = 139 306 Pa ≈ 139 kPa (= 139 kN/m²). Avec g = 9,81 : 49 197 N → ≈ 137 kPa.</p>\n<p>1 Pa = 1 N/m² ; 1 kN/m² = 1 kPa = 1000 Pa.</p>\n\n<h2>6. Les charges d'exploitation (utilisateurs)</h2>\n<p>Charges <b>variables</b> dues à l'usage. Elles sont <b>réglementaires</b> (Eurocodes) et dépendent du type de construction. Si la charge est répartie : <b>qk</b> (kN/m²). Si elle est concentrée : <b>Qk</b> (kN).</p>\n<table>\n<tr><th>Catégorie</th><th>Usage</th><th>qk (kN/m²)</th><th>Qk (kN)</th></tr>\n<tr><td>A</td><td>Habitation (planchers)</td><td>1,5 à 2,0</td><td>2,0 à 3,0</td></tr>\n<tr><td>B</td><td>Bureaux</td><td>2,0 à 3,0</td><td>1,5 à 4,5</td></tr>\n<tr><td>C1</td><td>Tables : écoles, cafés, restaurants</td><td>2,0 à 3,0</td><td>3,0 à 4,0</td></tr>\n<tr><td>C2</td><td>Sièges fixes : cinéma, théâtre, église</td><td>3,0 à 4,0</td><td>2,5 à 7,0</td></tr>\n<tr><td>C3</td><td>Sans obstacle : musée, gare, hall</td><td>3,0 à 5,0</td><td>4,0 à 7,0</td></tr>\n<tr><td>C4</td><td>Activités physiques : dancing, gymnase, scène</td><td>4,5 à 5,0</td><td>3,5 à 7,0</td></tr>\n<tr><td><b>C5</b></td><td><b>Foules : salle de concert, salle de sport, tribunes</b></td><td><b>5,0 à 7,5</b></td><td><b>3,5 à 4,5</b></td></tr>\n<tr><td>D1 / D2</td><td>Commerces / grands magasins</td><td>4,0 à 5,0</td><td>3,5 à 7,0</td></tr>\n</table>\n<div class=\"callout\"><b>Piège :</b> « salle de concert » = <b>C5</b> (pas C4). Maison individuelle = <b>A</b>, planchers : 1,5 à 2,0 kN/m² ou 2,0 à 3,0 kN en charge concentrée.</div>\n<p>Pour passer en pression : 1 kN/m² = 1000 N/m². Charge d'exploitation sur une surface = qk × surface.</p>\n\n<h2>7. Méthode pour l'exercice « abri bus »</h2>\n<ol>\n<li><b>Analyser les composants</b> : fondations/dalle béton, poteaux (montants), ossature et toit, parois vitrées, banc.</li>\n<li><b>Identifier les charges</b> : permanentes (poids propre toit, vitres, banc), variables (neige sur le toit, vent sur les vitres et le toit, usagers sur le banc), accidentelles (choc, vandalisme).</li>\n<li><b>Modèle mécanique plan</b> : vue de face, poteaux verticaux, poutre/toit horizontal, appuis au sol.</li>\n<li><b>Modéliser les actions</b> : flèches vers le bas sur le toit (poids + neige), flèches horizontales sur la façade (vent), flèche ponctuelle sur le banc.</li>\n<li><b>Organigramme de descente de charges</b> : Fondations → Poteaux → Toit (ossature) → Couverture/neige (et vitres portées par les poteaux).</li>\n</ol>\n<p><b>Calcul de masse :</b> toujours convertir en m (cm → ÷100, mm → ÷1000) avant de multiplier par ρ.</p>\n\n<h2>8. Pièges classiques</h2>\n<ul>\n<li>Oublier de convertir les unités (cm → m).</li>\n<li>Confondre masse (kg) et poids (N).</li>\n<li>Muret / poutre : section (m²) × ρ = kg <b>par mètre</b> ; il faut ensuite × longueur.</li>\n<li>Dalle sur 2 poutres : demi-surface ; sur 4 poutres : lignes à 45°.</li>\n<li>σ = F / S en Pa ; ne pas oublier de convertir en kPa si on te le demande.</li>\n</ul>",
+  "flashcards": [
+    {
+      "q": "Quels sont les 4 critères pour décrire une action sur une structure ?",
+      "a": "Nature, fréquence, localisation, intensité."
+    },
+    {
+      "q": "Quelles sont les 3 fréquences d'une action ?",
+      "a": "Permanente (poids), variable (occupation, neige, vent), accidentelle (séisme, incendie, choc)."
+    },
+    {
+      "q": "Le poids propre d'une structure : quelle fréquence ?",
+      "a": "Permanente : c'est la charge permanente (ou charge de poids propre)."
+    },
+    {
+      "q": "Un séisme : quelle fréquence ?",
+      "a": "Accidentelle (rare mais très forte)."
+    },
+    {
+      "q": "Quels effets une action trop forte peut-elle provoquer ?",
+      "a": "Des déformations, des déplacements d'éléments, des ruptures d'éléments."
+    },
+    {
+      "q": "Rôle d'un joint de dilatation ?",
+      "a": "Absorber les variations de longueur dues à la température (dilatation / retrait thermique)."
+    },
+    {
+      "q": "Rôle d'un contreventement ?",
+      "a": "Stabiliser la structure face aux efforts horizontaux (vent, séisme)."
+    },
+    {
+      "q": "Rôle d'un amortisseur de haubans ?",
+      "a": "Réduire les vibrations des câbles d'un pont."
+    },
+    {
+      "q": "Action volumique : sur quoi s'exerce-t-elle ? Exemple ?",
+      "a": "Sur un volume. Exemple : le poids."
+    },
+    {
+      "q": "Action surfacique : sur quoi ? Exemples ?",
+      "a": "Sur une surface. Exemples : pression du vent, pression de l'eau, charge de la dalle."
+    },
+    {
+      "q": "Action linéique : sur quoi ? Exemple ?",
+      "a": "Sur une ligne (surface assimilable à une ligne). Exemple : un muret posé sur une poutre."
+    },
+    {
+      "q": "Action ponctuelle : sur quoi ? Exemple ?",
+      "a": "Sur un point. Exemple : un poteau sur sa fondation."
+    },
+    {
+      "q": "Comment modélise-t-on une action mécanique ?",
+      "a": "Par des flèches placées sur l'élément qui subit l'action (direction et intensité)."
+    },
+    {
+      "q": "Formule de la masse d'un élément volumique ?",
+      "a": "m = masse volumique × volume (kg/m³ × m³)."
+    },
+    {
+      "q": "Formule de la masse d'une dalle ?",
+      "a": "m = masse surfacique × surface (kg/m² × m²). Masse surfacique = ρ × épaisseur."
+    },
+    {
+      "q": "Formule de la masse d'une poutre ou d'un muret ?",
+      "a": "m = masse linéique × longueur (kg/m × m). Masse linéique = ρ × section."
+    },
+    {
+      "q": "Formule du poids ?",
+      "a": "P (N) = m (kg) × g, avec g = 9,81 m/s² (≈ 10)."
+    },
+    {
+      "q": "Masse volumique du béton armé ?",
+      "a": "2500 kg/m³."
+    },
+    {
+      "q": "Masse linéique d'une poutre béton 0,2 m × 0,2 m ?",
+      "a": "0,04 m² × 2500 = 100 kg/m."
+    },
+    {
+      "q": "Masse surfacique d'une dalle béton de 20 cm ?",
+      "a": "0,2 × 2500 = 500 kg/m²  (≈ 5000 N/m² avec g = 10)."
+    },
+    {
+      "q": "Quel est le premier élément de la chaîne structurelle ?",
+      "a": "La fondation (elle transmet les charges au sol)."
+    },
+    {
+      "q": "Ordre de la chaîne des charges dans le TD ?",
+      "a": "Fondations → poteaux → poutres → dalle → murets (la charge descend vers le sol)."
+    },
+    {
+      "q": "Dalle portée par 2 poutres : surface d'influence ?",
+      "a": "Chaque poutre porte une demi-surface de dalle."
+    },
+    {
+      "q": "Dalle portée par plus de 2 poutres : comment trouver les surfaces ?",
+      "a": "Lignes de répartition tracées à 45° depuis les angles."
+    },
+    {
+      "q": "La surface d'influence de la dalle définit quoi ?",
+      "a": "Les charges reprises par les poutres."
+    },
+    {
+      "q": "Formule de la contrainte (pression) sur le sol ?",
+      "a": "σ = F / S, en Pa (= N/m²)."
+    },
+    {
+      "q": "1 kN/m² = ?",
+      "a": "1 kPa = 1000 Pa = 1000 N/m²."
+    },
+    {
+      "q": "Les charges d'exploitation : quelle fréquence, d'où viennent-elles ?",
+      "a": "Variables ; réglementaires (Eurocodes), dépendent du type de construction."
+    },
+    {
+      "q": "Différence qk et Qk ?",
+      "a": "qk = charge répartie (kN/m²) ; Qk = charge concentrée (kN)."
+    },
+    {
+      "q": "Charge d'exploitation d'un plancher de maison individuelle ?",
+      "a": "Catégorie A : qk = 1,5 à 2,0 kN/m² (Qk = 2,0 à 3,0 kN)."
+    },
+    {
+      "q": "Charge d'exploitation d'une salle de concert ?",
+      "a": "Catégorie C5 : qk = 5,0 à 7,5 kN/m² (Qk = 3,5 à 4,5 kN)."
+    },
+    {
+      "q": "Catégorie d'un bureau ? Valeurs de qk ?",
+      "a": "B : 2,0 à 3,0 kN/m²."
+    },
+    {
+      "q": "Catégorie d'un gymnase ou d'un dancing ?",
+      "a": "C4 : 4,5 à 5,0 kN/m²."
+    },
+    {
+      "q": "Catégorie d'un restaurant ou d'une école ?",
+      "a": "C1 : 2,0 à 3,0 kN/m²."
+    },
+    {
+      "q": "Catégorie d'un cinéma ou d'un théâtre ?",
+      "a": "C2 : 3,0 à 4,0 kN/m²."
+    },
+    {
+      "q": "Quelles actions, en plus des actions mécaniques, subit une structure ?",
+      "a": "Phénomènes physiques (température), actions chimiques (acides, sulfates) — en plus des actions mécaniques."
+    }
+  ],
+  "exercices": [
+    {
+      "niveau": "Moyen",
+      "enonce": "<p><strong>Classer les actions</strong></p><p>Pour chaque action, donne la fréquence (permanente / variable / accidentelle) et où elle s'exerce : (a) le poids d'un mur, (b) la neige sur un toit, (c) un séisme, (d) la foule dans une salle de concert, (e) un camion sur un pont.</p>",
+      "aide": "",
+      "correction": "<p>(a) permanente, sur le mur lui-même puis sur ce qui le porte. (b) variable, sur la charpente/toiture. (c) accidentelle, sur les fondations et toute la structure. (d) variable (exploitation), sur le plancher. (e) variable (ou exceptionnelle si très lourd), sur le tablier du pont.</p>"
+    },
+    {
+      "niveau": "Moyen",
+      "enonce": "<p><strong>Masse et poids d'un poteau</strong></p><p>Un poteau en béton armé (2500 kg/m³) mesure 0,3 m × 0,3 m × 3 m. Calcule sa masse puis son poids (g = 9,81).</p>",
+      "aide": "",
+      "correction": "<p>V = 0,3 × 0,3 × 3 = 0,27 m³. m = 0,27 × 2500 = 675 kg. P = 675 × 9,81 ≈ 6 622 N (6 750 N avec g = 10).</p>"
+    },
+    {
+      "niveau": "Moyen",
+      "enonce": "<p><strong>Masse linéique d'une poutre</strong></p><p>Une poutre béton a une section de 25 cm × 40 cm et une longueur de 6 m. Donne sa masse linéique (kg/m), sa masse et son poids (g = 9,81).</p>",
+      "aide": "",
+      "correction": "<p>Section = 0,25 × 0,4 = 0,1 m². Masse linéique = 0,1 × 2500 = 250 kg/m. Masse = 250 × 6 = 1 500 kg. Poids = 1 500 × 9,81 = 14 715 N (soit 2 452 N/m).</p>"
+    },
+    {
+      "niveau": "Moyen",
+      "enonce": "<p><strong>Masse surfacique d'une dalle</strong></p><p>Une dalle de 6 m × 4 m a une épaisseur de 25 cm (béton 2500 kg/m³). Donne sa masse surfacique, sa masse totale et son poids surfacique (g = 9,81).</p>",
+      "aide": "",
+      "correction": "<p>Masse surfacique = 0,25 × 2500 = 625 kg/m². Surface = 24 m² → masse = 15 000 kg. Poids surfacique = 625 × 9,81 ≈ 6 131 N/m².</p>"
+    },
+    {
+      "niveau": "Moyen",
+      "enonce": "<p><strong>Surface d'influence</strong></p><p>La dalle de l'exercice précédent (6 m × 4 m) est portée par 2 poutres de 6 m (sur les côtés longs). Quelle surface reprend chaque poutre ? Quel est le poids de dalle repris par chaque poutre ?</p>",
+      "aide": "",
+      "correction": "<p>2 poutres → demi-surface : 24 / 2 = 12 m². Poids = 12 × 6 131 ≈ 73 575 N (≈ 73,6 kN).</p>"
+    },
+    {
+      "niveau": "Moyen",
+      "enonce": "<p><strong>Charge d'exploitation sur une poutre</strong></p><p>La dalle de 12 m² portée par une poutre est celle d'un bureau (catégorie B). Prends la valeur haute de qk. Quelle charge d'exploitation reprend la poutre ?</p>",
+      "aide": "",
+      "correction": "<p>Catégorie B : qk = 2,0 à 3,0 kN/m², on prend 3,0. Charge = 3,0 × 12 = 36 kN (36 000 N).</p>"
+    },
+    {
+      "niveau": "Moyen",
+      "enonce": "<p><strong>Pression sur le sol</strong></p><p>Une fondation de 0,5 m × 0,5 m reçoit une charge de 60 000 N. Calcule la contrainte exercée sur le sol en Pa puis en kPa.</p>",
+      "aide": "",
+      "correction": "<p>S = 0,25 m². σ = 60 000 / 0,25 = 240 000 Pa = 240 kPa (= 0,24 MPa).</p>"
+    },
+    {
+      "niveau": "Moyen",
+      "enonce": "<p><strong>Choisir la catégorie d'usage</strong></p><p>Donne la catégorie et la valeur de qk pour : (a) une chambre d'hôtel, (b) un restaurant, (c) un musée, (d) un gymnase, (e) une salle de concert.</p>",
+      "aide": "",
+      "correction": "<p>(a) A : 1,5 à 2,0. (b) C1 : 2,0 à 3,0. (c) C3 : 3,0 à 5,0. (d) C4 : 4,5 à 5,0. (e) C5 : 5,0 à 7,5 kN/m².</p>"
+    },
+    {
+      "niveau": "Moyen",
+      "enonce": "<p><strong>Abri bus (type évaluation)</strong></p><p>Pour un abri bus (toit, 4 poteaux, parois vitrées, banc, dalle de fondation) : (1) liste les charges mécaniques avec leur fréquence, (2) fais l'organigramme de descente de charges, (3) décris la modélisation par flèches.</p>",
+      "aide": "",
+      "correction": "<p>(1) Permanentes : poids du toit, des vitres, des poteaux, du banc. Variables : neige sur le toit, vent sur les vitres et le toit, usagers sur le banc. Accidentelle : choc de véhicule. (2) Fondations → poteaux → ossature du toit → couverture ; vitres et banc portés aussi jusqu'aux fondations. (3) Flèches vers le bas réparties sur le toit (poids + neige), flèches horizontales sur la façade (vent), flèche ponctuelle sur le banc, flèches vers le haut aux appuis (poteaux sur fondations).</p>"
+    },
+    {
+      "niveau": "Moyen",
+      "enonce": "<p><strong>Éval blanche — descente de charges (10 pts)</strong></p><p>Un mini-bâtiment : dalle béton 4 m × 4 m, épaisseur 20 cm, portée par 2 poutres de 0,2 × 0,2 m (4 m), chacune sur 2 poteaux 0,2 × 0,2 × 3 m, fondations 0,5 × 0,5 × 0,4 m. Béton 2500 kg/m³, g = 10. (a) Surface d'influence d'une poutre ? (b) Poids de dalle sur un poteau ? (c) Poids total reposant sur le sol sous un poteau (dalle + demi-poutre + poteau + fondation) ? (d) Contrainte sur le sol ?</p>",
+      "aide": "",
+      "correction": "<p>(a) 16 / 2 = 8 m² par poutre (4 m² par poteau). (b) Masse surfacique dalle = 0,2 × 2500 = 500 kg/m² → 5 000 N/m² ; × 4 m² = 20 000 N. (c) Poutre : 0,04 × 2500 = 100 kg/m → 4 m = 400 kg = 4 000 N, moitié = 2 000 N. Poteau : 0,04 × 3 × 2500 = 300 kg = 3 000 N. Fondation : 0,25 × 0,4 × 2500 = 250 kg = 2 500 N. Total = 20 000 + 2 000 + 3 000 + 2 500 = 27 500 N. (d) S = 0,25 m² → σ = 27 500 / 0,25 = 110 000 Pa = 110 kPa.</p>"
+    }
+  ]
+},
+
 };
 
 // Corrections de cartes déjà présentes chez l'élève (sa progression de révision est conservée)
