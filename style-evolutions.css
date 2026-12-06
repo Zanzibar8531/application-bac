@@ -1073,3 +1073,15 @@ body.bm-has-update .burger::after { content: ''; position: absolute; top: 4px; r
 #bm-goal-modal .bn-line:has(.bg-switch) { flex-wrap: nowrap; }
 #bm-goal-modal .bn-slot { flex: 1 1 138px; justify-content: space-between; padding-left: 12px; }
 #bm-goal-modal .bn-slot input[type=time] { width: auto; min-width: 84px; font-size: 1.1rem; }
+
+/* Texte surligné : on force un texte sombre pour qu'il reste lisible, même en thème sombre */
+#editor span[style*="background-color"]:not([style*="transparent"]),
+.cours-body span[style*="background-color"]:not([style*="transparent"]) { color: #1e293b; border-radius: 4px; padding: 0 .15em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.rb-sw.none { display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: .8rem; background: transparent; color: inherit; }
+
+/* Couleur du texte et surlignage : le texte des cours impose -webkit-text-fill-color (hérité), ce qui masquait la couleur choisie.
+   Les éléments colorés repartent de leur propre couleur. */
+#editor font[color], #editor span[style*="color"],
+.cours-body font[color], .cours-body span[style*="color"] { -webkit-text-fill-color: currentcolor; }
+#editor font[color] :is(strong, b, em, i), #editor span[style*="color"] :is(strong, b, em, i),
+.cours-body font[color] :is(strong, b, em, i), .cours-body span[style*="color"] :is(strong, b, em, i) { color: inherit !important; -webkit-text-fill-color: currentcolor !important; }

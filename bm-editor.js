@@ -21,9 +21,10 @@
   };
   const svg = n => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
   const btn = (cmd, inner, title, extra) => `<button type="button" class="rb-btn ${extra || ''}" data-rb-cmd="${cmd}" title="${title}" aria-label="${title}">${inner}</button>`;
-  const TXT = ['#0e1525', '#dc2626', '#ea580c', '#ca8a04', '#16a34a', '#0891b2', '#2563eb', '#7c3aed', '#db2777', '#6b7280'];
-  const HL = ['#fef08a', '#bbf7d0', '#bae6fd', '#fbcfe8', '#fed7aa', '#e9d5ff', '#fecaca', '#e5e7eb'];
-  const pal = (kind, colors) => `<div class="rb-pop" data-pop="${kind}" hidden>${colors.map(c => `<button type="button" class="rb-sw" data-rb-${kind}="${c}" style="background:${c}" title="${c}" aria-label="Couleur ${c}"></button>`).join('')}<label class="rb-sw custom" title="Autre couleur">＋<input type="color" data-rb-${kind}-custom></label>${kind === 'hl' ? '<button type="button" class="rb-sw none" data-rb-hl="transparent" title="Aucun surlignage">∅</button>' : ''}</div>`;
+  // Couleurs choisies pour rester lisibles sur fond clair ET sombre (contraste ≥ 3 des deux côtés)
+  const TXT = ['#ef4444', '#ea580c', '#d97706', '#059669', '#0d9488', '#3b82f6', '#8b5cf6', '#ec4899', '#7c8799'];
+  const HL = ['#fde047', '#86efac', '#67e8f9', '#93c5fd', '#f9a8d4', '#fdba74', '#c4b5fd', '#cbd5e1'];
+  const pal = (kind, colors) => `<div class="rb-pop" data-pop="${kind}" hidden>${colors.map(c => `<button type="button" class="rb-sw" data-rb-${kind}="${c}" style="background:${c}" title="${c}" aria-label="Couleur ${c}"></button>`).join('')}<label class="rb-sw custom" title="Autre couleur">＋<input type="color" data-rb-${kind}-custom></label>${kind === 'hl' ? '<button type="button" class="rb-sw none" data-rb-hl="transparent" title="Aucun surlignage">∅</button>' : '<button type="button" class="rb-sw none" data-rb-txt="auto" title="Couleur automatique (suit le thème clair/sombre)">A</button>'}</div>`;
   const group = (label, body) => `<div class="rb-group"><div class="rb-row">${body}</div><div class="rb-glabel">${label}</div></div>`;
   const sym = (s, t) => `<button type="button" class="rb-btn txt" data-rb-sym="${s}" title="${t}">${s}</button>`;
 
@@ -78,6 +79,35 @@
 
   // ── actions ──
   function run(fn) { try { fn(); } catch (e) { console.warn('[BacMaster ruban]', e); } }
+  // ── couleur du texte / surlignage ──
+  // Sans sélection, on prend le mot sous le curseur (avant : il ne se passait rien). « A » / « ∅ » retirent la couleur.
+  function unwrapEl(el) { const p = el.parentNode; if (!p) return; while (el.firstChild) p.insertBefore(el.firstChild, el); p.removeChild(el); }
+  function stripColor(range, kind) {
+    const ed = $('editor'); if (!ed) return;
+    ed.querySelectorAll(kind === 'txt' ? 'font[color], span[style]' : 'span[style]').forEach(el => {
+      if (!range.intersectsNode(el)) return;
+      if (kind === 'txt') { if (el.tagName === 'FONT') el.removeAttribute('color'); if (el.style && el.style.color) el.style.removeProperty('color'); }
+      else if (el.style && (el.style.backgroundColor || el.style.background)) { el.style.removeProperty('background-color'); el.style.removeProperty('background'); }
+      if (!el.getAttribute('style')) el.removeAttribute('style');
+      if ((el.tagName === 'FONT' || el.tagName === 'SPAN') && !el.attributes.length) unwrapEl(el);
+    });
+  }
+  function applyColor(kind, val) {
+    restoreEditorSelection();
+    const ed = $('editor'); if (!ed) return;
+    const sel = window.getSelection();
+    if (!sel || !sel.rangeCount || !ed.contains(sel.anchorNode)) { showToast('Clique dans le texte, puis choisis la couleur.', 'info'); return; }
+    if (sel.isCollapsed && sel.modify) { try { sel.modify('move', 'backward', 'word'); sel.modify('extend', 'forward', 'word'); } catch (e) { /* navigateur sans selection.modify */ } }
+    if (sel.isCollapsed || !String(sel).trim()) { showToast('Sélectionne d’abord le texte à colorer.', 'info'); return; }
+    if ((kind === 'txt' && val === 'auto') || (kind === 'hl' && val === 'transparent')) stripColor(sel.getRangeAt(0), kind);
+    else {
+      try { document.execCommand('styleWithCSS', false, true); } catch (e) { /* ignoré */ }
+      document.execCommand(kind === 'txt' ? 'foreColor' : 'hiliteColor', false, val);
+      try { document.execCommand('styleWithCSS', false, false); } catch (e) { /* ignoré */ }
+    }
+    try { const s2 = window.getSelection(); if (s2.rangeCount && ed.contains(s2.anchorNode)) savedEditorRange = s2.getRangeAt(0).cloneRange(); } catch (e) { /* ignoré */ }
+    ed.dispatchEvent(new Event('input', { bubbles: true }));   // déclenche l'enregistrement automatique
+  }
   function closePops(except) { document.querySelectorAll('#bm-ribbon .rb-pop').forEach(p => { if (p !== except) p.hidden = true; }); }
   function insertTableRC(r, c) {
     let html = '<table class="user-table"><tbody>';
@@ -94,8 +124,8 @@
     if ((el = t.closest('[data-rb-style]'))) return run(() => applyHeading(el.dataset.rbStyle));
     if ((el = t.closest('[data-rb-box]'))) return run(() => insertColorBox(el.dataset.rbBox));
     if ((el = t.closest('[data-rb-sym]'))) return run(() => insertSymbol(el.dataset.rbSym));
-    if ((el = t.closest('[data-rb-txt]'))) { closePops(); run(() => fmt('foreColor', el.dataset.rbTxt)); const b = $('rb-txtbar'); if (b) b.style.background = el.dataset.rbTxt; return; }
-    if ((el = t.closest('[data-rb-hl]'))) { closePops(); run(() => { restoreEditorSelection(); document.execCommand('hiliteColor', false, el.dataset.rbHl); }); const b = $('rb-hlbar'); if (b) b.style.background = el.dataset.rbHl === 'transparent' ? '#fff' : el.dataset.rbHl; return; }
+    if ((el = t.closest('[data-rb-txt]'))) { closePops(); run(() => applyColor('txt', el.dataset.rbTxt)); const b = $('rb-txtbar'); if (b) b.style.background = el.dataset.rbTxt === 'auto' ? '#94a3b8' : el.dataset.rbTxt; return; }
+    if ((el = t.closest('[data-rb-hl]'))) { closePops(); run(() => applyColor('hl', el.dataset.rbHl)); const b = $('rb-hlbar'); if (b) b.style.background = el.dataset.rbHl === 'transparent' ? '#fff' : el.dataset.rbHl; return; }
     if ((el = t.closest('.rb-tblgrid i'))) { closePops(); return run(() => insertTableRC(+el.dataset.r, +el.dataset.c)); }
     if ((el = t.closest('[data-rb-act]'))) {
       const a = el.dataset.rbAct;
@@ -109,8 +139,8 @@
     const t = e.target;
     if (t.id === 'rb-size') { const v = t.value; run(() => applyFontSize(v)); }
     else if (t.id === 'rb-style') { const v = t.value; run(() => applyHeading(v)); }
-    else if (t.matches && t.matches('[data-rb-txt-custom]')) { run(() => fmt('foreColor', t.value)); closePops(); }
-    else if (t.matches && t.matches('[data-rb-hl-custom]')) { run(() => { restoreEditorSelection(); document.execCommand('hiliteColor', false, t.value); }); closePops(); }
+    else if (t.matches && t.matches('[data-rb-txt-custom]')) { run(() => applyColor('txt', t.value)); closePops(); }
+    else if (t.matches && t.matches('[data-rb-hl-custom]')) { run(() => applyColor('hl', t.value)); closePops(); }
   });
   // grille de choix du tableau (survol)
   document.addEventListener('mouseover', e => {
