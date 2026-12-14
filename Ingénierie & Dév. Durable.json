@@ -219,11 +219,11 @@
         }
       ],
       "userEdited": true,
-      "serverBy": "cc7f5de5-0592-4d4f-9dee-15f3beace5b0",
+      "serverBy": "1f4e531e-8a0a-4eb3-92dd-c8669f6798bc",
       "lastEdit": {
-        "by": "cc7f5de5-0592-4d4f-9dee-15f3beace5b0",
-        "name": "Victor",
-        "at": "2026-12-04T12:06:30.829Z"
+        "by": "1f4e531e-8a0a-4eb3-92dd-c8669f6798bc",
+        "name": "noupy",
+        "at": "2026-12-10T12:03:37.956Z"
       }
     },
     "Développement durable & cycle de vie produit": {
@@ -429,11 +429,11 @@
         }
       ],
       "userEdited": true,
-      "serverBy": "cc7f5de5-0592-4d4f-9dee-15f3beace5b0",
+      "serverBy": "1f4e531e-8a0a-4eb3-92dd-c8669f6798bc",
       "lastEdit": {
-        "by": "cc7f5de5-0592-4d4f-9dee-15f3beace5b0",
-        "name": "Victor",
-        "at": "2026-12-04T12:06:30.829Z"
+        "by": "1f4e531e-8a0a-4eb3-92dd-c8669f6798bc",
+        "name": "noupy",
+        "at": "2026-12-10T12:03:37.956Z"
       }
     },
     "Structures & résistance des matériaux": {
@@ -645,11 +645,11 @@
         }
       ],
       "userEdited": true,
-      "serverBy": "cc7f5de5-0592-4d4f-9dee-15f3beace5b0",
+      "serverBy": "1f4e531e-8a0a-4eb3-92dd-c8669f6798bc",
       "lastEdit": {
-        "by": "cc7f5de5-0592-4d4f-9dee-15f3beace5b0",
-        "name": "Victor",
-        "at": "2026-12-04T12:06:30.829Z"
+        "by": "1f4e531e-8a0a-4eb3-92dd-c8669f6798bc",
+        "name": "noupy",
+        "at": "2026-12-10T12:03:37.956Z"
       }
     },
     "Systèmes automatisés : capteurs, actionneurs & GRAFCET": {
@@ -847,11 +847,11 @@
         }
       ],
       "userEdited": true,
-      "serverBy": "cc7f5de5-0592-4d4f-9dee-15f3beace5b0",
+      "serverBy": "1f4e531e-8a0a-4eb3-92dd-c8669f6798bc",
       "lastEdit": {
-        "by": "cc7f5de5-0592-4d4f-9dee-15f3beace5b0",
-        "name": "Victor",
-        "at": "2026-12-04T12:06:30.829Z"
+        "by": "1f4e531e-8a0a-4eb3-92dd-c8669f6798bc",
+        "name": "noupy",
+        "at": "2026-12-10T12:03:37.956Z"
       }
     },
     "Puissance & Énergie : unités, coûts et batteries": {
@@ -1019,11 +1019,11 @@
         }
       ],
       "userEdited": true,
-      "serverBy": "cc7f5de5-0592-4d4f-9dee-15f3beace5b0",
+      "serverBy": "1f4e531e-8a0a-4eb3-92dd-c8669f6798bc",
       "lastEdit": {
-        "by": "cc7f5de5-0592-4d4f-9dee-15f3beace5b0",
-        "name": "Victor",
-        "at": "2026-12-04T12:06:30.829Z"
+        "by": "1f4e531e-8a0a-4eb3-92dd-c8669f6798bc",
+        "name": "noupy",
+        "at": "2026-12-10T12:03:37.956Z"
       }
     },
     "Fiche révision TP : énergie d'un bâtiment, mesures & moteur": {
@@ -1372,12 +1372,12 @@
           "correction": "<p>Le kWh de gaz (≈ 0,056 €) coûte environ <strong>2,2 fois moins cher</strong> que celui d'électricité (≈ 0,12 €). Le gaz pèse donc plus lourd en <strong>quantité</strong> (≈ 70 %) qu'en <strong>coût</strong> (≈ 52 %), et les deux coûts annuels (≈ 69 000 € et ≈ 63 000 €) sont proches.</p>"
         }
       ],
-      "serverBy": "cc7f5de5-0592-4d4f-9dee-15f3beace5b0",
+      "serverBy": "1f4e531e-8a0a-4eb3-92dd-c8669f6798bc",
       "userEdited": true,
       "lastEdit": {
-        "by": "cc7f5de5-0592-4d4f-9dee-15f3beace5b0",
-        "name": "Victor",
-        "at": "2026-12-04T12:06:30.829Z"
+        "by": "1f4e531e-8a0a-4eb3-92dd-c8669f6798bc",
+        "name": "noupy",
+        "at": "2026-12-10T12:03:37.956Z"
       }
     },
     "Charges sur les structures — fiche de révision (TD synthèse)": {
@@ -1674,69 +1674,73 @@
       ],
       "exercices": [
         {
-          "niveau": "Moyen",
-          "enonce": "<p><strong>Classer les actions</strong></p><p>Pour chaque action, donne la fréquence (permanente / variable / accidentelle) et où elle s'exerce : (a) le poids d'un mur, (b) la neige sur un toit, (c) un séisme, (d) la foule dans une salle de concert, (e) un camion sur un pont.</p>",
           "aide": "",
+          "enonce": "<p><strong>Classer les actions</strong></p><p>Pour chaque action, donne la fréquence (permanente / variable / accidentelle) et où elle s'exerce : (a) le poids d'un mur, (b) la neige sur un toit, (c) un séisme, (d) la foule dans une salle de concert, (e) un camion sur un pont.</p>",
+          "niveau": "Moyen",
           "correction": "<p>(a) permanente, sur le mur lui-même puis sur ce qui le porte. (b) variable, sur la charpente/toiture. (c) accidentelle, sur les fondations et toute la structure. (d) variable (exploitation), sur le plancher. (e) variable (ou exceptionnelle si très lourd), sur le tablier du pont.</p>"
         },
         {
-          "niveau": "Moyen",
-          "enonce": "<p><strong>Masse et poids d'un poteau</strong></p><p>Un poteau en béton armé (2500 kg/m³) mesure 0,3 m × 0,3 m × 3 m. Calcule sa masse puis son poids (g = 9,81).</p>",
           "aide": "",
+          "enonce": "<p><strong>Masse et poids d'un poteau</strong></p><p>Un poteau en béton armé (2500 kg/m³) mesure 0,3 m × 0,3 m × 3 m. Calcule sa masse puis son poids (g = 9,81).</p>",
+          "niveau": "Moyen",
           "correction": "<p>V = 0,3 × 0,3 × 3 = 0,27 m³. m = 0,27 × 2500 = 675 kg. P = 675 × 9,81 ≈ 6 622 N (6 750 N avec g = 10).</p>"
         },
         {
-          "niveau": "Moyen",
-          "enonce": "<p><strong>Masse linéique d'une poutre</strong></p><p>Une poutre béton a une section de 25 cm × 40 cm et une longueur de 6 m. Donne sa masse linéique (kg/m), sa masse et son poids (g = 9,81).</p>",
           "aide": "",
+          "enonce": "<p><strong>Masse linéique d'une poutre</strong></p><p>Une poutre béton a une section de 25 cm × 40 cm et une longueur de 6 m. Donne sa masse linéique (kg/m), sa masse et son poids (g = 9,81).</p>",
+          "niveau": "Moyen",
           "correction": "<p>Section = 0,25 × 0,4 = 0,1 m². Masse linéique = 0,1 × 2500 = 250 kg/m. Masse = 250 × 6 = 1 500 kg. Poids = 1 500 × 9,81 = 14 715 N (soit 2 452 N/m).</p>"
         },
         {
-          "niveau": "Moyen",
-          "enonce": "<p><strong>Masse surfacique d'une dalle</strong></p><p>Une dalle de 6 m × 4 m a une épaisseur de 25 cm (béton 2500 kg/m³). Donne sa masse surfacique, sa masse totale et son poids surfacique (g = 9,81).</p>",
           "aide": "",
+          "enonce": "<p><strong>Masse surfacique d'une dalle</strong></p><p>Une dalle de 6 m × 4 m a une épaisseur de 25 cm (béton 2500 kg/m³). Donne sa masse surfacique, sa masse totale et son poids surfacique (g = 9,81).</p>",
+          "niveau": "Moyen",
           "correction": "<p>Masse surfacique = 0,25 × 2500 = 625 kg/m². Surface = 24 m² → masse = 15 000 kg. Poids surfacique = 625 × 9,81 ≈ 6 131 N/m².</p>"
         },
         {
-          "niveau": "Moyen",
-          "enonce": "<p><strong>Surface d'influence</strong></p><p>La dalle de l'exercice précédent (6 m × 4 m) est portée par 2 poutres de 6 m (sur les côtés longs). Quelle surface reprend chaque poutre ? Quel est le poids de dalle repris par chaque poutre ?</p>",
           "aide": "",
+          "enonce": "<p><strong>Surface d'influence</strong></p><p>La dalle de l'exercice précédent (6 m × 4 m) est portée par 2 poutres de 6 m (sur les côtés longs). Quelle surface reprend chaque poutre ? Quel est le poids de dalle repris par chaque poutre ?</p>",
+          "niveau": "Moyen",
           "correction": "<p>2 poutres → demi-surface : 24 / 2 = 12 m². Poids = 12 × 6 131 ≈ 73 575 N (≈ 73,6 kN).</p>"
         },
         {
-          "niveau": "Moyen",
-          "enonce": "<p><strong>Charge d'exploitation sur une poutre</strong></p><p>La dalle de 12 m² portée par une poutre est celle d'un bureau (catégorie B). Prends la valeur haute de qk. Quelle charge d'exploitation reprend la poutre ?</p>",
           "aide": "",
+          "enonce": "<p><strong>Charge d'exploitation sur une poutre</strong></p><p>La dalle de 12 m² portée par une poutre est celle d'un bureau (catégorie B). Prends la valeur haute de qk. Quelle charge d'exploitation reprend la poutre ?</p>",
+          "niveau": "Moyen",
           "correction": "<p>Catégorie B : qk = 2,0 à 3,0 kN/m², on prend 3,0. Charge = 3,0 × 12 = 36 kN (36 000 N).</p>"
         },
         {
-          "niveau": "Moyen",
-          "enonce": "<p><strong>Pression sur le sol</strong></p><p>Une fondation de 0,5 m × 0,5 m reçoit une charge de 60 000 N. Calcule la contrainte exercée sur le sol en Pa puis en kPa.</p>",
           "aide": "",
+          "enonce": "<p><strong>Pression sur le sol</strong></p><p>Une fondation de 0,5 m × 0,5 m reçoit une charge de 60 000 N. Calcule la contrainte exercée sur le sol en Pa puis en kPa.</p>",
+          "niveau": "Moyen",
           "correction": "<p>S = 0,25 m². σ = 60 000 / 0,25 = 240 000 Pa = 240 kPa (= 0,24 MPa).</p>"
         },
         {
-          "niveau": "Moyen",
-          "enonce": "<p><strong>Choisir la catégorie d'usage</strong></p><p>Donne la catégorie et la valeur de qk pour : (a) une chambre d'hôtel, (b) un restaurant, (c) un musée, (d) un gymnase, (e) une salle de concert.</p>",
           "aide": "",
+          "enonce": "<p><strong>Choisir la catégorie d'usage</strong></p><p>Donne la catégorie et la valeur de qk pour : (a) une chambre d'hôtel, (b) un restaurant, (c) un musée, (d) un gymnase, (e) une salle de concert.</p>",
+          "niveau": "Moyen",
           "correction": "<p>(a) A : 1,5 à 2,0. (b) C1 : 2,0 à 3,0. (c) C3 : 3,0 à 5,0. (d) C4 : 4,5 à 5,0. (e) C5 : 5,0 à 7,5 kN/m².</p>"
         },
         {
-          "niveau": "Moyen",
-          "enonce": "<p><strong>Abri bus (type évaluation)</strong></p><p>Pour un abri bus (toit, 4 poteaux, parois vitrées, banc, dalle de fondation) : (1) liste les charges mécaniques avec leur fréquence, (2) fais l'organigramme de descente de charges, (3) décris la modélisation par flèches.</p>",
           "aide": "",
+          "enonce": "<p><strong>Abri bus (type évaluation)</strong></p><p>Pour un abri bus (toit, 4 poteaux, parois vitrées, banc, dalle de fondation) : (1) liste les charges mécaniques avec leur fréquence, (2) fais l'organigramme de descente de charges, (3) décris la modélisation par flèches.</p>",
+          "niveau": "Moyen",
           "correction": "<p>(1) Permanentes : poids du toit, des vitres, des poteaux, du banc. Variables : neige sur le toit, vent sur les vitres et le toit, usagers sur le banc. Accidentelle : choc de véhicule. (2) Fondations → poteaux → ossature du toit → couverture ; vitres et banc portés aussi jusqu'aux fondations. (3) Flèches vers le bas réparties sur le toit (poids + neige), flèches horizontales sur la façade (vent), flèche ponctuelle sur le banc, flèches vers le haut aux appuis (poteaux sur fondations).</p>"
         },
         {
-          "niveau": "Moyen",
-          "enonce": "<p><strong>Éval blanche — descente de charges (10 pts)</strong></p><p>Un mini-bâtiment : dalle béton 4 m × 4 m, épaisseur 20 cm, portée par 2 poutres de 0,2 × 0,2 m (4 m), chacune sur 2 poteaux 0,2 × 0,2 × 3 m, fondations 0,5 × 0,5 × 0,4 m. Béton 2500 kg/m³, g = 10. (a) Surface d'influence d'une poutre ? (b) Poids de dalle sur un poteau ? (c) Poids total reposant sur le sol sous un poteau (dalle + demi-poutre + poteau + fondation) ? (d) Contrainte sur le sol ?</p>",
           "aide": "",
+          "enonce": "<p><strong>Éval blanche — descente de charges (10 pts)</strong></p><p>Un mini-bâtiment : dalle béton 4 m × 4 m, épaisseur 20 cm, portée par 2 poutres de 0,2 × 0,2 m (4 m), chacune sur 2 poteaux 0,2 × 0,2 × 3 m, fondations 0,5 × 0,5 × 0,4 m. Béton 2500 kg/m³, g = 10. (a) Surface d'influence d'une poutre ? (b) Poids de dalle sur un poteau ? (c) Poids total reposant sur le sol sous un poteau (dalle + demi-poutre + poteau + fondation) ? (d) Contrainte sur le sol ?</p>",
+          "niveau": "Moyen",
           "correction": "<p>(a) 16 / 2 = 8 m² par poutre (4 m² par poteau). (b) Masse surfacique dalle = 0,2 × 2500 = 500 kg/m² → 5 000 N/m² ; × 4 m² = 20 000 N. (c) Poutre : 0,04 × 2500 = 100 kg/m → 4 m = 400 kg = 4 000 N, moitié = 2 000 N. Poteau : 0,04 × 3 × 2500 = 300 kg = 3 000 N. Fondation : 0,25 × 0,4 × 2500 = 250 kg = 2 500 N. Total = 20 000 + 2 000 + 3 000 + 2 500 = 27 500 N. (d) S = 0,25 m² → σ = 27 500 / 0,25 = 110 000 Pa = 110 kPa.</p>"
         }
       ],
       "userEdited": false,
-      "serverBy": null,
-      "lastEdit": null
+      "serverBy": "1f4e531e-8a0a-4eb3-92dd-c8669f6798bc",
+      "lastEdit": {
+        "by": "1f4e531e-8a0a-4eb3-92dd-c8669f6798bc",
+        "name": "noupy",
+        "at": "2026-12-10T12:03:37.956Z"
+      }
     }
   }
 }
