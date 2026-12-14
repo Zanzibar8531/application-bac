@@ -1,4 +1,4 @@
-/* BACMASTER — maths-droites.js — Maths : Fonctions affines & droites, Automatismes, Dérivation (2ᵉ partie) */
+/* BACMASTER — maths-droites.js — Maths : Fonctions affines & droites, Automatismes, Dérivation (1ʳᵉ et 2ᵉ parties) */
 
 Object.assign(PREBUILT["Maths"], {
  "Fonctions affines & droites": {
@@ -466,6 +466,624 @@ Object.assign(PREBUILT["Maths"], {
   ]
  }
 });
+
+/* Chap. 04 — Dérivation (1ʳᵉ partie) */
+Object.assign(PREBUILT["Maths"], {
+ "Chap. 04 — Dérivation (1ʳᵉ partie) : nombre dérivé & tangente": {
+  "cours": "<div class=\"attention-box\"><strong>Ce qui tombera à l'évaluation (Dérivation, 1ʳᵉ partie) :</strong> (1) calculer un <em>taux de variation</em> ; (2) calculer un <em>nombre dérivé</em> avec $\\frac{f(a+h)-f(a)}{h}$ puis $h\\to0$ ; (3) <em>lire</em> $f(a)$ et $f'(a)$ sur un graphique avec ses tangentes ; (4) trouver l'<em>équation d'une tangente</em> ; (5) <em>interpréter</em> un nombre dérivé (vitesse, évolution). Les parties 5 à 7 te donnent les méthodes et les pièges.</div>\n\n<h3>0. Comprendre avant de calculer : 3 idées simples</h3>\n<p><strong>Idée n°1 — vitesse moyenne ou vitesse instantanée ?</strong> Un trajet de 200 km en 2 h, c'est une vitesse <em>moyenne</em> de 100 km/h : c'est un <strong>taux de variation</strong>. Mais à un instant précis, le compteur de ta voiture affiche une autre valeur : la vitesse <em>instantanée</em>. C'est le <strong>nombre dérivé</strong>. On l'obtient en prenant des durées de plus en plus courtes autour de cet instant.</p>\n<p><strong>Idée n°2 — de la sécante à la tangente.</strong> Sur la courbe, on fixe $A$ et on prend un point $M$ de plus en plus proche. La droite $(AM)$ (une <em>sécante</em>) tourne et se rapproche d'une droite limite : la <strong>tangente</strong>. Les pentes des sécantes se rapprochent de la pente de la tangente, qui est le nombre dérivé.</p>\n<svg viewBox=\"0 0 540 235\" role=\"img\" aria-label=\"Des sécantes vers la tangente\" style=\"width:100%;max-width:560px;display:block;margin:12px auto\"><line x1=\"20\" y1=\"215\" x2=\"520\" y2=\"215\" stroke=\"currentColor\" stroke-opacity=\".35\"/><polyline points=\"30.0,215.0 38.5,214.9 47.0,214.7 55.5,214.3 64.0,213.7 72.5,213.0 81.0,212.1 89.5,211.1 98.0,209.9 106.5,208.5 115.0,207.0 123.5,205.3 132.0,203.5 140.5,201.5 149.0,199.3 157.5,197.0 166.0,194.5 174.5,191.9 183.0,189.1 191.5,186.1 200.0,183.0 208.5,179.7 217.0,176.3 225.5,172.7 234.0,168.9 242.5,165.0 251.0,160.9 259.5,156.7 268.0,152.3 276.5,147.7 285.0,143.0 293.5,138.1 302.0,133.1 310.5,127.9 319.0,122.5 327.5,117.0 336.0,111.3 344.5,105.5 353.0,99.5 361.5,93.3 370.0,87.0 378.5,80.5 387.0,73.9 395.5,67.1 404.0,60.1 412.5,53.0 421.0,45.7 429.5,38.3 438.0,30.7 446.5,22.9 455.0,15.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\"/><line x1=\"149.0\" y1=\"211.8\" x2=\"429.5\" y2=\"53.4\" stroke=\"#94a3b8\" stroke-width=\"1.6\"/><circle cx=\"370.0\" cy=\"87.0\" r=\"4\" fill=\"#94a3b8\"/><line x1=\"149.0\" y1=\"207.0\" x2=\"429.5\" y2=\"75.0\" stroke=\"#94a3b8\" stroke-width=\"1.6\"/><circle cx=\"285.0\" cy=\"143.0\" r=\"4\" fill=\"#94a3b8\"/><line x1=\"149.0\" y1=\"204.6\" x2=\"429.5\" y2=\"85.8\" stroke=\"#94a3b8\" stroke-width=\"1.6\"/><circle cx=\"242.5\" cy=\"165.0\" r=\"4\" fill=\"#94a3b8\"/><line x1=\"123.5\" y1=\"211.8\" x2=\"429.5\" y2=\"96.6\" stroke=\"#ec4899\" stroke-width=\"2.8\"/><circle cx=\"200\" cy=\"183\" r=\"5.5\" fill=\"#6366f1\"/><text x=\"192\" y=\"203\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"currentColor\">A</text><text x=\"376\" y=\"79\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"500\" fill=\"currentColor\">h = 2</text><text x=\"291\" y=\"133.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"500\" fill=\"currentColor\">h = 1</text><text x=\"246.5\" y=\"153.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"500\" fill=\"currentColor\">h = 0,5</text><text x=\"445\" y=\"66\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"500\" fill=\"currentColor\">pente 1,5</text><text x=\"445\" y=\"98\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"500\" fill=\"currentColor\">pente 1,25</text><text x=\"448\" y=\"127\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"500\" fill=\"currentColor\">pente 1,125</text><text x=\"450\" y=\"153\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#ec4899\">tangente</text><text x=\"450\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#ec4899\">pente f′(a) = 1</text></svg>\n<p><strong>Idée n°3 — le zoom.</strong> Regarde une courbe lisse avec un énorme zoom autour de $A$ : elle ressemble à une droite. Cette droite, c'est la tangente : la meilleure approximation de la courbe par une droite, tout près de $A$.</p>\n\n<h3>1. Taux de variation entre $a$ et $b$</h3>\n<div class=\"formula-box\">$a\\neq b$ dans $I$ : $\\dfrac{\\Delta y}{\\Delta x}=\\dfrac{f(b)-f(a)}{b-a}$</div>\n<p><strong>Exemple 1.</strong> $f(t)=5t^2$ entre 4 et 5 : $\\dfrac{f(5)-f(4)}{5-4}=\\dfrac{125-80}{1}=45$.<br>\n<strong>Interprétation.</strong> Si $f$ est une distance en fonction du temps, le taux de variation est une <strong>vitesse moyenne</strong> (ici 45 m/s entre 4 s et 5 s).<br>\n<strong>Graphiquement.</strong> C'est le <strong>coefficient directeur de la droite $(AB)$</strong> qui coupe la courbe en $A(a;f(a))$ et $B(b;f(b))$.</p>\n\n<h3>2. Nombre dérivé de $f$ en $a$</h3>\n<p>On note $h=b-a$, donc $b=a+h$. Le taux d'accroissement entre $a$ et $a+h$ est $\\dfrac{f(a+h)-f(a)}{h}$.</p>\n<p><strong>Exemple 2.</strong> $f(t)=5t^2$ entre 4 et $4+h$ :<br>\n$\\dfrac{f(4+h)-f(4)}{h}=\\dfrac{5(4+h)^2-5\\times4^2}{h}=\\dfrac{5(16+8h+h^2)-80}{h}=\\dfrac{40h+5h^2}{h}=40+5h$.<br>\nQuand $h$ se rapproche de 0, $40+5h$ se rapproche de <strong>40</strong>. Le nombre dérivé est $f'(4)=40$ (vitesse instantanée : 40 m/s à $t=4$).</p>\n<table><tr><th>$h$</th><th>0,5</th><th>0,2</th><th>0,1</th><th>0,01</th><th>0,001</th><th>→ 0</th></tr>\n<tr><td>vitesse moyenne entre 4 et $4+h$</td><td>42,5</td><td>41</td><td>40,5</td><td>40,05</td><td>40,005</td><td><strong>40</strong></td></tr></table>\n<div class=\"formula-box\"><strong>Définition.</strong> $f$ est <strong>dérivable en $a$</strong> si, quand $h\\to0$, $\\dfrac{f(a+h)-f(a)}{h}$ se rapproche d'un réel $\\ell$. Ce réel est le <strong>nombre dérivé</strong> noté $f'(a)$ :<br>$\\dfrac{f(a+h)-f(a)}{h}\\xrightarrow[h\\to0]{}f'(a)$. (« tend vers $f'(a)$ lorsque $h$ tend vers 0 »)</div>\n<div class=\"retenir-box\"><strong>Méthode — calculer $f'(a)$ en 3 étapes.</strong><br>① Écrire $\\dfrac{f(a+h)-f(a)}{h}$ avec la vraie fonction.<br>② <strong>Développer et simplifier</strong> jusqu'à ce que le $h$ du dénominateur disparaisse (on met $h$ en facteur au numérateur).<br>③ Faire tendre $h$ vers 0 dans le résultat simplifié (les termes qui contiennent encore $h$ disparaissent).<br><em>Exemple 3 :</em> $f(x)=x^2$, $a=1$ : $\\dfrac{(1+h)^2-1}{h}=\\dfrac{1+2h+h^2-1}{h}=\\dfrac{2h+h^2}{h}=2+h\\to2$. Donc $f'(1)=2$.<br><em>On ne remplace jamais $h$ par 0 avant de simplifier</em> : on obtiendrait $\\frac00$.</div>\n<p><strong>Ce que la méthode donne pour $x^2$ :</strong> en 1 → 2 ; en 2 → $\\frac{(2+h)^2-4}{h}=4+h\\to4$ ; en 3 → $\\frac{(3+h)^2-9}{h}=6+h\\to6$. On devine $f'(a)=2a$. Pour $f(t)=5t^2$, le TP donne $f'(t)=10t$.</p>\n<p><strong>Remarque sur le développement.</strong> $(a+h)^2=a^2+2ah+h^2$ (n'oublie pas le terme du milieu !). Et $(a+h)^3=a^3+3a^2h+3ah^2+h^3$.</p>\n\n<h3>3. La tangente à la courbe en un point</h3>\n<div class=\"formula-box\"><strong>Définition.</strong> $f$ dérivable en $a$. La <strong>tangente</strong> à $\\mathcal{C}_f$ au point $A(a;f(a))$ est la droite qui passe par $A$ et dont le <strong>coefficient directeur est $f'(a)$</strong>.</div>\n<div class=\"retenir-box\"><strong>Méthode — lire $f'(a)$ sur un graphique.</strong> ① Repère le point de la courbe d'abscisse $a$ et sa tangente. ② Prends deux points de la tangente et lis $\\Delta x$ (vers la droite) et $\\Delta y$ (en haut : +, en bas : −). ③ $f'(a)=\\dfrac{\\Delta y}{\\Delta x}$.<br><strong>Cas à reconnaître :</strong> tangente qui monte → $f'(a)>0$ ; qui descend → $f'(a)<0$ ; <strong>horizontale</strong> → $f'(a)=0$.<br><strong>Exemple (courbe ci-dessous).</strong> En $A$ la tangente descend de 2 pour 1 carreau : $f'(0)=-2$ et $f(0)=0$. En $B$ elle est horizontale : $f'(2)=0$, $f(2)=-2$. En $C$ elle monte de 2 pour 1 : $f'(4)=2$, $f(4)=0$.</div>\n<svg viewBox=\"0 0 360 200\" role=\"img\" aria-label=\"Courbe avec trois tangentes\" style=\"width:100%;max-width:420px;display:block;margin:12px auto\"><line x1=\"28\" y1=\"10\" x2=\"28\" y2=\"185\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"80\" y1=\"10\" x2=\"80\" y2=\"185\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"132\" y1=\"10\" x2=\"132\" y2=\"185\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"184\" y1=\"10\" x2=\"184\" y2=\"185\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"236\" y1=\"10\" x2=\"236\" y2=\"185\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"288\" y1=\"10\" x2=\"288\" y2=\"185\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"340\" y1=\"10\" x2=\"340\" y2=\"185\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"20\" y1=\"209\" x2=\"345\" y2=\"209\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"20\" y1=\"171\" x2=\"345\" y2=\"171\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"20\" y1=\"133\" x2=\"345\" y2=\"133\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"20\" y1=\"95\" x2=\"345\" y2=\"95\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"20\" y1=\"57\" x2=\"345\" y2=\"57\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"20\" y1=\"19\" x2=\"345\" y2=\"19\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"20\" y1=\"95\" x2=\"345\" y2=\"95\" stroke=\"currentColor\" stroke-opacity=\".6\"/><line x1=\"80\" y1=\"10\" x2=\"80\" y2=\"185\" stroke=\"currentColor\" stroke-opacity=\".6\"/><text x=\"132\" y=\"108\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"500\" fill=\"currentColor\">1</text><text x=\"72\" y=\"61\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"500\" fill=\"currentColor\">1</text><polyline points=\"48.8,42.6 51.4,47.5 54.0,52.2 56.6,57.0 59.2,61.6 61.8,66.1 64.4,70.5 67.0,74.8 69.6,79.0 72.2,83.2 74.8,87.2 77.4,91.2 80.0,95.0 82.6,98.8 85.2,102.4 87.8,106.0 90.4,109.4 93.0,112.8 95.6,116.1 98.2,119.3 100.8,122.4 103.4,125.4 106.0,128.2 108.6,131.1 111.2,133.8 113.8,136.4 116.4,138.9 119.0,141.3 121.6,143.6 124.2,145.9 126.8,148.0 129.4,150.1 132.0,152.0 134.6,153.9 137.2,155.6 139.8,157.3 142.4,158.8 145.0,160.3 147.6,161.7 150.2,163.0 152.8,164.2 155.4,165.3 158.0,166.2 160.6,167.2 163.2,168.0 165.8,168.7 168.4,169.3 171.0,169.8 173.6,170.2 176.2,170.6 178.8,170.8 181.4,171.0 184.0,171.0 186.6,171.0 189.2,170.8 191.8,170.6 194.4,170.2 197.0,169.8 199.6,169.3 202.2,168.7 204.8,168.0 207.4,167.2 210.0,166.2 212.6,165.3 215.2,164.2 217.8,163.0 220.4,161.7 223.0,160.3 225.6,158.8 228.2,157.3 230.8,155.6 233.4,153.9 236.0,152.0 238.6,150.1 241.2,148.0 243.8,145.9 246.4,143.6 249.0,141.3 251.6,138.9 254.2,136.4 256.8,133.8 259.4,131.1 262.0,128.2 264.6,125.4 267.2,122.4 269.8,119.3 272.4,116.1 275.0,112.8 277.6,109.4 280.2,106.0 282.8,102.4 285.4,98.8 288.0,95.0 290.6,91.2 293.2,87.2 295.8,83.2 298.4,79.0 301.0,74.8 303.6,70.5 306.2,66.1 308.8,61.6 311.4,57.0 314.0,52.2 316.6,47.5 319.2,42.6 321.8,37.6 324.4,32.5 327.0,27.3 329.6,22.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\"/><line x1=\"33.2\" y1=\"26.6\" x2=\"126.8\" y2=\"163.4\" stroke=\"#ec4899\" stroke-width=\"1.8\"/><circle cx=\"80\" cy=\"95.0\" r=\"4.5\" fill=\"#6366f1\"/><text x=\"90\" y=\"87.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">A</text><line x1=\"137.2\" y1=\"171.0\" x2=\"230.8\" y2=\"171.0\" stroke=\"#ec4899\" stroke-width=\"1.8\"/><circle cx=\"184\" cy=\"171.0\" r=\"4.5\" fill=\"#6366f1\"/><text x=\"194\" y=\"191.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">B</text><line x1=\"241.2\" y1=\"163.4\" x2=\"334.8\" y2=\"26.6\" stroke=\"#ec4899\" stroke-width=\"1.8\"/><circle cx=\"288\" cy=\"95.0\" r=\"4.5\" fill=\"#6366f1\"/><text x=\"286\" y=\"87.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">C</text></svg>\n<h3>4. Équation réduite de la tangente</h3>\n<div class=\"formula-box\">La tangente à $\\mathcal{C}_f$ au point d'abscisse $a$ a pour équation : $\\;y=f'(a)\\,(x-a)+f(a)$.</div>\n<div class=\"retenir-box\"><strong>Méthode en 4 étapes.</strong> ① Noter $a$. ② Calculer $f(a)$. ③ Calculer (ou lire) $f'(a)$. ④ Remplacer dans la formule puis développer pour obtenir $y=mx+p$.<br>\n<strong>Exemple 6.</strong> $f(x)=x^2$. <br>• Au point d'abscisse $a=-2$ : $f(-2)=4$, $f'(-2)=-4$. $y=-4(x+2)+4=-4x-8+4=-4x-4$.<br>• Au point $B(1;1)$ : $f(1)=1$, $f'(1)=2$. $y=2(x-1)+1=2x-2+1=2x-1$.<br><strong>Vérification rapide :</strong> la tangente doit passer par $(a;f(a))$ : $-4(-2)-4=4$ ✓ ; $2\\times1-1=1$ ✓.</div>\n\n<h3>5. À quoi ça sert ? Interpréter un nombre dérivé</h3>\n<ul>\n<li><strong>Vitesse :</strong> $f(t)$ = distance en m, $t$ en s → $f'(t)$ en <strong>m/s</strong> (vitesse instantanée). Tour Eiffel : $f(t)=5t^2$, $f'(t)=10t$, à l'impact ($t\\approx7{,}47$ s) : $f'(7{,}47)=74{,}7$ m/s ≈ 269 km/h.</li>\n<li><strong>Évolution :</strong> $f'(2)=56$ dans l'épidémie → au bout de 2 mois, le nombre de malades augmente d'environ 56 000 par mois.</li>\n<li><strong>Signe :</strong> $f'(a)>0$ : $f$ monte ; $f'(a)<0$ : $f$ descend ; $f'(a)=0$ : tangente horizontale (souvent un maximum ou un minimum).</li>\n</ul>\n\n<h3>6. Quelle méthode pour quelle question ?</h3>\n<table><tr><th>La question…</th><th>Tu fais…</th></tr>\n<tr><td>« taux de variation entre $a$ et $b$ »</td><td>$\\frac{f(b)-f(a)}{b-a}$</td></tr>\n<tr><td>« calculer $f'(a)$ » (avec la formule de $f$)</td><td>$\\frac{f(a+h)-f(a)}{h}$, simplifier, $h\\to0$</td></tr>\n<tr><td>on te <strong>donne</strong> $\\frac{f(a+h)-f(a)}{h}=\\ldots$</td><td>$h\\to0$ dans l'expression donnée</td></tr>\n<tr><td>« lire $f'(a)$ » sur le graphique</td><td>pente de la tangente : $\\Delta y/\\Delta x$</td></tr>\n<tr><td>« équation de la tangente en $a$ »</td><td>$y=f'(a)(x-a)+f(a)$</td></tr>\n<tr><td>« tangente <strong>parallèle</strong> à une droite $y=mx+p$ »</td><td>résoudre $f'(a)=m$</td></tr>\n<tr><td>« tangente horizontale »</td><td>résoudre $f'(a)=0$</td></tr></table>\n\n<h3>7. Les erreurs qui coûtent des points</h3>\n<div class=\"attention-box\">\n① Oublier de <strong>diviser par $h$</strong> ou de simplifier le $h$ avant de faire tendre $h$ vers 0.<br>\n② Mettre $h=0$ tout de suite dans la fraction (résultat $\\frac00$, impossible).<br>\n③ Confondre $f(a)$ (une <em>hauteur</em> sur la courbe) et $f'(a)$ (une <em>pente</em>).<br>\n④ Se tromper dans $(a+h)^2$ : oublier $2ah$.<br>\n⑤ Oublier $(x-a)$ dans l'équation de la tangente, ou mal développer $-4(x+2)$ (attention aux signes).<br>\n⑥ Lire une pente à l'œil : compte les carreaux, avec le signe ($\\Delta y$ négatif si la tangente descend).<br>\n⑦ Écrire « le nombre dérivé est le taux de variation » : c'est la <em>limite</em> des taux quand $h\\to0$.\n</div>\n\n<h3>8. À retenir</h3>\n<div class=\"retenir-box\">Taux de variation : $\\frac{f(b)-f(a)}{b-a}$ · Nombre dérivé : $f'(a)=\\lim_{h\\to0}\\frac{f(a+h)-f(a)}{h}$ · $f'(a)$ = pente de la tangente · Tangente : $y=f'(a)(x-a)+f(a)$ · Pour $x^2$ : $f'(a)=2a$ ; pour $5t^2$ : $f'(t)=10t$.</div>\n<div class=\"attention-box\"><strong>Pour la suite (2ᵉ partie du chapitre).</strong> Tu apprendras à dériver <em>sans passer par $h$</em>, avec des règles. Elles sont déjà résumées ci-dessous pour ceux qui veulent prendre de l'avance.</div>\n",
+  "flashcards": [
+   {
+    "q": "Dérivée de xⁿ",
+    "a": "n·xⁿ⁻¹",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Dérivée de √x",
+    "a": "1/(2√x), définie sur ]0 ; +∞[",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Dérivée de 1/x",
+    "a": "−1/x²",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Dérivée de sin x",
+    "a": "cos x",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Dérivée de cos x",
+    "a": "−sin x",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Dérivée de eˣ",
+    "a": "eˣ (l'exponentielle est sa propre dérivée)",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Dérivée de ln x",
+    "a": "1/x (pour x > 0)",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Règle du produit (uv)'",
+    "a": "u'v + uv'",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Règle du quotient (u/v)'",
+    "a": "(u'v − uv') / v²",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Dérivée d'une composée (u∘v)'",
+    "a": "v' · u'(v). Ex : (e^(2x))' = 2e^(2x)   |   (sin(3x))' = 3cos(3x)",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Si f'(x) > 0 sur I",
+    "a": "f est strictement CROISSANTE sur I.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Si f'(x) < 0 sur I",
+    "a": "f est strictement DÉCROISSANTE sur I.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Équation de la tangente en x = a",
+    "a": "y = f'(a)(x − a) + f(a)",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Dérivée de uⁿ (composée)",
+    "a": "n·u'·uⁿ⁻¹. Ex : (sin²x)' = 2sinx·cosx",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Nombre dérivé f'(a) : définition",
+    "a": "Limite du taux de variation (f(a+h) − f(a))/h quand h tend vers 0. C'est la pente de la tangente en a.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Dérivée de x²",
+    "a": "2x",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Dérivée de x³",
+    "a": "3x²",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Dérivée d'une fonction affine ax + b",
+    "a": "a (la pente).",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Dérivée de (ax + b)ⁿ",
+    "a": "n·a·(ax + b)ⁿ⁻¹. Ex : ((3x + 2)⁴)' = 12(3x + 2)³",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Tangente horizontale en x = a : condition",
+    "a": "f'(a) = 0.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "f'(a) = 0 suffit-il pour avoir un extremum en a ?",
+    "a": "Non. Il faut aussi que f' change de signe en a. Contre-exemple : x³ en 0.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Méthode pour étudier les variations de f",
+    "a": "1. Ensemble de définition. 2. Calculer et factoriser f'. 3. Signe de f'. 4. Tableau de variations.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "(uv)' est-il égal à u'v' ?",
+    "a": "Non ! (uv)' = u'v + uv'. Test : (x·x)' = 2x alors que x'·x' = 1.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Dérivée de k·u (k constante)",
+    "a": "k·u'",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Dérivée d'une fonction de degré 3 : quelle nature ?",
+    "a": "Un trinôme du second degré. On étudie donc son signe avec Δ et les racines.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Taux de variation vs nombre dérivé",
+    "a": "Taux de variation : entre deux points distincts a et b (pente de la sécante). Nombre dérivé : limite quand b tend vers a (pente de la tangente).",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Taux de variation de f entre a et b",
+    "a": "(f(b) − f(a)) / (b − a) = Δy / Δx, avec a ≠ b.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Taux de variation d'une distance en fonction du temps : que représente-t-il ?",
+    "a": "Une vitesse moyenne.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Graphiquement, le taux de variation entre a et b est…",
+    "a": "Le coefficient directeur de la droite (AB) (la sécante) avec A(a ; f(a)) et B(b ; f(b)).",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Que représente h dans (f(a+h) − f(a)) / h ?",
+    "a": "L'écart entre a et b : h = b − a, donc b = a + h.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Taux d'accroissement de f entre a et a + h",
+    "a": "(f(a + h) − f(a)) / h",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Définition du nombre dérivé f′(a)",
+    "a": "La valeur vers laquelle se rapproche (f(a+h) − f(a)) / h quand h se rapproche de 0.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Que signifie « f est dérivable en a » ?",
+    "a": "Que (f(a+h) − f(a)) / h se rapproche d'un réel ℓ quand h tend vers 0. Ce réel est f′(a).",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Comment se lit « →(h→0) » ?",
+    "a": "« tend vers … lorsque h tend vers 0 ».",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Nombre dérivé et vitesse",
+    "a": "Si f est une distance en fonction du temps, f′(a) est la vitesse instantanée à l'instant a.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Vitesse moyenne ou instantanée : laquelle correspond au taux de variation ? au nombre dérivé ?",
+    "a": "Taux de variation = vitesse moyenne. Nombre dérivé = vitesse instantanée (le « compteur »).",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Définition de la tangente à C_f au point A(a ; f(a))",
+    "a": "La droite qui passe par A et dont le coefficient directeur est f′(a).",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Que vaut le coefficient directeur de la tangente en a ?",
+    "a": "f′(a).",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "f′(a) > 0 : que fait la courbe près de a ?",
+    "a": "Elle monte (la tangente monte).",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "f′(a) < 0 : que fait la courbe près de a ?",
+    "a": "Elle descend (la tangente descend).",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "f′(a) = 0 : que voit-on ?",
+    "a": "Une tangente horizontale (souvent un maximum ou un minimum).",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Comment lire f′(a) sur un graphique ?",
+    "a": "Sur la tangente : f′(a) = Δy / Δx (compter les carreaux, avec le signe).",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Équation réduite de la tangente en a",
+    "a": "y = f′(a)(x − a) + f(a)",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Méthode pour trouver l'équation d'une tangente (4 étapes)",
+    "a": "① noter a ② calculer f(a) ③ calculer f′(a) ④ remplacer dans y = f′(a)(x − a) + f(a) et développer.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Équation de la tangente à x² au point d'abscisse −2",
+    "a": "f(−2) = 4, f′(−2) = −4 : y = −4(x + 2) + 4 = −4x − 4.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Équation de la tangente à x² au point B(1 ; 1)",
+    "a": "f′(1) = 2 : y = 2(x − 1) + 1 = 2x − 1.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Comment vérifier une équation de tangente ?",
+    "a": "Elle doit passer par le point (a ; f(a)) : remplacer x par a doit donner f(a).",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Méthode pour calculer f′(a) à la main (3 étapes)",
+    "a": "① écrire (f(a+h) − f(a))/h ② développer et simplifier le h ③ faire tendre h vers 0.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Développer (a + h)²",
+    "a": "a² + 2ah + h² (ne pas oublier le terme 2ah).",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Développer (a + h)³",
+    "a": "a³ + 3a²h + 3ah² + h³",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Erreur à éviter : remplacer h par 0 tout de suite",
+    "a": "On obtient 0/0 : il faut d'abord simplifier le h, puis faire tendre h vers 0.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Calculer f′(1) pour f(x) = x²",
+    "a": "((1+h)² − 1)/h = (2h + h²)/h = 2 + h → 2. Donc f′(1) = 2.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Calculer g′(3) pour g(x) = x²",
+    "a": "((3+h)² − 9)/h = 6 + h → 6. Donc g′(3) = 6.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Conjecture pour f(x) = x² : f′(a) = ?",
+    "a": "2a (f′(1) = 2, f′(2) = 4, f′(3) = 6).",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Tour Eiffel : f(t) = 5t². Que vaut f′(t) ?",
+    "a": "10t (vitesse instantanée). Ex. f′(4) = 40 m/s.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Taux d'accroissement de 5t² entre 4 et 4 + h",
+    "a": "40 + 5h, qui tend vers 40 quand h → 0 : f′(4) = 40.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Si on te donne (f(a+h) − f(a))/h = h² + h − 2, que vaut f′(0) ?",
+    "a": "On fait h → 0 : f′(0) = −2.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Comment trouver une tangente parallèle à la droite y = 3x − 2 ?",
+    "a": "Résoudre f′(a) = 3 (même coefficient directeur).",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Comment trouver où la tangente est horizontale ?",
+    "a": "Résoudre f′(a) = 0.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Pente de la droite passant par A(x_A ; y_A) et B(x_B ; y_B)",
+    "a": "(y_B − y_A) / (x_B − x_A)",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "La tangente en A passe par B : comment trouver f′(a) ?",
+    "a": "f′(a) = pente de la droite (AB) = (y_B − y_A) / (x_B − x_A).",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Unité de f′(a) si f est en mètres et t en secondes",
+    "a": "Mètres par seconde (m/s).",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Convertir des m/s en km/h",
+    "a": "Multiplier par 3,6. Ex. 74,7 m/s ≈ 268,9 km/h.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Le nombre dérivé est-il le taux de variation ?",
+    "a": "Non : c'est la limite des taux de variation quand h tend vers 0.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "f′(a) = 56 pour un nombre de malades en milliers par mois : interprétation ?",
+    "a": "Au bout de a mois, le nombre de malades augmente d'environ 56 000 par mois.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "f(a) et f′(a) : quelle différence ?",
+    "a": "f(a) est une hauteur (ordonnée du point de la courbe). f′(a) est une pente (coefficient directeur de la tangente).",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   }
+  ],
+  "exercices": [
+   {
+    "aide": "Vitesse moyenne = (distance parcourue)/(durée). Pour le taux entre 4 et 4+h, c'est $\\frac{f(4+h)-f(4)}{h}$.",
+    "enonce": "<p><strong>TP « Du haut de la Tour Eiffel ».</strong> Une pièce est lâchée du haut de la tour (279 m). Distance parcourue (m) en fonction du temps (s) : $f(t)=5t^2$.<br>1) a. Temps mis pour arriver au sol (arrondi à $10^{-2}$). b. Vitesse moyenne de la chute en m/s puis km/h. Est-ce une bonne estimation de la vitesse à l'impact ?<br>2) a. Montrer que la vitesse moyenne entre $t_1=4$ et $t_2=4{,}5$ est 42,5 m/s. b. Compléter : vitesse moyenne entre 4 et $4+h$ pour $h=0{,}2$ ; $0{,}01$ ; $0{,}001$ ; $0{,}0001$. Vers quelle valeur tend-elle ?<br>3) Déterminer $f'(2)$, $f'(5)$, $f'(6)$, $f'(7)$ puis conjecturer $f'(t_0)$.<br>4) Montrer que $\\frac{f(t_0+h)-f(t_0)}{h}=10t_0+5h$, en déduire $f'(t_0)$ puis la vitesse à l'impact (m/s et km/h).</p>",
+    "niveau": "Moyen",
+    "correction": "<p>1) a. $5t^2=279$ → $t^2=55{,}8$ → $t=\\sqrt{55{,}8}\\approx7{,}47$ s.<br>b. $v_{moy}=\\frac{279}{7{,}47}\\approx37{,}35$ m/s $\\approx134{,}5$ km/h ($\\times3{,}6$). <strong>Pas une bonne estimation</strong> de la vitesse à l'impact : la pièce accélère, donc elle va plus vite à la fin qu'en moyenne.<br>2) a. $\\frac{f(4{,}5)-f(4)}{0{,}5}=\\frac{101{,}25-80}{0{,}5}=42{,}5$ ✓.<br>b. $h=0{,}2$ : $\\frac{88{,}2-80}{0{,}2}=41$ ; $h=0{,}01$ : $40{,}05$ ; $h=0{,}001$ : $40{,}005$ ; $h=0{,}0001$ : $40{,}0005$. Valeur limite : <strong>40</strong>, donc $f'(4)=40$ m/s.<br>3) $f'(2)=20$, $f'(5)=50$, $f'(6)=60$, $f'(7)=70$ → conjecture $f'(t_0)=10t_0$.<br>4) $\\frac{5(t_0+h)^2-5t_0^2}{h}=\\frac{5t_0^2+10t_0h+5h^2-5t_0^2}{h}=\\frac{10t_0h+5h^2}{h}=10t_0+5h\\to10t_0$. Donc $f'(t)=10t$. À l'impact : $f'(7{,}47)=74{,}7$ m/s $\\approx268{,}9$ km/h (≈ 269). <em>Remarque : la vitesse moyenne (37,35) vaut exactement la moitié de la vitesse finale (74,7), typique d'une accélération constante.</em></p>"
+   },
+   {
+    "aide": "Quand on te donne le taux d'accroissement, il suffit de faire $h\\to0$. Sinon : développer, simplifier, $h\\to0$.",
+    "enonce": "<p><strong>Ex 1.</strong> 1) $f$ est définie sur $\\mathbb{R}$ et $\\frac{f(1+h)-f(1)}{h}=h^2+2h+2$. Donner $f'(1)$.<br>2) $g$ est la fonction carré. a. Montrer que $\\frac{g(2+h)-g(2)}{h}=h+4$. Que peut-on en déduire quand $h$ tend vers 0 ? b. Déterminer de la même façon $g'(3)$.</p>",
+    "niveau": "Facile",
+    "correction": "<p>1) Quand $h\\to0$, $h^2+2h+2\\to2$ donc $f'(1)=2$.<br>2) a. $\\frac{(2+h)^2-2^2}{h}=\\frac{4+4h+h^2-4}{h}=\\frac{4h+h^2}{h}=4+h$ ✓. Quand $h\\to0$ : $4+h\\to4$, donc $g'(2)=4$.<br>b. $\\frac{(3+h)^2-3^2}{h}=\\frac{9+6h+h^2-9}{h}=\\frac{6h+h^2}{h}=6+h\\to6$ donc $g'(3)=6$.</p>"
+   },
+   {
+    "aide": "Sur la tangente, compte $\\Delta y$ pour $\\Delta x=1$ carreau vers la droite.",
+    "enonce": "<p><strong>Ex 2 bis — Lecture graphique.</strong> La courbe de $f$ est tracée avec ses tangentes aux points $A$, $B$, $C$ d'abscisses $0$, $2$, $4$ (1 carreau = 1 unité).</p><svg viewBox=\"0 0 360 200\" role=\"img\" aria-label=\"Courbe avec trois tangentes\" style=\"width:100%;max-width:420px;display:block;margin:12px auto\"><line x1=\"28\" y1=\"10\" x2=\"28\" y2=\"185\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"80\" y1=\"10\" x2=\"80\" y2=\"185\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"132\" y1=\"10\" x2=\"132\" y2=\"185\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"184\" y1=\"10\" x2=\"184\" y2=\"185\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"236\" y1=\"10\" x2=\"236\" y2=\"185\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"288\" y1=\"10\" x2=\"288\" y2=\"185\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"340\" y1=\"10\" x2=\"340\" y2=\"185\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"20\" y1=\"209\" x2=\"345\" y2=\"209\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"20\" y1=\"171\" x2=\"345\" y2=\"171\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"20\" y1=\"133\" x2=\"345\" y2=\"133\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"20\" y1=\"95\" x2=\"345\" y2=\"95\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"20\" y1=\"57\" x2=\"345\" y2=\"57\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"20\" y1=\"19\" x2=\"345\" y2=\"19\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"20\" y1=\"95\" x2=\"345\" y2=\"95\" stroke=\"currentColor\" stroke-opacity=\".6\"/><line x1=\"80\" y1=\"10\" x2=\"80\" y2=\"185\" stroke=\"currentColor\" stroke-opacity=\".6\"/><text x=\"132\" y=\"108\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"500\" fill=\"currentColor\">1</text><text x=\"72\" y=\"61\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"500\" fill=\"currentColor\">1</text><polyline points=\"48.8,42.6 51.4,47.5 54.0,52.2 56.6,57.0 59.2,61.6 61.8,66.1 64.4,70.5 67.0,74.8 69.6,79.0 72.2,83.2 74.8,87.2 77.4,91.2 80.0,95.0 82.6,98.8 85.2,102.4 87.8,106.0 90.4,109.4 93.0,112.8 95.6,116.1 98.2,119.3 100.8,122.4 103.4,125.4 106.0,128.2 108.6,131.1 111.2,133.8 113.8,136.4 116.4,138.9 119.0,141.3 121.6,143.6 124.2,145.9 126.8,148.0 129.4,150.1 132.0,152.0 134.6,153.9 137.2,155.6 139.8,157.3 142.4,158.8 145.0,160.3 147.6,161.7 150.2,163.0 152.8,164.2 155.4,165.3 158.0,166.2 160.6,167.2 163.2,168.0 165.8,168.7 168.4,169.3 171.0,169.8 173.6,170.2 176.2,170.6 178.8,170.8 181.4,171.0 184.0,171.0 186.6,171.0 189.2,170.8 191.8,170.6 194.4,170.2 197.0,169.8 199.6,169.3 202.2,168.7 204.8,168.0 207.4,167.2 210.0,166.2 212.6,165.3 215.2,164.2 217.8,163.0 220.4,161.7 223.0,160.3 225.6,158.8 228.2,157.3 230.8,155.6 233.4,153.9 236.0,152.0 238.6,150.1 241.2,148.0 243.8,145.9 246.4,143.6 249.0,141.3 251.6,138.9 254.2,136.4 256.8,133.8 259.4,131.1 262.0,128.2 264.6,125.4 267.2,122.4 269.8,119.3 272.4,116.1 275.0,112.8 277.6,109.4 280.2,106.0 282.8,102.4 285.4,98.8 288.0,95.0 290.6,91.2 293.2,87.2 295.8,83.2 298.4,79.0 301.0,74.8 303.6,70.5 306.2,66.1 308.8,61.6 311.4,57.0 314.0,52.2 316.6,47.5 319.2,42.6 321.8,37.6 324.4,32.5 327.0,27.3 329.6,22.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\"/><line x1=\"33.2\" y1=\"26.6\" x2=\"126.8\" y2=\"163.4\" stroke=\"#ec4899\" stroke-width=\"1.8\"/><circle cx=\"80\" cy=\"95.0\" r=\"4.5\" fill=\"#6366f1\"/><text x=\"90\" y=\"87.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">A</text><line x1=\"137.2\" y1=\"171.0\" x2=\"230.8\" y2=\"171.0\" stroke=\"#ec4899\" stroke-width=\"1.8\"/><circle cx=\"184\" cy=\"171.0\" r=\"4.5\" fill=\"#6366f1\"/><text x=\"194\" y=\"191.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">B</text><line x1=\"241.2\" y1=\"163.4\" x2=\"334.8\" y2=\"26.6\" stroke=\"#ec4899\" stroke-width=\"1.8\"/><circle cx=\"288\" cy=\"95.0\" r=\"4.5\" fill=\"#6366f1\"/><text x=\"286\" y=\"87.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">C</text></svg><p>1) Donner $f(a)$ et $f'(a)$ pour $a=0$, $a=2$, $a=4$. 2) Donner l'équation réduite de la tangente en $A$.</p>",
+    "niveau": "Facile",
+    "correction": "<p>$A$ : $f(0)=0$ ; la tangente descend de 2 pour 1 carreau → $f'(0)=-2$.<br>$B$ : $f(2)=-2$ ; tangente horizontale → $f'(2)=0$.<br>$C$ : $f(4)=0$ ; la tangente monte de 2 pour 1 → $f'(4)=2$.<br>2) $y=f'(0)(x-0)+f(0)=-2x$.</p>"
+   },
+   {
+    "aide": "Fais toujours deux choses : lire la hauteur du point (pour $f(a)$), puis la pente de sa tangente (pour $f'(a)$).",
+    "enonce": "<p><strong>Ex 2 et 3 (ta feuille) — méthode.</strong> Pour chaque point $A$, $B$, $C$, $D$ des courbes avec tangentes : donner $f(a)$ et $f'(a)$.</p>",
+    "niveau": "Moyen",
+    "correction": "<p><strong>Méthode.</strong> ① $f(a)$ : le point est sur la courbe, on lit son ordonnée. ② $f'(a)$ : sur la tangente, lis $\\Delta y$ pour un $\\Delta x$ de plusieurs carreaux vers la droite, puis divise. ③ Tangente horizontale → $f'(a)=0$ (sommet de la courbe). ④ Vérifie le signe : courbe qui monte → positif, qui descend → négatif.<br>Exemple de rédaction : « Au point $C$, la tangente est horizontale donc $f'(\\frac52)=0$, et $C$ a pour ordonnée 4 donc $f(\\frac52)=4$. » Refais chaque point de ta feuille avec cette méthode ; si tu m'envoies une photo plus nette des figures, je te donne les valeurs.</p>"
+   },
+   {
+    "aide": "Place d'abord les 5 points, puis à chaque point dessine un petit segment de tangente avec la bonne pente.",
+    "enonce": "<p><strong>Ex 4.</strong> À partir du tableau, donner une allure possible de la courbe de $g$ sur $[-4;4]$.</p><table><tr><th>$x$</th><th>−4</th><th>−2</th><th>0</th><th>2</th><th>3</th></tr><tr><td>$g(x)$</td><td>2</td><td>2</td><td>−1</td><td>0</td><td>2,5</td></tr><tr><td>$g'(x)$</td><td>0,5</td><td>−1</td><td>0</td><td>2</td><td>1</td></tr></table>",
+    "niveau": "Moyen",
+    "correction": "<p><strong>Méthode :</strong> ① place les points $(-4;2)$, $(-2;2)$, $(0;-1)$, $(2;0)$, $(3;2{,}5)$ ; ② à chacun, trace un petit trait de pente $0{,}5$ ; $-1$ ; $0$ ; $2$ ; $1$ ; ③ relie par une courbe lisse qui épouse ces tangentes.<br>Lecture : en $-4$ la courbe monte doucement, puis elle redescend (en $-2$ la pente est $-1$) ; elle descend jusqu'à un <strong>minimum en $x=0$</strong> (tangente horizontale, $g(0)=-1$) ; puis elle remonte de plus en plus vite ($g'(2)=2$) et continue de monter en $x=3$.</p><svg viewBox=\"0 0 400 190\" role=\"img\" aria-label=\"Allure possible de la courbe de g\" style=\"width:100%;max-width:440px;display:block;margin:12px auto\"><line x1=\"40\" y1=\"10\" x2=\"40\" y2=\"170\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"80\" y1=\"10\" x2=\"80\" y2=\"170\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"120\" y1=\"10\" x2=\"120\" y2=\"170\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"160\" y1=\"10\" x2=\"160\" y2=\"170\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"200\" y1=\"10\" x2=\"200\" y2=\"170\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"240\" y1=\"10\" x2=\"240\" y2=\"170\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"280\" y1=\"10\" x2=\"280\" y2=\"170\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"320\" y1=\"10\" x2=\"320\" y2=\"170\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"360\" y1=\"10\" x2=\"360\" y2=\"170\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"30\" y1=\"148\" x2=\"375\" y2=\"148\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"30\" y1=\"118\" x2=\"375\" y2=\"118\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"30\" y1=\"88\" x2=\"375\" y2=\"88\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"30\" y1=\"58\" x2=\"375\" y2=\"58\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"30\" y1=\"28\" x2=\"375\" y2=\"28\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"30\" y1=\"-2\" x2=\"375\" y2=\"-2\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"30\" y1=\"118\" x2=\"375\" y2=\"118\" stroke=\"currentColor\" stroke-opacity=\".6\"/><line x1=\"200\" y1=\"10\" x2=\"200\" y2=\"170\" stroke=\"currentColor\" stroke-opacity=\".6\"/><polyline points=\"40.0,58.0 44.0,56.5 48.0,55.0 52.0,53.6 56.0,52.2 60.0,51.0 64.0,49.8 68.0,48.8 72.0,47.9 76.0,47.2 80.0,46.8 84.0,46.5 88.0,46.5 92.0,46.7 96.0,47.3 100.0,48.2 104.0,49.4 108.0,50.9 112.0,52.9 116.0,55.2 120.0,58.0 120.0,58.0 124.0,61.4 128.0,65.4 132.0,70.0 136.0,75.0 140.0,80.5 144.0,86.3 148.0,92.2 152.0,98.3 156.0,104.4 160.0,110.5 164.0,116.4 168.0,122.1 172.0,127.4 176.0,132.3 180.0,136.8 184.0,140.6 188.0,143.7 192.0,146.0 196.0,147.5 200.0,148.0 200.0,148.0 204.0,148.1 208.0,148.2 212.0,148.5 216.0,148.7 220.0,148.9 224.0,149.1 228.0,149.1 232.0,149.0 236.0,148.6 240.0,148.0 244.0,147.1 248.0,145.8 252.0,144.2 256.0,142.1 260.0,139.6 264.0,136.5 268.0,132.8 272.0,128.6 276.0,123.6 280.0,118.0 280.0,118.0 282.0,114.8 284.0,111.3 286.0,107.5 288.0,103.5 290.0,99.2 292.0,94.9 294.0,90.4 296.0,85.8 298.0,81.3 300.0,76.8 302.0,72.3 304.0,68.0 306.0,63.8 308.0,59.8 310.0,56.1 312.0,52.7 314.0,49.7 316.0,47.0 318.0,44.8 320.0,43.0 360.0,13.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\"/><line x1=\"16.0\" y1=\"67.0\" x2=\"64.0\" y2=\"49.0\" stroke=\"#ec4899\" stroke-width=\"1.8\"/><circle cx=\"40\" cy=\"58\" r=\"4\" fill=\"#6366f1\"/><line x1=\"96.0\" y1=\"40.0\" x2=\"144.0\" y2=\"76.0\" stroke=\"#ec4899\" stroke-width=\"1.8\"/><circle cx=\"120\" cy=\"58\" r=\"4\" fill=\"#6366f1\"/><line x1=\"176.0\" y1=\"148.0\" x2=\"224.0\" y2=\"148.0\" stroke=\"#ec4899\" stroke-width=\"1.8\"/><circle cx=\"200\" cy=\"148\" r=\"4\" fill=\"#6366f1\"/><line x1=\"256.0\" y1=\"154.0\" x2=\"304.0\" y2=\"82.0\" stroke=\"#ec4899\" stroke-width=\"1.8\"/><circle cx=\"280\" cy=\"118\" r=\"4\" fill=\"#6366f1\"/><line x1=\"296.0\" y1=\"61.0\" x2=\"344.0\" y2=\"25.0\" stroke=\"#ec4899\" stroke-width=\"1.8\"/><circle cx=\"320\" cy=\"43.0\" r=\"4\" fill=\"#6366f1\"/></svg><p><em>Une seule allure possible parmi d'autres : toute courbe lisse qui respecte les points et les pentes convient.</em></p>"
+   },
+   {
+    "aide": "Fais tendre $h$ vers 0 dans l'expression donnée.",
+    "enonce": "<p><strong>Ex 5 — partie 3.</strong> On donne $\\frac{f(0+h)-f(0)}{h}=h^2+h-2$. En déduire $f'(0)$ puis expliquer comment tracer la tangente correspondante.</p>",
+    "niveau": "Moyen",
+    "correction": "<p>Quand $h\\to0$ : $h^2+h-2\\to-2$ donc $f'(0)=-2$.<br><strong>Tracé :</strong> la tangente passe par le point de la courbe d'abscisse 0, de coordonnées $(0;f(0))$ (à lire sur le graphique), et son coefficient directeur est $-2$ : à partir de ce point, on descend de 2 carreaux quand on avance de 1 carreau vers la droite.<br>Équation : $y=-2x+f(0)$.<br><em>Parties 1 et 2 de l'exercice :</em> lis $f(a)$ et $f'(a)$ aux points d'abscisses $1$, $-1$, $-2$ avec la méthode de l'exercice 2 ; pour une équation de tangente lue graphiquement, lis la pente $m$ puis l'ordonnée à l'origine $p$ : $y=mx+p$.</p>"
+   },
+   {
+    "aide": "1) $f'(1)$ = pente de $T_A$ = pente de $(AB)$. 4) Deux droites parallèles ont le même coefficient directeur.",
+    "enonce": "<p><strong>Ex 6.</strong> $f$ est définie sur $]0;+\\infty[$. La droite $T_A$ est tangente à $\\mathcal{C}_f$ au point $A(1;20)$ et passe par $B(3;10)$.<br>1) Donner $f(1)$ et déterminer $f'(1)$. 2) Équation réduite de $T_A$. 3) $a>0$, $h\\neq0$ et $\\frac{f(a+h)-f(a)}{h}=4-\\frac{9}{a(a+h)}$ : déterminer $f'(a)$. 4) Existe-t-il une tangente à la courbe parallèle à la droite $d$ : $y=3x-2$ ?</p>",
+    "niveau": "Difficile",
+    "correction": "<p>1) $f(1)=20$ (ordonnée de $A$). $f'(1)$ = coefficient directeur de $T_A=(AB)$ : $\\frac{10-20}{3-1}=-5$.<br>2) $y=f'(1)(x-1)+f(1)=-5(x-1)+20=-5x+25$. <em>Contrôle :</em> en $x=3$, $-15+25=10$ ✓ ($B$ est sur la droite).<br>3) Quand $h\\to0$ : $\\frac{9}{a(a+h)}\\to\\frac{9}{a^2}$ donc $f'(a)=4-\\frac{9}{a^2}$. <em>Contrôle :</em> $f'(1)=4-9=-5$ ✓.<br>4) Une tangente est parallèle à $d$ si $f'(a)=3$ : $4-\\frac{9}{a^2}=3$ ⟺ $\\frac{9}{a^2}=1$ ⟺ $a^2=9$ ⟺ $a=3$ ou $a=-3$. Comme $a>0$ : $a=3$. <strong>Oui</strong>, la tangente au point d'abscisse 3 est parallèle à $d$.</p>"
+   },
+   {
+    "aide": "4) $f'(2)$ est la pente de la tangente $(AB)$.",
+    "enonce": "<p><strong>Ex 7 (questions 1 à 5).</strong> Une épidémie est modélisée par $f$ sur $[0;8]$ ($t$ en mois, $f(t)$ en milliers de malades). La droite $(AB)$ avec $A(2;96)$ et $B(4;208)$ est tangente à la courbe en $A$. On admet que $f'(t)$ est la vitesse de propagation.<br>1) Alerte quand il y a plus de 40 000 malades : quelle est sa durée ? 2) Variations de $f$ sur $[0;8]$. 3) Quand le nombre de malades est-il maximal ? Combien ? 4) Déterminer $f'(2)$ et interpréter. 5) Résoudre graphiquement $f'(t)=0$.</p>",
+    "niveau": "Difficile",
+    "correction": "<p>1) On lit sur le graphique où la courbe est au-dessus de 40 : environ de $t\\approx1$ à $t\\approx7{,}7$ (avec la formule $f(t)=-2t^3+12t^2+32t$ : $f(t)=40$ en $t\\approx0{,}96$ et $t\\approx7{,}73$). Durée de l'alerte ≈ <strong>6,8 mois</strong>.<br>2) $f$ est <strong>croissante sur $[0;5]$ puis décroissante sur $[5;8]$</strong> (maximum vers $t=5$).<br>3) Maximum au bout d'environ 5 mois (≈ 21 semaines) : environ <strong>210 milliers</strong>, soit 210 000 malades (exactement $t\\approx5{,}06$ et $f\\approx210{,}1$).<br>4) $f'(2)=\\frac{208-96}{4-2}=56$ : au bout de 2 mois, le nombre de malades augmente d'environ <strong>56 000 par mois</strong>.<br>5) $f'(t)=0$ quand la tangente est horizontale : $t\\approx5$ (le sommet de la courbe) — exactement $t=2+\\frac{2\\sqrt{21}}{3}\\approx5{,}06$.</p>"
+   },
+   {
+    "aide": "7 b. i : fais tendre $h$ vers 0 dans l'expression donnée.",
+    "enonce": "<p><strong>Ex 7 (questions 6 et 7).</strong> On admet que $f(t)=-2t^3+12t^2+32t$ sur $[0;8]$.<br>6) Taux de variation de $f$ : a. entre 2 et 4 mois ; b. entre 6 et 7 mois. Interpréter.<br>7) a. On donne $\\frac{f(2+h)-f(2)}{h}=56-2h^2$ : quel résultat retrouve-t-on ? b. Pour tout $a\\in]0;8[$ : $\\frac{f(a+h)-f(a)}{h}=-6a^2-6ah-2h^2+24a+12h+32$. i. En déduire $f'(a)$ puis $f'(7)$. ii. Tracer la tangente en $t=7$. iii. Comment retrouver les réponses de la question 6 ?</p>",
+    "niveau": "Difficile",
+    "correction": "<p>6) $f(2)=96$, $f(4)=192$, $f(6)=192$, $f(7)=126$.<br>a. $\\frac{192-96}{2}=48$ : entre 2 et 4 mois, <strong>+48 000 malades par mois en moyenne</strong>.<br>b. $\\frac{126-192}{1}=-66$ : entre 6 et 7 mois, <strong>−66 000 par mois</strong> (l'épidémie recule).<br>7) a. Quand $h\\to0$ : $56-2h^2\\to56$ : on retrouve $f'(2)=56$ (question 4).<br>b. i. $h\\to0$ : $f'(a)=-6a^2+24a+32$. Donc $f'(7)=-294+168+32=-94$.<br>ii. Tangente en 7 : $f(7)=126$, $y=-94(x-7)+126=-94x+784$ (pente très négative : $f$ décroît vite).<br>iii. On reprend l'expression avec $h$ non nul : pour 2 → 4, $a=2$ et $h=2$ : $-24-24-8+48+24+32=48$ ✓ ; pour 6 → 7, $a=6$ et $h=1$ : $-216-36-2+144+12+32=-66$ ✓.</p>"
+   },
+   {
+    "aide": "Les 3 étapes du calcul : écrire, simplifier, $h\\to0$.",
+    "enonce": "<p><strong>ÉVAL BLANCHE — Exercice A (5 pts)</strong> <em>(45 min pour tout l'éval blanche)</em> $f(x)=3x^2$. 1) Taux de variation entre 1 et 3. (1 pt) 2) Calculer $f'(2)$ avec $\\frac{f(2+h)-f(2)}{h}$ puis $h\\to0$. (2 pts) 3) Équation réduite de la tangente au point d'abscisse 2. (2 pts)</p>",
+    "niveau": "Difficile",
+    "correction": "<p>1) $\\frac{f(3)-f(1)}{3-1}=\\frac{27-3}{2}=12$. (1)<br>2) $\\frac{3(2+h)^2-12}{h}=\\frac{12+12h+3h^2-12}{h}=\\frac{12h+3h^2}{h}=12+3h\\to12$ donc $f'(2)=12$. (2)<br>3) $f(2)=12$ : $y=12(x-2)+12=12x-24+12=12x-12$. (2)</p>"
+   },
+   {
+    "aide": "$f'(1)$ est la pente de la droite $(AB)$.",
+    "enonce": "<p><strong>ÉVAL BLANCHE — Exercice B (5 pts)</strong> La tangente à $\\mathcal{C}_f$ au point $A(1;4)$ passe par $B(3;-2)$. 1) Donner $f(1)$ et $f'(1)$. (2 pts) 2) Équation réduite de cette tangente. (2 pts) 3) En $C(3;-1)$ de la courbe, la tangente est horizontale. Donner $f'(3)$ et l'équation de cette tangente. (1 pt)</p>",
+    "niveau": "Difficile",
+    "correction": "<p>1) $f(1)=4$ ; $f'(1)=\\frac{-2-4}{3-1}=-3$. (2)<br>2) $y=-3(x-1)+4=-3x+7$ (contrôle : $x=3$ donne $-2$ ✓). (2)<br>3) Tangente horizontale : $f'(3)=0$ ; équation $y=f'(3)(x-3)+f(3)=-1$. (1)</p>"
+   },
+   {
+    "aide": "$d(2)=14$.",
+    "enonce": "<p><strong>ÉVAL BLANCHE — Exercice C (6 pts)</strong> Un mobile glisse sur un rail : sa distance parcourue (m) est $d(t)=2t^2+3t$ ($t$ en s). 1) Vitesse moyenne entre $t=2$ et $t=5$. (1,5 pt) 2) Calculer $\\frac{d(2+h)-d(2)}{h}$ et simplifier. (2 pts) 3) En déduire la vitesse instantanée à $t=2$ et l'interpréter. (1,5 pt) 4) Équation de la tangente à la courbe de $d$ en $t=2$. (1 pt)</p>",
+    "niveau": "Difficile",
+    "correction": "<p>1) $d(2)=14$, $d(5)=65$ : $\\frac{65-14}{3}=17$ m/s. (1,5)<br>2) $\\frac{2(2+h)^2+3(2+h)-14}{h}=\\frac{8+8h+2h^2+6+3h-14}{h}=\\frac{11h+2h^2}{h}=11+2h$. (2)<br>3) $h\\to0$ : $d'(2)=11$ : à $t=2$ s, la vitesse instantanée est de <strong>11 m/s</strong>. (1,5)<br>4) $y=11(t-2)+14=11t-8$. (1)</p>"
+   },
+   {
+    "aide": "Reviens aux définitions.",
+    "enonce": "<p><strong>ÉVAL BLANCHE — Exercice D (4 pts)</strong> Vrai ou faux ? Justifier. (a) Si $f'(a)=0$, la tangente en $a$ est horizontale. (b) Si $f'(a)<0$, la fonction $f$ est croissante près de $a$. (c) Le nombre dérivé $f'(a)$ est égal au taux de variation de $f$ entre $a$ et $a+h$. (d) Deux tangentes parallèles ont le même nombre dérivé.</p>",
+    "niveau": "Moyen",
+    "correction": "<p>(a) <strong>Vrai</strong> : le coefficient directeur est 0. (1)<br>(b) <strong>Faux</strong> : pente négative, la courbe <em>descend</em> : $f$ décroît. (1)<br>(c) <strong>Faux</strong> : $f'(a)$ est la <em>limite</em> du taux quand $h\\to0$, pas le taux pour un $h$ donné. (1)<br>(d) <strong>Vrai</strong> : droites parallèles ⟺ même coefficient directeur. (1)<br><strong>Barème total : 20 points</strong> (A 5 + B 5 + C 6 + D 4).</p>"
+   }
+  ]
+ }
+});
+
 
 /* Chap. 06 — Dérivation (2ᵉ partie) */
 Object.assign(PREBUILT["Maths"], {
