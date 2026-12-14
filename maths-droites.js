@@ -1,4 +1,4 @@
-/* BACMASTER — maths-droites.js — Maths : Fonctions affines & droites, Automatismes */
+/* BACMASTER — maths-droites.js — Maths : Fonctions affines & droites, Automatismes, Dérivation (2ᵉ partie) */
 
 Object.assign(PREBUILT["Maths"], {
  "Fonctions affines & droites": {
@@ -462,6 +462,381 @@ Object.assign(PREBUILT["Maths"], {
    {
     "q": "Prix = partie fixe + prix à l'unité",
     "a": "Fonction affine f(x) = mx + p (m = prix unitaire, p = partie fixe)."
+   }
+  ]
+ }
+});
+
+/* Chap. 06 — Dérivation (2ᵉ partie) */
+Object.assign(PREBUILT["Maths"], {
+ "Chap. 06 — Dérivation (2ᵉ partie) : dérivées, variations & extrema": {
+  "cours": "<div class=\"attention-box\"><strong>Ce que tu dois savoir faire (évaluation) :</strong> (1) dériver un polynôme ; (2) étudier le signe de $f'$ puis faire le tableau de variations ; (3) trouver les extrema ; (4) lire sur un graphique $f(a)$, $f'(a)$ et l'équation d'une droite tangente comme $D_1$. Le plus gros gain de points : les parties <strong>0</strong> et <strong>6</strong>.</div>\n\n<h3>0. La confusion n°1 : $f(2)$ ou $f'(2)$ ?</h3>\n<p><strong>Une comparaison avec une voiture.</strong> $f(2)$ = <em>où est la voiture</em> au bout de 2 secondes (sa position). $f'(2)$ = <em>à quelle vitesse elle roule</em> à cet instant. Ce sont deux informations différentes : on peut être très loin (grand $f(2)$) en roulant lentement (petit $f'(2)$).</p>\n<p>Le petit signe <strong>prime</strong> ( $'$ ) veut dire : « je parle de la <strong>pente</strong> », pas de la hauteur.</p>\n<table style=\"border-collapse:collapse;margin:10px auto;text-align:center\"><tr><th style=\"border:1px solid currentColor;padding:5px 11px\"></th><th style=\"border:1px solid currentColor;padding:5px 11px\">$f(2)$</th><th style=\"border:1px solid currentColor;padding:5px 11px\">$f'(2)$</th></tr><tr><th style=\"border:1px solid currentColor;padding:5px 11px\">Question posée</th><td style=\"border:1px solid currentColor;padding:5px 11px\">Où est la courbe ?</td><td style=\"border:1px solid currentColor;padding:5px 11px\">Comment la courbe monte-t-elle ?</td></tr><tr><th style=\"border:1px solid currentColor;padding:5px 11px\">Sur le graphique</th><td style=\"border:1px solid currentColor;padding:5px 11px\">l'<strong>ordonnée</strong> ($y$) du point d'abscisse 2</td><td style=\"border:1px solid currentColor;padding:5px 11px\">la <strong>pente de la tangente</strong> en ce point</td></tr><tr><th style=\"border:1px solid currentColor;padding:5px 11px\">Par le calcul</th><td style=\"border:1px solid currentColor;padding:5px 11px\">je remplace $x$ par 2 dans $f$</td><td style=\"border:1px solid currentColor;padding:5px 11px\">je <strong>dérive d'abord</strong> ($f'$), puis je remplace $x$ par 2</td></tr><tr><th style=\"border:1px solid currentColor;padding:5px 11px\">Son signe</th><td style=\"border:1px solid currentColor;padding:5px 11px\">peut être $+$ ou $-$ selon que le point est au-dessus ou au-dessous de l'axe</td><td style=\"border:1px solid currentColor;padding:5px 11px\">$+$ si la courbe monte, $-$ si elle descend, $0$ si elle est à plat</td></tr></table>\n<svg viewBox=\"0 0 294 404\" role=\"img\" aria-label=\"Courbe de f avec la tangente au point d'abscisse 2\" style=\"width:100%;max-width:294px;display:block;margin:12px auto\"><line x1=\"48.0\" y1=\"378.0\" x2=\"48.0\" y2=\"26.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"48.0\" y=\"325.0\" font-size=\"10\" text-anchor=\"middle\" fill=\"currentColor\" fill-opacity=\".7\">-1</text><line x1=\"92.0\" y1=\"378.0\" x2=\"92.0\" y2=\"26.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"136.0\" y1=\"378.0\" x2=\"136.0\" y2=\"26.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"136.0\" y=\"325.0\" font-size=\"10\" text-anchor=\"middle\" fill=\"currentColor\" fill-opacity=\".7\">1</text><line x1=\"180.0\" y1=\"378.0\" x2=\"180.0\" y2=\"26.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"180.0\" y=\"325.0\" font-size=\"10\" text-anchor=\"middle\" fill=\"currentColor\" fill-opacity=\".7\">2</text><line x1=\"224.0\" y1=\"378.0\" x2=\"224.0\" y2=\"26.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"224.0\" y=\"325.0\" font-size=\"10\" text-anchor=\"middle\" fill=\"currentColor\" fill-opacity=\".7\">3</text><line x1=\"268.0\" y1=\"378.0\" x2=\"268.0\" y2=\"26.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"268.0\" y=\"325.0\" font-size=\"10\" text-anchor=\"middle\" fill=\"currentColor\" fill-opacity=\".7\">4</text><line x1=\"26.0\" y1=\"356.0\" x2=\"268.0\" y2=\"356.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"88.0\" y=\"359.5\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" fill-opacity=\".7\">-1</text><line x1=\"26.0\" y1=\"312.0\" x2=\"268.0\" y2=\"312.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"26.0\" y1=\"268.0\" x2=\"268.0\" y2=\"268.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"88.0\" y=\"271.5\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" fill-opacity=\".7\">1</text><line x1=\"26.0\" y1=\"224.0\" x2=\"268.0\" y2=\"224.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"88.0\" y=\"227.5\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" fill-opacity=\".7\">2</text><line x1=\"26.0\" y1=\"180.0\" x2=\"268.0\" y2=\"180.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"88.0\" y=\"183.5\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" fill-opacity=\".7\">3</text><line x1=\"26.0\" y1=\"136.0\" x2=\"268.0\" y2=\"136.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"88.0\" y=\"139.5\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" fill-opacity=\".7\">4</text><line x1=\"26.0\" y1=\"92.0\" x2=\"268.0\" y2=\"92.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"88.0\" y=\"95.5\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" fill-opacity=\".7\">5</text><line x1=\"26.0\" y1=\"48.0\" x2=\"268.0\" y2=\"48.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"88.0\" y=\"51.5\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" fill-opacity=\".7\">6</text><line x1=\"26.0\" y1=\"312.0\" x2=\"268.0\" y2=\"312.0\" stroke=\"currentColor\" stroke-opacity=\".6\"/><line x1=\"92.0\" y1=\"378.0\" x2=\"92.0\" y2=\"26.0\" stroke=\"currentColor\" stroke-opacity=\".6\"/><line x1=\"180.0\" y1=\"312.0\" x2=\"180.0\" y2=\"180.0\" stroke=\"#888\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"92.0\" y1=\"180.0\" x2=\"180.0\" y2=\"180.0\" stroke=\"#888\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"114.0\" y1=\"312.0\" x2=\"235.0\" y2=\"70.0\" stroke=\"#ef4444\" stroke-width=\"2\"/><line x1=\"180.0\" y1=\"180.0\" x2=\"224.0\" y2=\"180.0\" stroke=\"#888\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"224.0\" y1=\"180.0\" x2=\"224.0\" y2=\"92.0\" stroke=\"#888\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><polyline points=\"26.0,218.5 27.7,221.1 29.4,223.5 31.2,226.0 32.9,228.3 34.6,230.6 36.3,232.8 38.1,234.9 39.8,237.0 41.5,239.0 43.2,241.0 45.0,242.9 46.7,244.7 48.4,246.4 50.1,248.1 51.9,249.7 53.6,251.2 55.3,252.7 57.0,254.1 58.7,255.4 60.5,256.7 62.2,257.9 63.9,259.0 65.6,260.1 67.4,261.1 69.1,262.0 70.8,262.9 72.5,263.7 74.3,264.4 76.0,265.1 77.7,265.7 79.4,266.2 81.1,266.7 82.9,267.1 84.6,267.4 86.3,267.6 88.0,267.8 89.8,267.9 91.5,268.0 93.2,268.0 94.9,267.9 96.7,267.8 98.4,267.5 100.1,267.3 101.8,266.9 103.5,266.5 105.3,266.0 107.0,265.4 108.7,264.8 110.4,264.1 112.2,263.4 113.9,262.6 115.6,261.7 117.3,260.7 119.1,259.7 120.8,258.6 122.5,257.4 124.2,256.2 126.0,254.9 127.7,253.5 129.4,252.1 131.1,250.6 132.8,249.0 134.6,247.4 136.3,245.7 138.0,243.9 139.7,242.1 141.5,240.2 143.2,238.2 144.9,236.2 146.6,234.1 148.4,231.9 150.1,229.7 151.8,227.4 153.5,225.0 155.2,222.5 157.0,220.0 158.7,217.4 160.4,214.8 162.1,212.1 163.9,209.3 165.6,206.5 167.3,203.5 169.0,200.6 170.8,197.5 172.5,194.4 174.2,191.2 175.9,188.0 177.7,184.6 179.4,181.2 181.1,177.8 182.8,174.3 184.5,170.7 186.3,167.0 188.0,163.3 189.7,159.5 191.4,155.6 193.2,151.7 194.9,147.7 196.6,143.6 198.3,139.5 200.1,135.3 201.8,131.0 203.5,126.7 205.2,122.3 206.9,117.8 208.7,113.3 210.4,108.7 212.1,104.0 213.8,99.3 215.6,94.5 217.3,89.6 219.0,84.7 220.7,79.7 222.5,74.6 224.2,69.4 225.9,64.2 227.6,59.0 229.4,53.6 231.1,48.2 232.8,42.7\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.5\"/><circle cx=\"180.0\" cy=\"180.0\" r=\"4\" fill=\"#ef4444\"/><text x=\"186.0\" y=\"172.0\" font-size=\"12\" font-weight=\"bold\" fill=\"currentColor\">A</text><text x=\"94.2\" y=\"160.2\" font-size=\"12\" text-anchor=\"start\" fill=\"currentColor\">f(2) = 3</text><text x=\"226.2\" y=\"138.2\" font-size=\"12\" text-anchor=\"start\" fill=\"currentColor\">+2</text><text x=\"202.0\" y=\"191.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\">+1</text><text x=\"228.4\" y=\"294.4\" font-size=\"12\" text-anchor=\"start\" fill=\"currentColor\">tangente</text></svg>\n<p><strong>Sur ce dessin</strong> ($f(x)=\\frac{x^2}{2}+1$) : le point $A$ est à la hauteur 3 donc $f(2)=3$. La droite rouge (la tangente) monte de 2 quand on avance de 1 vers la droite, donc $f'(2)=2$. Les deux nombres sont différents, même s'ils sont petits tous les deux.</p>\n<div class=\"formula-box\"><strong>Exemple de calcul.</strong> $f(x)=x^2+3x$.<br>• $f(2)=2^2+3\\times2=10$ (on remplace dans $f$).<br>• $f'(x)=2x+3$, puis $f'(2)=2\\times2+3=7$ (on dérive, puis on remplace).<br>Phrase de conclusion : « au point d'abscisse 2, la courbe est à la hauteur 10 et monte avec une pente de 7 ».</div>\n\n<h3>1. Fonction dérivée et dérivées usuelles</h3>\n<p>$f'(a)$ est <strong>un nombre</strong> : la pente de la tangente au point d'abscisse $a$. Si cette pente existe pour tous les $a$ d'un intervalle $I$, $f$ est <strong>dérivable sur $I$</strong> et la <strong>fonction dérivée</strong> $f'$ est la fonction qui, à chaque $x$, associe la pente en ce point : $f' : x \\mapsto f'(x)$. On calcule la formule de $f'$ <em>une fois</em>, puis on l'utilise pour n'importe quel $x$.</p>\n<table style=\"border-collapse:collapse;margin:10px auto;text-align:center\"><tr><th style=\"border:1px solid currentColor;padding:5px 11px\">$f(x)$ =</th><th style=\"border:1px solid currentColor;padding:5px 11px\">$f'(x)$ =</th><th style=\"border:1px solid currentColor;padding:5px 11px\">Pourquoi c'est logique</th></tr><tr><th style=\"border:1px solid currentColor;padding:5px 11px\">$k$ (un nombre fixe)</th><td style=\"border:1px solid currentColor;padding:5px 11px\">$0$</td><td style=\"border:1px solid currentColor;padding:5px 11px\">la courbe est une droite horizontale : pente nulle</td></tr><tr><th style=\"border:1px solid currentColor;padding:5px 11px\">$x$</th><td style=\"border:1px solid currentColor;padding:5px 11px\">$1$</td><td style=\"border:1px solid currentColor;padding:5px 11px\">la droite $y=x$ monte de 1 quand on avance de 1</td></tr><tr><th style=\"border:1px solid currentColor;padding:5px 11px\">$x^2$</th><td style=\"border:1px solid currentColor;padding:5px 11px\">$2x$</td><td style=\"border:1px solid currentColor;padding:5px 11px\">plus $x$ est grand, plus la courbe est raide</td></tr><tr><th style=\"border:1px solid currentColor;padding:5px 11px\">$x^3$</th><td style=\"border:1px solid currentColor;padding:5px 11px\">$3x^2$</td><td style=\"border:1px solid currentColor;padding:5px 11px\">même idée : $3\\times x^{3-1}$</td></tr></table>\n<div class=\"retenir-box\"><strong>Astuce $x^n$.</strong> On met la puissance devant, puis on la baisse de 1 : $x^3 \\to 3x^2$, $x^2 \\to 2x^1 = 2x$, $x \\to 1x^0 = 1$. Toutes ces dérivées existent sur $\\mathbb{R}$.</div>\n<p><strong>Démonstration pour $x^2$ (à comprendre, pas à réciter).</strong> On calcule le taux de variation entre $a$ et $a+h$ :<br>$\\dfrac{(a+h)^2-a^2}{h}=\\dfrac{a^2+2ah+h^2-a^2}{h}=\\dfrac{2ah+h^2}{h}=2a+h$.<br>Quand $h$ devient très petit ($h\\to0$), $2a+h$ se rapproche de $2a$. Donc $f'(a)=2a$.</p>\n\n<h3>2. Dérivées et opérations</h3>\n<div class=\"formula-box\"><strong>Somme :</strong> $(u+v)'=u'+v'$ (on dérive <em>terme par terme</em>).<br><strong>Produit par un réel :</strong> $(ku)'=k\\,u'$ (le nombre devant <em>reste</em>, on dérive le reste).</div>\n<p><strong>Exemples de ta feuille, expliqués :</strong></p>\n<ul>\n<li>$f(x)=x^3+x^2$ → $f'(x)=3x^2+2x$.</li>\n<li>$g(x)=5x^2$ → le 5 reste, $x^2$ devient $2x$ : $g'(x)=5\\times2x=10x$.</li>\n<li>$h(x)=\\frac34x^2+5x$ → $h'(x)=\\frac34\\times2x+5\\times1=\\frac32x+5$ (c'est bien ton $\\frac64x+5$).</li>\n<li>$i(x)=4x^3-2x^2+3x+5$ → $4\\times3x^2-2\\times2x+3\\times1+0=12x^2-4x+3$. Le <strong>5 seul disparaît</strong> (dérivée d'un nombre fixe = 0).</li>\n</ul>\n\n<h3>3. Variations : le signe de $f'$ commande tout</h3>\n<p><strong>Idée simple.</strong> $f'$ = la pente. Pente positive : la courbe monte. Pente négative : elle descend. Pente nulle : elle est à plat. Donc <strong>pour savoir si $f$ monte ou descend, on regarde le signe de $f'$</strong> (et pas le signe de $f$).</p>\n<table style=\"border-collapse:collapse;margin:10px auto;text-align:center\"><tr><th style=\"border:1px solid currentColor;padding:5px 11px\">Si sur $I$ …</th><th style=\"border:1px solid currentColor;padding:5px 11px\">alors $f$ est …</th></tr><tr><th style=\"border:1px solid currentColor;padding:5px 11px\">$f'(x)>0$</th><td style=\"border:1px solid currentColor;padding:5px 11px\">strictement <strong>croissante</strong> ↗</td></tr><tr><th style=\"border:1px solid currentColor;padding:5px 11px\">$f'(x)<0$</th><td style=\"border:1px solid currentColor;padding:5px 11px\">strictement <strong>décroissante</strong> ↘</td></tr><tr><th style=\"border:1px solid currentColor;padding:5px 11px\">$f'(x)=0$</th><td style=\"border:1px solid currentColor;padding:5px 11px\"><strong>constante</strong> →</td></tr></table>\n<p>Dans l'autre sens (3.1) : si $f$ est croissante, alors $f'(x)\\geqslant0$ ; si $f$ est décroissante, alors $f'(x)\\leqslant0$. (Avec « $\\geqslant$ » et pas « $>$ » : une courbe croissante peut avoir une pente nulle en un point isolé, comme $x^3$ en 0.)</p>\n\n<h3>4. Méthode : étudier les variations de $f$</h3>\n<div class=\"formula-box\"><strong>1)</strong> Je calcule $f'(x)$.<br><strong>2)</strong> J'étudie le signe de $f'(x)$ (je cherche quand elle s'annule, puis le signe de chaque côté).<br><strong>3)</strong> Je construis le tableau : ligne $x$, ligne $f'(x)$, ligne $f$ avec flèches ↗ ↘ et les valeurs de $f$ aux bornes et aux points où $f'$ s'annule.</div>\n<p><strong>Trouver le signe de $f'$ — deux cas à connaître.</strong></p>\n<ul>\n<li><strong>$f'(x)=ax+b$</strong> (droite) : elle s'annule en $x=-\\frac ba$. Après cette valeur, elle a le <em>signe de $a$</em> ; avant, le signe contraire.</li>\n<li><strong>$f'(x)$ du second degré avec deux racines</strong> $x_1<x_2$ : elle a le <em>signe de $a$ à l'extérieur</em> des racines et le signe contraire <em>entre</em> les racines. Si elle est factorisée, $\\frac34(x-2)(x-4)$ par exemple, les racines se lisent directement : 2 et 4.</li>\n</ul>\n<p><strong>Exemple 2 (ta feuille).</strong> $f(x)=-5x^2+3x-5$ sur $[-5\\,;\\,5]$.<br>① $f'(x)=-10x+3$.<br>② $f'(x)=0 \\iff x=0{,}3$. Ici $a=-10<0$ : après 0,3, $f'$ est négative ; avant, positive.<br>③ Tableau (tu avais bon) ; on calcule $f(-5)=-125-15-5=-145$, $f(0{,}3)=-0{,}45+0{,}9-5=-4{,}55$, $f(5)=-125+15-5=-115$ :</p>\n<table style=\"border-collapse:collapse;margin:10px auto;text-align:center\"><tr><th style=\"border:1px solid currentColor;padding:5px 11px\">$x$</th><td style=\"border:1px solid currentColor;padding:5px 11px\">$-5$</td><td style=\"border:1px solid currentColor;padding:5px 11px\"></td><td style=\"border:1px solid currentColor;padding:5px 11px\">$0{,}3$</td><td style=\"border:1px solid currentColor;padding:5px 11px\"></td><td style=\"border:1px solid currentColor;padding:5px 11px\">$5$</td></tr><tr><th style=\"border:1px solid currentColor;padding:5px 11px\">$f'(x)$</th><td style=\"border:1px solid currentColor;padding:5px 11px\"></td><td style=\"border:1px solid currentColor;padding:5px 11px\">$+$</td><td style=\"border:1px solid currentColor;padding:5px 11px\">$0$</td><td style=\"border:1px solid currentColor;padding:5px 11px\">$-$</td><td style=\"border:1px solid currentColor;padding:5px 11px\"></td></tr><tr><th style=\"border:1px solid currentColor;padding:5px 11px\">$f$</th><td style=\"border:1px solid currentColor;padding:5px 11px\">$-145$</td><td style=\"border:1px solid currentColor;padding:5px 11px\">↗</td><td style=\"border:1px solid currentColor;padding:5px 11px\"><strong>$-4{,}55$</strong></td><td style=\"border:1px solid currentColor;padding:5px 11px\">↘</td><td style=\"border:1px solid currentColor;padding:5px 11px\">$-115$</td></tr></table>\n<h3>5. Extrema d'une fonction</h3>\n<div class=\"formula-box\"><strong>Maximum :</strong> $f$ admet un maximum $M$ en $c$ si pour tout $x$ de $I$, $f(x)\\leqslant f(c)$ (aucun point plus haut). <strong>Minimum :</strong> $f(x)\\geqslant f(c)$ (aucun point plus bas). Un <strong>extremum</strong> = un maximum ou un minimum. Graphiquement : l'ordonnée du point « le plus haut » ou « le plus bas ».</div>\n<p><strong>Exemple 3.</strong> Pour $f(x)=-5x^2+3x-5$ sur $[-5\\,;\\,5]$ : oui, $f$ admet un <strong>maximum</strong> égal à $-4{,}55$, atteint en $x=0{,}3$ (c'est le sommet du tableau). Le minimum est $-145$, atteint au bord $x=-5$. Remarque à compléter : ici $f'(\\mathbf{0{,}3})=0$.</p>\n<div class=\"retenir-box\"><strong>À retenir (trois phrases).</strong><br>• Si $f$ atteint un extremum en un point $c$ qui n'est <em>pas une borne</em> de l'intervalle, alors $f'(c)=0$ (tangente horizontale).<br>• <strong>Mais la réciproque est fausse</strong> : $f'(c)=0$ ne suffit pas. Exemple : $f(x)=x^3$, $f'(x)=3x^2$, $f'(0)=0$ et pourtant $f(0)=0$ n'est pas un extremum.<br>• On a un <strong>extremum local</strong> quand <strong>$f'$ s'annule <em>en changeant de signe</em></strong> (un sommet ou un creux de la courbe).</div>\n<p><strong>Exemple 4 (lecture graphique).</strong> Sur la courbe de l'exemple 4 : maximum local égal à <strong>2</strong> atteint en $x=2$ ; minimum local égal à <strong>1</strong> atteint en $x=4$. On lit des <em>valeurs de $f$</em> (des $y$), pas des $x$ : « le maximum vaut 2, atteint en $x=2$ ».</p>\n<p><strong>Exemple 5.</strong> $f(x)=\\frac{x^3}{4}-\\frac94x^2+6x-3$ sur $[0\\,;\\,6]$.<br>① $f'(x)=\\frac34x^2-\\frac92x+6=\\frac34(x-2)(x-4)$. Racines 2 et 4.<br>② $a=\\frac34>0$ : $f'$ est positive à l'extérieur des racines, négative entre 2 et 4.<br>③ Valeurs : $f(0)=-3$ ; $f(2)=2-9+12-3=2$ ; $f(4)=16-36+24-3=1$ ; $f(6)=54-81+36-3=6$.</p>\n<table style=\"border-collapse:collapse;margin:10px auto;text-align:center\"><tr><th style=\"border:1px solid currentColor;padding:5px 11px\">$x$</th><td style=\"border:1px solid currentColor;padding:5px 11px\">$0$</td><td style=\"border:1px solid currentColor;padding:5px 11px\"></td><td style=\"border:1px solid currentColor;padding:5px 11px\">$2$</td><td style=\"border:1px solid currentColor;padding:5px 11px\"></td><td style=\"border:1px solid currentColor;padding:5px 11px\">$4$</td><td style=\"border:1px solid currentColor;padding:5px 11px\"></td><td style=\"border:1px solid currentColor;padding:5px 11px\">$6$</td></tr><tr><th style=\"border:1px solid currentColor;padding:5px 11px\">$f'(x)$</th><td style=\"border:1px solid currentColor;padding:5px 11px\"></td><td style=\"border:1px solid currentColor;padding:5px 11px\">$+$</td><td style=\"border:1px solid currentColor;padding:5px 11px\">$0$</td><td style=\"border:1px solid currentColor;padding:5px 11px\">$-$</td><td style=\"border:1px solid currentColor;padding:5px 11px\">$0$</td><td style=\"border:1px solid currentColor;padding:5px 11px\">$+$</td><td style=\"border:1px solid currentColor;padding:5px 11px\"></td></tr><tr><th style=\"border:1px solid currentColor;padding:5px 11px\">$f$</th><td style=\"border:1px solid currentColor;padding:5px 11px\">$-3$</td><td style=\"border:1px solid currentColor;padding:5px 11px\">↗</td><td style=\"border:1px solid currentColor;padding:5px 11px\"><strong>$2$</strong></td><td style=\"border:1px solid currentColor;padding:5px 11px\">↘</td><td style=\"border:1px solid currentColor;padding:5px 11px\"><strong>$1$</strong></td><td style=\"border:1px solid currentColor;padding:5px 11px\">↗</td><td style=\"border:1px solid currentColor;padding:5px 11px\">$6$</td></tr></table>\n<p>On retrouve bien : maximum <em>local</em> 2 en $x=2$, minimum <em>local</em> 1 en $x=4$. Attention : sur tout l'intervalle $[0\\,;\\,6]$, le plus grand $y$ est $f(6)=6$ et le plus petit est $f(0)=-3$ (aux bornes). « Local » = le plus haut <em>autour</em> de ce point.</p>\n\n<h3>6. Lire un graphique : $f(a)$, $f'(a)$, et « que vaut $D_1$ ? »</h3>\n<p>$D_1$ (ou $T$, ou $\\Delta$) est le <em>nom d'une droite</em> dessinée sur le graphique, très souvent <strong>la tangente</strong> en un point $A$. Une droite se décrit par son <strong>équation</strong> $y=mx+p$ où $m$ est la <strong>pente</strong> (coefficient directeur) et $p$ l'<strong>ordonnée à l'origine</strong> (là où elle coupe l'axe des $y$). Donc « $D_1$ » n'est ni un nombre ni juste la pente : la réponse dépend de la question.</p>\n<table style=\"border-collapse:collapse;margin:10px auto;text-align:center\"><tr><th style=\"border:1px solid currentColor;padding:5px 11px\">Question</th><th style=\"border:1px solid currentColor;padding:5px 11px\">Ce que tu réponds</th></tr><tr><th style=\"border:1px solid currentColor;padding:5px 11px\">Lire $f(a)$</th><td style=\"border:1px solid currentColor;padding:5px 11px\">la hauteur ($y$) du point $A$ sur la courbe</td></tr><tr><th style=\"border:1px solid currentColor;padding:5px 11px\">Lire $f'(a)$ ou « la pente de $D_1$ »</th><td style=\"border:1px solid currentColor;padding:5px 11px\">$m$ seul : $m=\\dfrac{\\Delta y}{\\Delta x}$ ($\\Delta y$ = montée, $\\Delta x$ = avancée)</td></tr><tr><th style=\"border:1px solid currentColor;padding:5px 11px\">« Déterminer l'équation de $D_1$ »</th><td style=\"border:1px solid currentColor;padding:5px 11px\">$y=mx+p$ : $m$ (pente) <em>et</em> $p$ (ordonnée où la droite coupe l'axe des $y$)</td></tr><tr><th style=\"border:1px solid currentColor;padding:5px 11px\">Tangente horizontale</th><td style=\"border:1px solid currentColor;padding:5px 11px\">$f'(a)=0$ et l'équation est $y=f(a)$</td></tr></table><svg viewBox=\"0 0 232 442\" role=\"img\" aria-label=\"Courbe Cf et droite D1 tangente en A\" style=\"width:100%;max-width:232px;display:block;margin:12px auto\"><line x1=\"26.0\" y1=\"416.0\" x2=\"26.0\" y2=\"26.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"26.0\" y=\"279.0\" font-size=\"10\" text-anchor=\"middle\" fill=\"currentColor\" fill-opacity=\".7\">-1</text><line x1=\"56.0\" y1=\"416.0\" x2=\"56.0\" y2=\"26.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"86.0\" y1=\"416.0\" x2=\"86.0\" y2=\"26.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"86.0\" y=\"279.0\" font-size=\"10\" text-anchor=\"middle\" fill=\"currentColor\" fill-opacity=\".7\">1</text><line x1=\"116.0\" y1=\"416.0\" x2=\"116.0\" y2=\"26.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"116.0\" y=\"279.0\" font-size=\"10\" text-anchor=\"middle\" fill=\"currentColor\" fill-opacity=\".7\">2</text><line x1=\"146.0\" y1=\"416.0\" x2=\"146.0\" y2=\"26.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"146.0\" y=\"279.0\" font-size=\"10\" text-anchor=\"middle\" fill=\"currentColor\" fill-opacity=\".7\">3</text><line x1=\"176.0\" y1=\"416.0\" x2=\"176.0\" y2=\"26.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"176.0\" y=\"279.0\" font-size=\"10\" text-anchor=\"middle\" fill=\"currentColor\" fill-opacity=\".7\">4</text><line x1=\"206.0\" y1=\"416.0\" x2=\"206.0\" y2=\"26.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"206.0\" y=\"279.0\" font-size=\"10\" text-anchor=\"middle\" fill=\"currentColor\" fill-opacity=\".7\">5</text><line x1=\"26.0\" y1=\"416.0\" x2=\"206.0\" y2=\"416.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"52.0\" y=\"419.5\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" fill-opacity=\".7\">-5</text><line x1=\"26.0\" y1=\"386.0\" x2=\"206.0\" y2=\"386.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"52.0\" y=\"389.5\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" fill-opacity=\".7\">-4</text><line x1=\"26.0\" y1=\"356.0\" x2=\"206.0\" y2=\"356.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"52.0\" y=\"359.5\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" fill-opacity=\".7\">-3</text><line x1=\"26.0\" y1=\"326.0\" x2=\"206.0\" y2=\"326.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"52.0\" y=\"329.5\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" fill-opacity=\".7\">-2</text><line x1=\"26.0\" y1=\"296.0\" x2=\"206.0\" y2=\"296.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"52.0\" y=\"299.5\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" fill-opacity=\".7\">-1</text><line x1=\"26.0\" y1=\"266.0\" x2=\"206.0\" y2=\"266.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"26.0\" y1=\"236.0\" x2=\"206.0\" y2=\"236.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"52.0\" y=\"239.5\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" fill-opacity=\".7\">1</text><line x1=\"26.0\" y1=\"206.0\" x2=\"206.0\" y2=\"206.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"52.0\" y=\"209.5\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" fill-opacity=\".7\">2</text><line x1=\"26.0\" y1=\"176.0\" x2=\"206.0\" y2=\"176.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"52.0\" y=\"179.5\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" fill-opacity=\".7\">3</text><line x1=\"26.0\" y1=\"146.0\" x2=\"206.0\" y2=\"146.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"52.0\" y=\"149.5\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" fill-opacity=\".7\">4</text><line x1=\"26.0\" y1=\"116.0\" x2=\"206.0\" y2=\"116.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"52.0\" y=\"119.5\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" fill-opacity=\".7\">5</text><line x1=\"26.0\" y1=\"86.0\" x2=\"206.0\" y2=\"86.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"52.0\" y=\"89.5\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" fill-opacity=\".7\">6</text><line x1=\"26.0\" y1=\"56.0\" x2=\"206.0\" y2=\"56.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"52.0\" y=\"59.5\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" fill-opacity=\".7\">7</text><line x1=\"26.0\" y1=\"26.0\" x2=\"206.0\" y2=\"26.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"52.0\" y=\"29.5\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" fill-opacity=\".7\">8</text><line x1=\"26.0\" y1=\"266.0\" x2=\"206.0\" y2=\"266.0\" stroke=\"currentColor\" stroke-opacity=\".6\"/><line x1=\"56.0\" y1=\"416.0\" x2=\"56.0\" y2=\"26.0\" stroke=\"currentColor\" stroke-opacity=\".6\"/><line x1=\"56.0\" y1=\"386.0\" x2=\"182.0\" y2=\"134.0\" stroke=\"#ef4444\" stroke-width=\"2\"/><polyline points=\"62.0,138.8 63.1,142.5 64.1,146.2 65.2,149.8 66.2,153.3 67.2,156.8 68.3,160.2 69.3,163.5 70.4,166.7 71.5,169.8 72.5,172.9 73.5,175.9 74.6,178.9 75.7,181.7 76.7,184.5 77.8,187.2 78.8,189.9 79.8,192.4 80.9,194.9 82.0,197.4 83.0,199.7 84.1,202.0 85.1,204.2 86.2,206.3 87.2,208.4 88.2,210.3 89.3,212.2 90.3,214.1 91.4,215.8 92.4,217.5 93.5,219.1 94.6,220.7 95.6,222.1 96.7,223.5 97.7,224.8 98.8,226.1 99.8,227.3 100.9,228.3 101.9,229.4 103.0,230.3 104.0,231.2 105.0,232.0 106.1,232.7 107.2,233.4 108.2,234.0 109.2,234.5 110.3,234.9 111.3,235.3 112.4,235.6 113.5,235.8 114.5,235.9 115.6,236.0 116.6,236.0 117.7,235.9 118.7,235.8 119.8,235.5 120.8,235.2 121.9,234.9 122.9,234.4 124.0,233.9 125.0,233.3 126.0,232.6 127.1,231.9 128.2,231.1 129.2,230.2 130.2,229.2 131.3,228.2 132.4,227.1 133.4,225.9 134.4,224.7 135.5,223.3 136.6,221.9 137.6,220.4 138.7,218.9 139.7,217.3 140.8,215.6 141.8,213.8 142.9,212.0 143.9,210.1 144.9,208.1 146.0,206.0 147.1,203.9 148.1,201.7 149.2,199.4 150.2,197.0 151.3,194.6 152.3,192.1 153.4,189.5 154.4,186.8 155.5,184.1 156.5,181.3 157.5,178.5 158.6,175.5 159.7,172.5 160.7,169.4 161.8,166.2 162.8,163.0 163.9,159.7 164.9,156.3 166.0,152.8 167.0,149.3 168.1,145.7 169.1,142.0 170.1,138.3 171.2,134.4 172.2,130.5 173.3,126.6 174.4,122.5 175.4,118.4 176.4,114.2 177.5,109.9 178.6,105.6 179.6,101.2 180.7,96.7 181.7,92.1 182.8,87.5 183.8,82.8 184.9,78.0 185.9,73.1 187.0,68.2 188.0,63.2\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.5\"/><circle cx=\"146.0\" cy=\"206.0\" r=\"4\" fill=\"#ef4444\"/><text x=\"152.0\" y=\"198.0\" font-size=\"12\" font-weight=\"bold\" fill=\"currentColor\">A</text><circle cx=\"116.0\" cy=\"266.0\" r=\"4\" fill=\"#ef4444\"/><circle cx=\"176.0\" cy=\"146.0\" r=\"4\" fill=\"#ef4444\"/><circle cx=\"56.0\" cy=\"386.0\" r=\"4\" fill=\"#ef4444\"/><text x=\"179.0\" y=\"170.0\" font-size=\"12\" text-anchor=\"start\" fill=\"currentColor\">D1</text><text x=\"131.0\" y=\"62.0\" font-size=\"12\" text-anchor=\"start\" fill=\"currentColor\">Cf</text></svg>\n<p><strong>Sur ce dessin.</strong> $D_1$ est tangente à $C_f$ en $A(3\\,;\\,2)$. $f(3)=2$ (hauteur de $A$). Pour la pente : $D_1$ passe par $(2\\,;\\,0)$ et $(4\\,;\\,4)$ : on avance de 2 et on monte de 4, donc $m=\\frac42=2$, soit $f'(3)=2$. Elle coupe l'axe des $y$ en $-4$, donc $p=-4$ et <strong>$D_1 : y=2x-4$</strong>.</p>\n<div class=\"formula-box\"><strong>Si $p$ n'est pas lisible :</strong> $y=f'(a)\\,(x-a)+f(a)$. Ici : $y=2(x-3)+2=2x-4$ ✓.</div>\n<p><strong>Comment lire la pente sans se tromper.</strong> ① Choisis deux points de la droite qui tombent <em>exactement sur des croisements de carreaux</em>. ② Compte l'avancée vers la droite ($\\Delta x$) puis la montée ($\\Delta y$). ③ Si la droite <em>descend</em>, $\\Delta y$ est négatif et la pente aussi. ④ Divise : $m=\\Delta y/\\Delta x$.</p>\n\n<h3>7. Les erreurs qui coûtent des points</h3>\n<ul>\n<li>Répondre $f(2)$ quand on demande $f'(2)$ : <strong>lire la hauteur</strong> au lieu de la <strong>pente</strong>.</li>\n<li>Calculer $f'(2)$ en remplaçant $x=2$ <em>dans $f$</em> : il faut d'abord <strong>dériver</strong>.</li>\n<li>Oublier que le $5$ seul dans $4x^3-2x^2+3x+5$ disparaît à la dérivation.</li>\n<li>Écrire « $f$ est positive » au lieu de « $f'$ est positive » (ce n'est pas la même chose).</li>\n<li>Dire « $f'(c)=0$ donc extremum » sans vérifier que le signe <strong>change</strong>.</li>\n<li>Pour les extrema, donner le $x$ au lieu de la valeur ($y$) — ou l'inverse : écris les deux (« maximum 2 en $x=2$ »).</li>\n</ul>\n\n<h3>8. À retenir</h3>\n<div class=\"retenir-box\">• $f(a)$ = <strong>hauteur</strong> ; $f'(a)$ = <strong>pente de la tangente</strong>.<br>• $k'=0$ ; $x'=1$ ; $(x^2)'=2x$ ; $(x^3)'=3x^2$ ; $(u+v)'=u'+v'$ ; $(ku)'=ku'$.<br>• $f'>0 \\Rightarrow f$ ↗ ; $f'<0 \\Rightarrow f$ ↘ ; $f'=0 \\Rightarrow f$ constante.<br>• Méthode : $f'$ → signe de $f'$ → tableau → extrema.<br>• Extremum local : $f'$ s'annule <strong>en changeant de signe</strong>. La réciproque de « extremum ⇒ $f'=0$ » est fausse.<br>• Droite : $y=mx+p$ ; tangente : $y=f'(a)(x-a)+f(a)$.</div>\n",
+  "flashcards": [
+   {
+    "q": "$f(2)$ sur un graphique : que lit-on ?",
+    "a": "La hauteur ($y$) du point de la courbe d'abscisse 2.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "$f'(2)$ sur un graphique : que lit-on ?",
+    "a": "La pente de la tangente à la courbe au point d'abscisse 2.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Différence entre $f(2)$ et $f'(2)$ (comparaison avec une voiture) ?",
+    "a": "$f(2)$ = où est la voiture (position) ; $f'(2)$ = à quelle vitesse elle roule (pente).",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Comment calculer $f(2)$ ? Et $f'(2)$ ?",
+    "a": "$f(2)$ : je remplace $x$ par 2 dans $f$. $f'(2)$ : je dérive d'abord pour avoir $f'(x)$, puis je remplace $x$ par 2.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Que veut dire le signe « prime » ( $'$ ) ?",
+    "a": "On parle de la pente (de la dérivée), pas de la hauteur.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Si $f'(a)>0$, que fait la courbe en $a$ ?",
+    "a": "Elle monte (tangente qui monte).",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Si $f'(a)<0$, que fait la courbe en $a$ ?",
+    "a": "Elle descend.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Si $f'(a)=0$, que fait la courbe en $a$ ?",
+    "a": "Tangente horizontale (souvent un sommet ou un creux).",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Dérivée d'un nombre fixe $k$",
+    "a": "$0$.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Dérivée de $x$",
+    "a": "$1$.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Dérivée de $x^2$",
+    "a": "$2x$.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Dérivée de $x^3$",
+    "a": "$3x^2$.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Astuce pour dériver $x^n$",
+    "a": "On met la puissance devant et on la baisse de 1 : $nx^{n-1}$.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "$(u+v)'=$ ?",
+    "a": "$u'+v'$ : on dérive terme par terme.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "$(ku)'=$ ?",
+    "a": "$k\\,u'$ : le nombre devant reste.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Dérivée de $5x^2$",
+    "a": "$5\\times2x=10x$.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Dérivée de $4x^3-2x^2+3x+5$",
+    "a": "$12x^2-4x+3$ (le $5$ seul disparaît).",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Dérivée de $\\frac34x^2+5x$",
+    "a": "$\\frac32x+5$.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Si $f'(x)>0$ sur $I$ …",
+    "a": "… alors $f$ est strictement croissante sur $I$.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Si $f'(x)<0$ sur $I$ …",
+    "a": "… alors $f$ est strictement décroissante sur $I$.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Si $f'(x)=0$ sur $I$ …",
+    "a": "… alors $f$ est constante sur $I$.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Si $f$ est croissante sur $I$, que dit-on de $f'$ ?",
+    "a": "$f'(x)\\geqslant0$ sur $I$.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Les 3 étapes pour étudier les variations",
+    "a": "① calculer $f'(x)$ ② étudier son signe ③ en déduire les variations dans un tableau.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Signe de $ax+b$",
+    "a": "Racine $-\\frac ba$ ; signe de $a$ après la racine, signe contraire avant.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Signe d'un trinôme à deux racines",
+    "a": "Signe de $a$ à l'extérieur des racines, signe contraire entre les racines.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Maximum de $f$ en $c$",
+    "a": "$f(x)\\leqslant f(c)$ pour tout $x$ de $I$.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Minimum de $f$ en $c$",
+    "a": "$f(x)\\geqslant f(c)$ pour tout $x$ de $I$.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Si $f$ a un extremum en $c$ (pas une borne), que vaut $f'(c)$ ?",
+    "a": "$f'(c)=0$.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "$f'(c)=0$ prouve-t-il un extremum en $c$ ?",
+    "a": "Non. Exemple : $x^3$ en 0 ($f'(0)=0$ mais pas d'extremum).",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Quand a-t-on un extremum local ?",
+    "a": "Quand $f'$ s'annule en changeant de signe.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Extremum sur un graphique : que lit-on ?",
+    "a": "L'ordonnée ($y$) du point le plus haut ou le plus bas. J'écris aussi le $x$ : « maximum 2 en $x=2$ ».",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Que représente $D_1$ sur un graphique ?",
+    "a": "Le nom d'une droite (souvent la tangente en un point $A$).",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Équation réduite d'une droite",
+    "a": "$y=mx+p$ ($m$ pente, $p$ ordonnée à l'origine).",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Comment lire la pente $m$ d'une droite",
+    "a": "$m=\\dfrac{\\Delta y}{\\Delta x}$ : montée / avancée entre deux points sur des croisements de carreaux.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "On demande « l'équation de $D_1$ » : que répondre ?",
+    "a": "$y=mx+p$, avec la pente $m$ et l'ordonnée à l'origine $p$.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "On demande « $f'(a)$ » avec $D_1$ tangente en $A$ : que répondre ?",
+    "a": "La pente $m$ de $D_1$ seulement.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Équation de la tangente en $a$",
+    "a": "$y=f'(a)(x-a)+f(a)$.",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   },
+   {
+    "q": "Tangente horizontale en $a$ : son équation ?",
+    "a": "$y=f(a)$ (et $f'(a)=0$).",
+    "score": 0,
+    "interval": 0,
+    "ease": 2.5,
+    "due": null
+   }
+  ],
+  "exercices": [
+   {
+    "aide": "On dérive terme par terme : le nombre devant reste, la puissance passe devant et baisse de 1, un nombre seul disparaît.",
+    "enonce": "<p>Dérive chaque fonction (définie sur $\\mathbb{R}$).<br>a) $f(x)=2x^3-5x^2+x-7$ b) $g(x)=-4x^2+9$ c) $h(x)=\\frac{x^3}{3}-\\frac{x^2}{2}+x$ d) $k(x)=7$ e) $m(x)=5x-3x^3$</p>",
+    "niveau": "Facile",
+    "correction": "<p>a) $f'(x)=6x^2-10x+1$ (le $-7$ disparaît).<br>b) $g'(x)=-8x$ (le $9$ disparaît).<br>c) $h'(x)=\\frac{3x^2}{3}-\\frac{2x}{2}+1=x^2-x+1$.<br>d) $k'(x)=0$ (nombre fixe).<br>e) $m'(x)=5-9x^2$.</p>"
+   },
+   {
+    "aide": "Pour $f'(2)$ : d'abord $f'(x)$, ensuite $x=2$.",
+    "enonce": "<p>Soit $f(x)=x^2+3x$.<br>1) Calcule $f(2)$ puis $f'(2)$.<br>2) Calcule $f(-1)$ puis $f'(-1)$.<br>3) Écris une phrase qui explique ce que représente chaque nombre pour le point d'abscisse 2.</p>",
+    "niveau": "Facile",
+    "correction": "<p>1) $f(2)=4+6=10$. $f'(x)=2x+3$ donc $f'(2)=7$.<br>2) $f(-1)=1-3=-2$. $f'(-1)=2\\times(-1)+3=1$.<br>3) « Au point d'abscisse 2, la courbe est à la hauteur 10 ($f(2)=10$) et sa tangente monte avec une pente de 7 ($f'(2)=7$). »<br><strong>Piège :</strong> $f(2)$ se calcule dans $f$ ; $f'(2)$ se calcule dans $f'$.</p>"
+   },
+   {
+    "aide": "$f(a)$ : la hauteur. $f'(a)$ : monte (+), descend (−), plat (0).",
+    "enonce": "<p>Voici la courbe de $f$ sur $[0\\,;\\,6]$ (celle de l'exemple 4). $A$ a pour abscisse 2 et $B$ pour abscisse 4.</p><svg viewBox=\"0 0 290 392\" role=\"img\" aria-label=\"Courbe de f sur [0 ; 6] avec les points A et B\" style=\"width:100%;max-width:290px;display:block;margin:12px auto\"><line x1=\"43.0\" y1=\"366.0\" x2=\"43.0\" y2=\"26.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"77.0\" y1=\"366.0\" x2=\"77.0\" y2=\"26.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"77.0\" y=\"260.0\" font-size=\"10\" text-anchor=\"middle\" fill=\"currentColor\" fill-opacity=\".7\">1</text><line x1=\"111.0\" y1=\"366.0\" x2=\"111.0\" y2=\"26.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"111.0\" y=\"260.0\" font-size=\"10\" text-anchor=\"middle\" fill=\"currentColor\" fill-opacity=\".7\">2</text><line x1=\"145.0\" y1=\"366.0\" x2=\"145.0\" y2=\"26.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"145.0\" y=\"260.0\" font-size=\"10\" text-anchor=\"middle\" fill=\"currentColor\" fill-opacity=\".7\">3</text><line x1=\"179.0\" y1=\"366.0\" x2=\"179.0\" y2=\"26.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"179.0\" y=\"260.0\" font-size=\"10\" text-anchor=\"middle\" fill=\"currentColor\" fill-opacity=\".7\">4</text><line x1=\"213.0\" y1=\"366.0\" x2=\"213.0\" y2=\"26.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"213.0\" y=\"260.0\" font-size=\"10\" text-anchor=\"middle\" fill=\"currentColor\" fill-opacity=\".7\">5</text><line x1=\"247.0\" y1=\"366.0\" x2=\"247.0\" y2=\"26.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"247.0\" y=\"260.0\" font-size=\"10\" text-anchor=\"middle\" fill=\"currentColor\" fill-opacity=\".7\">6</text><line x1=\"26.0\" y1=\"349.0\" x2=\"264.0\" y2=\"349.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"39.0\" y=\"352.5\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" fill-opacity=\".7\">-3</text><line x1=\"26.0\" y1=\"315.0\" x2=\"264.0\" y2=\"315.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"39.0\" y=\"318.5\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" fill-opacity=\".7\">-2</text><line x1=\"26.0\" y1=\"281.0\" x2=\"264.0\" y2=\"281.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"39.0\" y=\"284.5\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" fill-opacity=\".7\">-1</text><line x1=\"26.0\" y1=\"247.0\" x2=\"264.0\" y2=\"247.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"26.0\" y1=\"213.0\" x2=\"264.0\" y2=\"213.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"39.0\" y=\"216.5\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" fill-opacity=\".7\">1</text><line x1=\"26.0\" y1=\"179.0\" x2=\"264.0\" y2=\"179.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"39.0\" y=\"182.5\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" fill-opacity=\".7\">2</text><line x1=\"26.0\" y1=\"145.0\" x2=\"264.0\" y2=\"145.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"39.0\" y=\"148.5\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" fill-opacity=\".7\">3</text><line x1=\"26.0\" y1=\"111.0\" x2=\"264.0\" y2=\"111.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"39.0\" y=\"114.5\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" fill-opacity=\".7\">4</text><line x1=\"26.0\" y1=\"77.0\" x2=\"264.0\" y2=\"77.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"39.0\" y=\"80.5\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" fill-opacity=\".7\">5</text><line x1=\"26.0\" y1=\"43.0\" x2=\"264.0\" y2=\"43.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"39.0\" y=\"46.5\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" fill-opacity=\".7\">6</text><line x1=\"26.0\" y1=\"247.0\" x2=\"264.0\" y2=\"247.0\" stroke=\"currentColor\" stroke-opacity=\".6\"/><line x1=\"43.0\" y1=\"366.0\" x2=\"43.0\" y2=\"26.0\" stroke=\"currentColor\" stroke-opacity=\".6\"/><polyline points=\"43.0,349.0 44.7,339.0 46.4,329.4 48.1,320.1 49.8,311.2 51.5,302.6 53.2,294.5 54.9,286.6 56.6,279.1 58.3,271.9 60.0,265.1 61.7,258.5 63.4,252.3 65.1,246.4 66.8,240.8 68.5,235.4 70.2,230.4 71.9,225.7 73.6,221.2 75.3,217.0 77.0,213.0 78.7,209.3 80.4,205.9 82.1,202.6 83.8,199.7 85.5,196.9 87.2,194.4 88.9,192.1 90.6,190.0 92.3,188.1 94.0,186.4 95.7,184.9 97.4,183.6 99.1,182.5 100.8,181.5 102.5,180.7 104.2,180.1 105.9,179.6 107.6,179.3 109.3,179.1 111.0,179.0 112.7,179.1 114.4,179.2 116.1,179.5 117.8,180.0 119.5,180.5 121.2,181.1 122.9,181.8 124.6,182.5 126.3,183.4 128.0,184.3 129.7,185.3 131.4,186.3 133.1,187.4 134.8,188.6 136.5,189.8 138.2,191.0 139.9,192.2 141.6,193.5 143.3,194.7 145.0,196.0 146.7,197.3 148.4,198.5 150.1,199.8 151.8,201.0 153.5,202.2 155.2,203.4 156.9,204.6 158.6,205.7 160.3,206.7 162.0,207.7 163.7,208.6 165.4,209.5 167.1,210.2 168.8,210.9 170.5,211.5 172.2,212.0 173.9,212.5 175.6,212.8 177.3,212.9 179.0,213.0 180.7,212.9 182.4,212.7 184.1,212.4 185.8,211.9 187.5,211.3 189.2,210.5 190.9,209.5 192.6,208.4 194.3,207.1 196.0,205.6 197.7,203.9 199.4,202.0 201.1,199.9 202.8,197.6 204.5,195.1 206.2,192.3 207.9,189.4 209.6,186.1 211.3,182.7 213.0,179.0 214.7,175.0 216.4,170.8 218.1,166.3 219.8,161.6 221.5,156.6 223.2,151.2 224.9,145.6 226.6,139.7 228.3,133.5 230.0,126.9 231.7,120.1 233.4,112.9 235.1,105.4 236.8,97.5 238.5,89.4 240.2,80.8 241.9,71.9 243.6,62.6 245.3,53.0 247.0,43.0\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.5\"/><circle cx=\"111.0\" cy=\"179.0\" r=\"4\" fill=\"#ef4444\"/><text x=\"117.0\" y=\"171.0\" font-size=\"12\" font-weight=\"bold\" fill=\"currentColor\">A</text><circle cx=\"179.0\" cy=\"213.0\" r=\"4\" fill=\"#ef4444\"/><text x=\"185.0\" y=\"229.0\" font-size=\"12\" font-weight=\"bold\" fill=\"currentColor\">B</text></svg><p>1) Lis $f(2)$ et $f(4)$.<br>2) Que valent $f'(2)$ et $f'(4)$ ? Justifie.<br>3) Sans calculer, donne le signe de $f'(1)$, $f'(3)$ et $f'(5)$.</p>",
+    "niveau": "Moyen",
+    "correction": "<p>1) $f(2)=2$ ($A$ est à la hauteur 2) et $f(4)=1$ ($B$ est à la hauteur 1).<br>2) En $A$ et en $B$ la tangente est horizontale (sommet et creux), donc $f'(2)=0$ et $f'(4)=0$.<br>3) En 1 la courbe monte : $f'(1)>0$. En 3 elle descend : $f'(3)<0$. En 5 elle monte : $f'(5)>0$.<br>(Vérification avec $f'(x)=\\frac34(x-2)(x-4)$ : $f'(1)=\\frac94$, $f'(3)=-\\frac34$, $f'(5)=\\frac94$.)</p>"
+   },
+   {
+    "aide": "Pente = montée ÷ avancée. $p$ = valeur de $y$ quand $x=0$.",
+    "enonce": "<p>La droite $D_1$ est tangente à la courbe $C_f$ au point $A$ d'abscisse 3.</p><svg viewBox=\"0 0 232 442\" role=\"img\" aria-label=\"Courbe Cf et droite D1 tangente en A\" style=\"width:100%;max-width:232px;display:block;margin:12px auto\"><line x1=\"26.0\" y1=\"416.0\" x2=\"26.0\" y2=\"26.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"26.0\" y=\"279.0\" font-size=\"10\" text-anchor=\"middle\" fill=\"currentColor\" fill-opacity=\".7\">-1</text><line x1=\"56.0\" y1=\"416.0\" x2=\"56.0\" y2=\"26.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"86.0\" y1=\"416.0\" x2=\"86.0\" y2=\"26.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"86.0\" y=\"279.0\" font-size=\"10\" text-anchor=\"middle\" fill=\"currentColor\" fill-opacity=\".7\">1</text><line x1=\"116.0\" y1=\"416.0\" x2=\"116.0\" y2=\"26.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"116.0\" y=\"279.0\" font-size=\"10\" text-anchor=\"middle\" fill=\"currentColor\" fill-opacity=\".7\">2</text><line x1=\"146.0\" y1=\"416.0\" x2=\"146.0\" y2=\"26.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"146.0\" y=\"279.0\" font-size=\"10\" text-anchor=\"middle\" fill=\"currentColor\" fill-opacity=\".7\">3</text><line x1=\"176.0\" y1=\"416.0\" x2=\"176.0\" y2=\"26.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"176.0\" y=\"279.0\" font-size=\"10\" text-anchor=\"middle\" fill=\"currentColor\" fill-opacity=\".7\">4</text><line x1=\"206.0\" y1=\"416.0\" x2=\"206.0\" y2=\"26.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"206.0\" y=\"279.0\" font-size=\"10\" text-anchor=\"middle\" fill=\"currentColor\" fill-opacity=\".7\">5</text><line x1=\"26.0\" y1=\"416.0\" x2=\"206.0\" y2=\"416.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"52.0\" y=\"419.5\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" fill-opacity=\".7\">-5</text><line x1=\"26.0\" y1=\"386.0\" x2=\"206.0\" y2=\"386.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"52.0\" y=\"389.5\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" fill-opacity=\".7\">-4</text><line x1=\"26.0\" y1=\"356.0\" x2=\"206.0\" y2=\"356.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"52.0\" y=\"359.5\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" fill-opacity=\".7\">-3</text><line x1=\"26.0\" y1=\"326.0\" x2=\"206.0\" y2=\"326.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"52.0\" y=\"329.5\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" fill-opacity=\".7\">-2</text><line x1=\"26.0\" y1=\"296.0\" x2=\"206.0\" y2=\"296.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"52.0\" y=\"299.5\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" fill-opacity=\".7\">-1</text><line x1=\"26.0\" y1=\"266.0\" x2=\"206.0\" y2=\"266.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><line x1=\"26.0\" y1=\"236.0\" x2=\"206.0\" y2=\"236.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"52.0\" y=\"239.5\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" fill-opacity=\".7\">1</text><line x1=\"26.0\" y1=\"206.0\" x2=\"206.0\" y2=\"206.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"52.0\" y=\"209.5\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" fill-opacity=\".7\">2</text><line x1=\"26.0\" y1=\"176.0\" x2=\"206.0\" y2=\"176.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"52.0\" y=\"179.5\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" fill-opacity=\".7\">3</text><line x1=\"26.0\" y1=\"146.0\" x2=\"206.0\" y2=\"146.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"52.0\" y=\"149.5\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" fill-opacity=\".7\">4</text><line x1=\"26.0\" y1=\"116.0\" x2=\"206.0\" y2=\"116.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"52.0\" y=\"119.5\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" fill-opacity=\".7\">5</text><line x1=\"26.0\" y1=\"86.0\" x2=\"206.0\" y2=\"86.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"52.0\" y=\"89.5\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" fill-opacity=\".7\">6</text><line x1=\"26.0\" y1=\"56.0\" x2=\"206.0\" y2=\"56.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"52.0\" y=\"59.5\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" fill-opacity=\".7\">7</text><line x1=\"26.0\" y1=\"26.0\" x2=\"206.0\" y2=\"26.0\" stroke=\"currentColor\" stroke-opacity=\".12\"/><text x=\"52.0\" y=\"29.5\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" fill-opacity=\".7\">8</text><line x1=\"26.0\" y1=\"266.0\" x2=\"206.0\" y2=\"266.0\" stroke=\"currentColor\" stroke-opacity=\".6\"/><line x1=\"56.0\" y1=\"416.0\" x2=\"56.0\" y2=\"26.0\" stroke=\"currentColor\" stroke-opacity=\".6\"/><line x1=\"56.0\" y1=\"386.0\" x2=\"182.0\" y2=\"134.0\" stroke=\"#ef4444\" stroke-width=\"2\"/><polyline points=\"62.0,138.8 63.1,142.5 64.1,146.2 65.2,149.8 66.2,153.3 67.2,156.8 68.3,160.2 69.3,163.5 70.4,166.7 71.5,169.8 72.5,172.9 73.5,175.9 74.6,178.9 75.7,181.7 76.7,184.5 77.8,187.2 78.8,189.9 79.8,192.4 80.9,194.9 82.0,197.4 83.0,199.7 84.1,202.0 85.1,204.2 86.2,206.3 87.2,208.4 88.2,210.3 89.3,212.2 90.3,214.1 91.4,215.8 92.4,217.5 93.5,219.1 94.6,220.7 95.6,222.1 96.7,223.5 97.7,224.8 98.8,226.1 99.8,227.3 100.9,228.3 101.9,229.4 103.0,230.3 104.0,231.2 105.0,232.0 106.1,232.7 107.2,233.4 108.2,234.0 109.2,234.5 110.3,234.9 111.3,235.3 112.4,235.6 113.5,235.8 114.5,235.9 115.6,236.0 116.6,236.0 117.7,235.9 118.7,235.8 119.8,235.5 120.8,235.2 121.9,234.9 122.9,234.4 124.0,233.9 125.0,233.3 126.0,232.6 127.1,231.9 128.2,231.1 129.2,230.2 130.2,229.2 131.3,228.2 132.4,227.1 133.4,225.9 134.4,224.7 135.5,223.3 136.6,221.9 137.6,220.4 138.7,218.9 139.7,217.3 140.8,215.6 141.8,213.8 142.9,212.0 143.9,210.1 144.9,208.1 146.0,206.0 147.1,203.9 148.1,201.7 149.2,199.4 150.2,197.0 151.3,194.6 152.3,192.1 153.4,189.5 154.4,186.8 155.5,184.1 156.5,181.3 157.5,178.5 158.6,175.5 159.7,172.5 160.7,169.4 161.8,166.2 162.8,163.0 163.9,159.7 164.9,156.3 166.0,152.8 167.0,149.3 168.1,145.7 169.1,142.0 170.1,138.3 171.2,134.4 172.2,130.5 173.3,126.6 174.4,122.5 175.4,118.4 176.4,114.2 177.5,109.9 178.6,105.6 179.6,101.2 180.7,96.7 181.7,92.1 182.8,87.5 183.8,82.8 184.9,78.0 185.9,73.1 187.0,68.2 188.0,63.2\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.5\"/><circle cx=\"146.0\" cy=\"206.0\" r=\"4\" fill=\"#ef4444\"/><text x=\"152.0\" y=\"198.0\" font-size=\"12\" font-weight=\"bold\" fill=\"currentColor\">A</text><circle cx=\"116.0\" cy=\"266.0\" r=\"4\" fill=\"#ef4444\"/><circle cx=\"176.0\" cy=\"146.0\" r=\"4\" fill=\"#ef4444\"/><circle cx=\"56.0\" cy=\"386.0\" r=\"4\" fill=\"#ef4444\"/><text x=\"179.0\" y=\"170.0\" font-size=\"12\" text-anchor=\"start\" fill=\"currentColor\">D1</text><text x=\"131.0\" y=\"62.0\" font-size=\"12\" text-anchor=\"start\" fill=\"currentColor\">Cf</text></svg><p>1) Lis $f(3)$.<br>2) $D_1$ passe par $(2\\,;\\,0)$ et $(4\\,;\\,4)$. Que vaut $f'(3)$ ?<br>3) Détermine l'équation réduite de $D_1$.<br>4) Vérifie avec la formule $y=f'(3)(x-3)+f(3)$.</p>",
+    "niveau": "Moyen",
+    "correction": "<p>1) $A$ est à la hauteur 2 : $f(3)=2$.<br>2) De $(2\\,;\\,0)$ à $(4\\,;\\,4)$ : avancée 2, montée 4, donc $m=\\frac42=2$. Comme $D_1$ est la tangente en $A$, $f'(3)=2$.<br>3) $y=2x+p$. $D_1$ coupe l'axe des $y$ en $-4$ (ou : elle passe par $(2\\,;\\,0)$ donc $0=4+p$, $p=-4$). <strong>$D_1 : y=2x-4$.</strong><br>4) $y=2(x-3)+2=2x-6+2=2x-4$ ✓.</p>"
+   },
+   {
+    "aide": "$m=\\dfrac{y_B-y_A}{x_B-x_A}$, puis remplace un point pour trouver $p$.",
+    "enonce": "<p>Détermine l'équation réduite de chaque droite.<br>a) $D$ passe par $A(1\\,;\\,2)$ et $B(3\\,;\\,8)$.<br>b) $D'$ passe par $C(0\\,;\\,5)$ et $E(4\\,;\\,1)$.<br>c) $D''$ est horizontale et passe par $F(2\\,;\\,-3)$.</p>",
+    "niveau": "Moyen",
+    "correction": "<p>a) $m=\\frac{8-2}{3-1}=3$. $2=3\\times1+p$ donc $p=-1$ : <strong>$y=3x-1$</strong>.<br>b) $m=\\frac{1-5}{4-0}=-1$. $C$ est sur l'axe des $y$ donc $p=5$ : <strong>$y=-x+5$</strong>.<br>c) Pente 0 : <strong>$y=-3$</strong>.</p>"
+   },
+   {
+    "aide": "Pour $-10x+3$ : racine $0{,}3$ ; signe de $a=-10$ après la racine.",
+    "enonce": "<p><strong>Ex 2 de ta feuille.</strong> Soit $f(x)=-5x^2+3x-5$ sur $[-5\\,;\\,5]$. Étudie les variations de $f$ et dresse le tableau (avec les valeurs de $f$).</p>",
+    "niveau": "Moyen",
+    "correction": "<p>① $f'(x)=-10x+3$. ② $-10x+3=0 \\iff x=0{,}3$. Comme $-10<0$ : $f'>0$ pour $x<0{,}3$ et $f'<0$ pour $x>0{,}3$. ③ $f(-5)=-145$ ; $f(0{,}3)=-4{,}55$ ; $f(5)=-115$.</p><table style=\"border-collapse:collapse;margin:10px auto;text-align:center\"><tr><th style=\"border:1px solid currentColor;padding:5px 11px\">$x$</th><td style=\"border:1px solid currentColor;padding:5px 11px\">$-5$</td><td style=\"border:1px solid currentColor;padding:5px 11px\"></td><td style=\"border:1px solid currentColor;padding:5px 11px\">$0{,}3$</td><td style=\"border:1px solid currentColor;padding:5px 11px\"></td><td style=\"border:1px solid currentColor;padding:5px 11px\">$5$</td></tr><tr><th style=\"border:1px solid currentColor;padding:5px 11px\">$f'(x)$</th><td style=\"border:1px solid currentColor;padding:5px 11px\"></td><td style=\"border:1px solid currentColor;padding:5px 11px\">$+$</td><td style=\"border:1px solid currentColor;padding:5px 11px\">$0$</td><td style=\"border:1px solid currentColor;padding:5px 11px\">$-$</td><td style=\"border:1px solid currentColor;padding:5px 11px\"></td></tr><tr><th style=\"border:1px solid currentColor;padding:5px 11px\">$f$</th><td style=\"border:1px solid currentColor;padding:5px 11px\">$-145$</td><td style=\"border:1px solid currentColor;padding:5px 11px\">↗</td><td style=\"border:1px solid currentColor;padding:5px 11px\"><strong>$-4{,}55$</strong></td><td style=\"border:1px solid currentColor;padding:5px 11px\">↘</td><td style=\"border:1px solid currentColor;padding:5px 11px\">$-115$</td></tr></table><p>$f$ est croissante sur $[-5\\,;\\,0{,}3]$ puis décroissante sur $[0{,}3\\,;\\,5]$. Maximum $-4{,}55$ en $x=0{,}3$.</p>"
+   },
+   {
+    "aide": "Pas besoin de $\\Delta$ : $f'$ est une droite, une seule racine.",
+    "enonce": "<p>Soit $f(x)=x^2-4x+1$ sur $[-1\\,;\\,5]$. Dresse le tableau de variations et donne le minimum.</p>",
+    "niveau": "Moyen",
+    "correction": "<p>$f'(x)=2x-4$, racine $x=2$, $a=2>0$ : $f'<0$ avant 2, $f'>0$ après. $f(-1)=1+4+1=6$ ; $f(2)=4-8+1=-3$ ; $f(5)=25-20+1=6$.</p><table style=\"border-collapse:collapse;margin:10px auto;text-align:center\"><tr><th style=\"border:1px solid currentColor;padding:5px 11px\">$x$</th><td style=\"border:1px solid currentColor;padding:5px 11px\">$-1$</td><td style=\"border:1px solid currentColor;padding:5px 11px\"></td><td style=\"border:1px solid currentColor;padding:5px 11px\">$2$</td><td style=\"border:1px solid currentColor;padding:5px 11px\"></td><td style=\"border:1px solid currentColor;padding:5px 11px\">$5$</td></tr><tr><th style=\"border:1px solid currentColor;padding:5px 11px\">$f'(x)$</th><td style=\"border:1px solid currentColor;padding:5px 11px\"></td><td style=\"border:1px solid currentColor;padding:5px 11px\">$-$</td><td style=\"border:1px solid currentColor;padding:5px 11px\">$0$</td><td style=\"border:1px solid currentColor;padding:5px 11px\">$+$</td><td style=\"border:1px solid currentColor;padding:5px 11px\"></td></tr><tr><th style=\"border:1px solid currentColor;padding:5px 11px\">$f$</th><td style=\"border:1px solid currentColor;padding:5px 11px\">$6$</td><td style=\"border:1px solid currentColor;padding:5px 11px\">↘</td><td style=\"border:1px solid currentColor;padding:5px 11px\"><strong>$-3$</strong></td><td style=\"border:1px solid currentColor;padding:5px 11px\">↗</td><td style=\"border:1px solid currentColor;padding:5px 11px\">$6$</td></tr></table><p>Minimum $-3$ atteint en $x=2$ ; maximum $6$ atteint en $x=-1$ et en $x=5$ (aux bornes).</p>"
+   },
+   {
+    "aide": "Pour factoriser : $3x^2-3=3(x^2-1)$ puis identité $a^2-b^2$.",
+    "enonce": "<p>Soit $f(x)=x^3-3x$ sur $[-2\\,;\\,2]$.<br>1) Calcule $f'(x)$ et factorise-la.<br>2) Étudie son signe et dresse le tableau de variations.<br>3) Donne les extrema locaux, puis le maximum et le minimum de $f$ sur $[-2\\,;\\,2]$.</p>",
+    "niveau": "Difficile",
+    "correction": "<p>1) $f'(x)=3x^2-3=3(x^2-1)=3(x-1)(x+1)$. Racines $-1$ et $1$.<br>2) $a=3>0$ : $f'>0$ à l'extérieur des racines, $f'<0$ entre $-1$ et $1$. $f(-2)=-2$ ; $f(-1)=2$ ; $f(1)=-2$ ; $f(2)=2$.</p><table style=\"border-collapse:collapse;margin:10px auto;text-align:center\"><tr><th style=\"border:1px solid currentColor;padding:5px 11px\">$x$</th><td style=\"border:1px solid currentColor;padding:5px 11px\">$-2$</td><td style=\"border:1px solid currentColor;padding:5px 11px\"></td><td style=\"border:1px solid currentColor;padding:5px 11px\">$-1$</td><td style=\"border:1px solid currentColor;padding:5px 11px\"></td><td style=\"border:1px solid currentColor;padding:5px 11px\">$1$</td><td style=\"border:1px solid currentColor;padding:5px 11px\"></td><td style=\"border:1px solid currentColor;padding:5px 11px\">$2$</td></tr><tr><th style=\"border:1px solid currentColor;padding:5px 11px\">$f'(x)$</th><td style=\"border:1px solid currentColor;padding:5px 11px\"></td><td style=\"border:1px solid currentColor;padding:5px 11px\">$+$</td><td style=\"border:1px solid currentColor;padding:5px 11px\">$0$</td><td style=\"border:1px solid currentColor;padding:5px 11px\">$-$</td><td style=\"border:1px solid currentColor;padding:5px 11px\">$0$</td><td style=\"border:1px solid currentColor;padding:5px 11px\">$+$</td><td style=\"border:1px solid currentColor;padding:5px 11px\"></td></tr><tr><th style=\"border:1px solid currentColor;padding:5px 11px\">$f$</th><td style=\"border:1px solid currentColor;padding:5px 11px\">$-2$</td><td style=\"border:1px solid currentColor;padding:5px 11px\">↗</td><td style=\"border:1px solid currentColor;padding:5px 11px\"><strong>$2$</strong></td><td style=\"border:1px solid currentColor;padding:5px 11px\">↘</td><td style=\"border:1px solid currentColor;padding:5px 11px\"><strong>$-2$</strong></td><td style=\"border:1px solid currentColor;padding:5px 11px\">↗</td><td style=\"border:1px solid currentColor;padding:5px 11px\">$2$</td></tr></table><p>3) Maximum local $2$ en $x=-1$ ; minimum local $-2$ en $x=1$. Sur tout l'intervalle : maximum $2$ (atteint en $-1$ et en $2$), minimum $-2$ (atteint en $-2$ et en $1$).</p>"
+   },
+   {
+    "aide": "Garde en tête : $f'$ parle de la pente, $f$ parle de la hauteur.",
+    "enonce": "<p>Vrai ou faux ? Justifie.<br>a) Si $f$ est croissante sur $I$, alors $f'(x)\\geqslant0$ sur $I$.<br>b) Si $f'(c)=0$, alors $f$ a un extremum en $c$.<br>c) Si $f'(x)<0$ sur $I$, alors $f$ est décroissante sur $I$.<br>d) $f(2)=5$ signifie que la pente de la tangente en 2 vaut 5.<br>e) Si $f'(x)>0$ sur $I$, alors $f(x)>0$ sur $I$.</p>",
+    "niveau": "Facile",
+    "correction": "<p>a) <strong>Vrai</strong> (propriété 3.1).<br>b) <strong>Faux</strong> : $x^3$ en 0, $f'(0)=0$ mais pas d'extremum ($f'$ ne change pas de signe).<br>c) <strong>Vrai</strong> (strictement décroissante).<br>d) <strong>Faux</strong> : $f(2)=5$ veut dire que le point est à la hauteur 5. La pente, c'est $f'(2)$.<br>e) <strong>Faux</strong> : $f'>0$ dit que $f$ monte, pas qu'elle est positive. Ex. $f(x)=x-10$ a $f'=1>0$ mais $f<0$ près de 0.</p>"
+   },
+   {
+    "aide": "Pas de panique : c'est la méthode des 3 étapes + la formule de la tangente.",
+    "enonce": "<p><strong>Évaluation blanche (20 pts, ~25 min).</strong> Soit $f(x)=2x^3-3x^2-12x+5$ sur $[-2\\,;\\,4]$.<br>1) Calcule $f'(x)$ et montre que $f'(x)=6(x-2)(x+1)$. <em>(3 pts)</em><br>2) Étudie le signe de $f'(x)$. <em>(4 pts)</em><br>3) Dresse le tableau de variations de $f$ avec les valeurs. <em>(4 pts)</em><br>4) Donne les extrema locaux de $f$. <em>(3 pts)</em><br>5) Détermine l'équation de la tangente à $C_f$ au point d'abscisse 0. <em>(3 pts)</em><br>6) Calcule $f(3)$ et $f'(3)$ et explique en une phrase ce que représente chacun. <em>(3 pts)</em></p>",
+    "niveau": "Difficile",
+    "correction": "<p>1) $f'(x)=6x^2-6x-12$. Et $6(x-2)(x+1)=6(x^2-x-2)=6x^2-6x-12$ ✓.<br>2) Racines $2$ et $-1$. $a=6>0$ : $f'>0$ sur $[-2\\,;\\,-1[$, $f'<0$ sur $]-1\\,;\\,2[$, $f'>0$ sur $]2\\,;\\,4]$.<br>3) $f(-2)=-16-12+24+5=1$ ; $f(-1)=-2-3+12+5=12$ ; $f(2)=16-12-24+5=-15$ ; $f(4)=128-48-48+5=37$.</p><table style=\"border-collapse:collapse;margin:10px auto;text-align:center\"><tr><th style=\"border:1px solid currentColor;padding:5px 11px\">$x$</th><td style=\"border:1px solid currentColor;padding:5px 11px\">$-2$</td><td style=\"border:1px solid currentColor;padding:5px 11px\"></td><td style=\"border:1px solid currentColor;padding:5px 11px\">$-1$</td><td style=\"border:1px solid currentColor;padding:5px 11px\"></td><td style=\"border:1px solid currentColor;padding:5px 11px\">$2$</td><td style=\"border:1px solid currentColor;padding:5px 11px\"></td><td style=\"border:1px solid currentColor;padding:5px 11px\">$4$</td></tr><tr><th style=\"border:1px solid currentColor;padding:5px 11px\">$f'(x)$</th><td style=\"border:1px solid currentColor;padding:5px 11px\"></td><td style=\"border:1px solid currentColor;padding:5px 11px\">$+$</td><td style=\"border:1px solid currentColor;padding:5px 11px\">$0$</td><td style=\"border:1px solid currentColor;padding:5px 11px\">$-$</td><td style=\"border:1px solid currentColor;padding:5px 11px\">$0$</td><td style=\"border:1px solid currentColor;padding:5px 11px\">$+$</td><td style=\"border:1px solid currentColor;padding:5px 11px\"></td></tr><tr><th style=\"border:1px solid currentColor;padding:5px 11px\">$f$</th><td style=\"border:1px solid currentColor;padding:5px 11px\">$1$</td><td style=\"border:1px solid currentColor;padding:5px 11px\">↗</td><td style=\"border:1px solid currentColor;padding:5px 11px\"><strong>$12$</strong></td><td style=\"border:1px solid currentColor;padding:5px 11px\">↘</td><td style=\"border:1px solid currentColor;padding:5px 11px\"><strong>$-15$</strong></td><td style=\"border:1px solid currentColor;padding:5px 11px\">↗</td><td style=\"border:1px solid currentColor;padding:5px 11px\">$37$</td></tr></table><p>4) Maximum local $12$ en $x=-1$ ; minimum local $-15$ en $x=2$.<br>5) $f(0)=5$ ; $f'(0)=-12$. $y=-12(x-0)+5$, soit <strong>$y=-12x+5$</strong>.<br>6) $f(3)=54-27-36+5=-4$ : le point d'abscisse 3 est à la hauteur $-4$ (sous l'axe). $f'(3)=54-18-12=24$ : la tangente y monte avec une pente de 24 (la courbe est très raide).</p>"
    }
   ]
  }
